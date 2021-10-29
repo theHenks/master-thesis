@@ -1,0 +1,99 @@
+\documentclass[encoding=utf8, physics, british, font=bwl, addfonts, siunitx, theorem]{tumphthesis}
+
+% für Dissertation:
+% \documentclass[encoding=utf8,british,dissertation,font=helvet]{tumphthesis}
+
+% für abkürzungen
+\usepackage[nohyperlinks, printonlyused, withpage, smaller]{acronym}
+
+
+% lorem ipsum packet
+\usepackage{lipsum}
+
+
+% subfiles package for generating
+\usepackage{subfiles}
+
+
+% alle abbildungen in Ordner Abbildunge reinwerfen
+\graphicspath{{figures/}}
+
+% nice feynman graphs
+% \usepackage{feynman}
+
+% emergency stretch warnings
+\emergencystretch=1em
+
+
+% Die Metadaten der Abschlussarbeit (Bachelor oder Master) werden auf dem 
+% Deckblatt gedruckt und in dem PDF eingetragen.
+\subject{Master's thesis}
+\title{Entwicklung neuer Ausleseelektronik für das LEGEND Experiment}
+\subtitle{\foreignlanguage{british}{Development of novel readout electronics for the LEGEND experiment}}
+\author{Florian Henkes}
+\date{01.~Dezember 2021}
+\cooperators{Max-Planck Institut für Physik}
+
+
+% Auf der Rückseite des Deckblatts können Themensteller, Zweitgutachter 
+% und Tag der mündlichen Prüfung vermerkt werden.
+
+
+
+
+% Die Bibliographie wirde über BibLaTeX mit Biber-Backend erstellt. 
+% Sofern vorhanden, wird eine bib-Datei \jobname.bib (i.d.R. also der 
+% gleiche Name wie die Hauptdatei nur bib-Endung) automatisch eingebunden.
+% Heißt sie anders oder müssen weitere Quelldateien eingebunden werden, so 
+% dient dazu der folgende Befehl (auch z.B. bei Verwendung von ShareLaTeX 
+% erforderlich, da hier \jobname auf output gesetzt wird)
+\addbibresource{main.bib}
+
+
+\begin{document}
+% Ist die Arbeit auf Englisch verfasst, hier die Sprache umschalten. 
+% Die Sprache muss als Klassenoption angegeben sein.
+
+\selectlanguage{british}
+\frontmatter
+\maketitle
+\makestatement
+\tableofcontents
+\listoffigures
+\listoftables
+\listofabbreviations
+
+\chapter{Abstract}
+\subfile{../chapter/0-abstract/abstract}
+
+\mainmatter
+
+\chapter{Introduction}
+\subfile{../chapter/1-introduction/introduction}
+
+\chapter{Neutrinos and the physics beyond the Standard Model}
+\subfile{../chapter/2-ne2-neutrino_physics/neutrino}
+
+
+\begin{appendices}
+    \pagenumbering{roman}
+    %\renewcommand{\thefigure}{I.\arabic{figure}} 
+    %\renewcommand{\thesection}{\Roman{section}}
+    %\addcontentsline{toc}{chapter}{Appendix}
+
+    \printbibliography
+
+    \cleardoublepage
+    \chapter{Figures}
+    \begin{figure}
+        \centering
+        \includegraphics[width=\textwidth]{PH.pdf.jpg}
+        \caption{PH logo}
+        \label{fig:anhang}
+    \end{figure}
+
+\end{appendices}
+
+\backmatter
+
+\end{document}

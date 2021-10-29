@@ -82,7 +82,8 @@
 
 % xcolor dient zur vereinfachten Definition von Farben.
 \RequirePackage{xcolor}
-
+% tabularx for nice tables 
+\RequirePackage{tabularx}
 % pgfplots 
 \RequirePackage{pgfplots}
 \pgfplotsset{compat=newest,compat/show suggested version=false}
