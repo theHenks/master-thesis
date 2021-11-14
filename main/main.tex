@@ -1,4 +1,15 @@
-\documentclass[encoding=utf8, physics, british, font=bwl, addfonts, siunitx, theorem]{tumphthesis}
+\documentclass[encoding=utf8, physics, british, font=cmsuper, addfonts, siunitx, theorem]{tumphthesis}
+
+% available fonts
+% {cm}{9},{latex}{9},%
+% 	{palatino}{0},{mathpazo}{0},%
+% 	{cmsuper}{1},%
+% 	{minionpro}{2},%
+% 	{helvetica}{3},{helvet}{3},%
+% 	{palatino-tum}{4},{mathpazo-tum}{4},%
+% 	{tum}{5},%
+% 	{lmodern}{6},%
+% 	{bwl}{7}%
 
 % für Dissertation:
 % \documentclass[encoding=utf8,british,dissertation,font=helvet]{tumphthesis}
@@ -10,13 +21,18 @@
 % lorem ipsum packet
 \usepackage{lipsum}
 
+% add ToDos in the document
+\usepackage{todo}
+
 
 % subfiles package for generating
+\usepackage{xr}
 \usepackage{subfiles}
+\externaldocument[m-]{\subfix{main}}
 
 
 % alle abbildungen in Ordner Abbildunge reinwerfen
-\graphicspath{{figures/}}
+\graphicspath{{\subfix{../figures/}}, {figures/}}
 
 % nice feynman graphs
 % \usepackage{feynman}
@@ -28,11 +44,12 @@
 % Die Metadaten der Abschlussarbeit (Bachelor oder Master) werden auf dem 
 % Deckblatt gedruckt und in dem PDF eingetragen.
 \subject{Master's thesis}
-\title{Entwicklung neuer Ausleseelektronik für das LEGEND Experiment}
-\subtitle{\foreignlanguage{british}{Development of novel readout electronics for the LEGEND experiment}}
+\title{Development of novel readout electronics for the LEGEND experiment}
+\subtitle{\foreignlanguage{ngerman}{Entwicklung neuer Ausleseelektronik für das LEGEND Experiment}}
 \author{Florian Henkes}
-\date{01.~Dezember 2021}
-\cooperators{Max-Planck Institut für Physik}
+\date{1st December 2021}
+\cooperators{Max Planck Institute for Physics}
+\dedication{Für Annette}
 
 
 % Auf der Rückseite des Deckblatts können Themensteller, Zweitgutachter 
@@ -47,7 +64,7 @@
 % Heißt sie anders oder müssen weitere Quelldateien eingebunden werden, so 
 % dient dazu der folgende Befehl (auch z.B. bei Verwendung von ShareLaTeX 
 % erforderlich, da hier \jobname auf output gesetzt wird)
-\addbibresource{main.bib}
+\addbibresource{\subfix{main.bib}}
 
 
 \begin{document}
@@ -72,8 +89,18 @@
 \subfile{../chapter/1-introduction/introduction}
 
 \chapter{Neutrinos and the physics beyond the Standard Model}
-\subfile{../chapter/2-ne2-neutrino_physics/neutrino}
+\subfile{../chapter/2-neutrino_physics/neutrino}
 
+\chapter{Ein Testkapitel}
+
+Ein Test zitat \cite{Zeidler2012} mit einem schönen Bild, und eine Abkürzung \ac{sm}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.8\textwidth]{PH.pdf}
+    \caption{caption}
+    \label{fig:test}
+\end{figure}
+\lipsum[50]
 
 \begin{appendices}
     \pagenumbering{roman}
@@ -87,7 +114,7 @@
     \chapter{Figures}
     \begin{figure}
         \centering
-        \includegraphics[width=\textwidth]{PH.pdf.jpg}
+        \includegraphics[width=\textwidth]{PH.pdf}
         \caption{PH logo}
         \label{fig:anhang}
     \end{figure}

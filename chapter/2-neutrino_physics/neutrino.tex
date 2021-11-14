@@ -1,6 +1,245 @@
 \documentclass[../../main/main.tex]{subfiles}
-\graphicspath{{\subfix{./figures/}}}
+\graphicspath{{\subfix{../../figures/}}, {\subfix{../figures/}}}
+% \usepackage[scaled=.98]{BOONDOX-uprscr}
+% \usepackage{BOONDOX-cal}
+% \usepackage{feynman}
 \begin{document}
-In our current understanding, the Standard model (SM) of particle physics is so far the best theory we have to describe how nature works. The S
+\ifSubfilesClassLoaded{
+    \begin{acronym}
+        \input{../../main/acro.tex}
+    \end{acronym}
+    % \usepackage{unicode-math}
+    % \setmathfont{xits-math}
+    % \usepackage{BOONDOX-calo}
+}{}
+The following chapter will give an overview about the current understanding of neutrino physics. At present knowledge, only upper limits for the neutrino mass
+are known while it is treated as massless in the \acf*{sm}. But, as the discovery of neutrino oscillations unambiguously prove, at least two out
+of the three neutrinos must have non-vanishing masses while the lightest can be massless.
+
+\section{Neutrinos and the physics beyond the \ac{sm} of particle physics}
+At present knowledge, we know about four fundamental forces: the electormagnetic, the weak and the strong force as well as the gravitation. While gravitation
+is described by the \acf*{art}, the others are decsribed by the \acf*{sm} of particle physics. The \acl*{sm} is a
+theory of interactions between elementary particles without including gravity. It consists of a relativistic quantum field theory in which interactions take
+place by local gauge symmetries and is realized by the three gauge symmetry groups $U(1)_Y\ \times\ SU(2)_L\ \times\ SU(3)_C$. Here, matter consists of spin-$\frac{1}{2}$
+particles, so-called fermions and spin-$1$ particles, so-called (gauge) bosons which are the force mediators. A detailed listing of the
+\ac{sm} can be found in Figure \ref{fig:-particle}. Looking at fermions, one can distinguish between quarks which are strongly interacting
+and leptopns which can not take part in the strong interaction. Up to today, there are six known quarks and six known leptons which can be divided into three
+genrations like shown in Figure \ref{fig:sm-particle} where the particles within one generation can be distinguished by their electro-weak interaction. The
+\ac{sm} like every quantum field theory is typically described by a Lagrangian density $\lagrangian (\psi, \partial \psi)$ which goes into the equations of
+motion for fields $\psi$:
+\begin{align}
+    -\partial_\mu \left(\frac{\partial \lagrangian}{\partial(\partial_\mu \psi)}\right) + \frac{\partial \lagrangian}{\partial \psi} = 0
+\end{align}
+Since coupling constants, mixing angle and particle masses are not determined by the \ac{sm}, the \ac{sm} contains 19 free
+parameters to be determinded experimentally: 6 quark masses, 3 lepton masses, 3 gauge coupling constants, the Higgs boson mass and self-coupling strength, the
+4 parameters of the CKM matrix and one CP-violating parameter for the strong interaction. \\
+
+\begin{figure}
+    \begin{flushleft}
+        \begin{tikzpicture}[x=2cm, y=2cm]
+            \draw[round] (-0.5,0.5) rectangle (4.4,-1.5);
+            \draw[round] (-0.6,0.6) rectangle (5.0,-2.5);
+            \draw[round] (-0.7,0.7) rectangle (5.6,-3.5);
+
+            \node at(0, 0)   {\particle[gray!20!white]
+                {$u$}        {up}       {$2.3$ MeV}{1/2}{$2/3$}{R/G/B}};
+            \node at(0,-1)   {\particle[gray!20!white]
+                {$d$}        {down}    {$4.8$ MeV}{1/2}{$-1/3$}{R/G/B}};
+            \node at(0,-2)   {\particle[gray!20!white]
+                {$e$}        {electron}       {$511$ keV}{1/2}{$-1$}{}};
+            \node at(0,-3)   {\particle[gray!20!white]
+                {$\nu_e$}    {$e$ neutrino}         {$<1.1$ eV}{1/2}{}{}};
+            \node at(1, 0)   {\particle
+                {$c$}        {charm}   {$1.28$ GeV}{1/2}{$2/3$}{R/G/B}};
+            \node at(1,-1)   {\particle
+                {$s$}        {strange}  {$95$ MeV}{1/2}{$-1/3$}{R/G/B}};
+            \node at(1,-2)   {\particle
+                {$\mu$}      {muon}         {$105.7$ MeV}{1/2}{$-1$}{}};
+            \node at(1,-3)   {\particle
+                {$\nu_\mu$}  {$\mu$ neutrino}    {$<190$ keV}{1/2}{}{}};
+            \node at(2, 0)   {\particle
+                {$t$}        {top}    {$173.2$ GeV}{1/2}{$2/3$}{R/G/B}};
+            \node at(2,-1)   {\particle
+                {$b$}        {bottom}  {$4.7$ GeV}{1/2}{$-1/3$}{R/G/B}};
+            \node at(2,-2)   {\particle
+                {$\tau$}     {tau}          {$1.777$ GeV}{1/2}{$-1$}{}};
+            \node at(2,-3)   {\particle
+                {$\nu_\tau$} {$\tau$ neutrino}  {$<18.2$ MeV}{1/2}{}{}};
+            \node at(3,-3)   {\particle[orange!20!white]
+                {$W^{\hspace{-.3ex}\scalebox{.5}{$\pm$}}$}
+                {}              {$80.4$ GeV}{1}{$\pm1$}{}};
+            \node at(4,-3)   {\particle[orange!20!white]
+                {$Z$}        {}                    {$91.2$ GeV}{1}{}{}};
+            \node at(3.5,-2) {\particle[green!50!black!20]
+                {$\gamma$}   {photon}                        {}{1}{}{}};
+            \node at(3.5,-1) {\particle[purple!20!white]
+                {$g$}        {gluon}                    {}{1}{}{color}};
+            \node at(5,0)    {\particle[gray!50!white]
+                {$H$}        {Higgs}              {$125.1$ GeV}{0}{}{}};
+            \node at(6.1,-3) {\particle
+                {}           {graviton}                       {}{}{}{}};
+
+            \node at(4.25,-0.5) [force]      {strong nuclear force (color)};
+            \node at(4.85,-1.5) [force]    {electromagnetic force (charge)};
+            \node at(5.45,-2.4) [force] {weak nuclear force (weak isospin)};
+            \node at(6.75,-2.5) [force]        {gravitational force (mass)};
+
+            \draw [<-] (2.5,0.3)   -- (2.7,0.3)          node [legend] {charge};
+            \draw [<-] (2.5,0.15)  -- (2.7,0.15)         node [legend] {colors};
+            \draw [<-] (2.05,0.25) -- (2.3,0) -- (2.7,0) node [legend]   {mass};
+            \draw [<-] (2.5,-0.3)  -- (2.7,-0.3)         node [legend]   {spin};
+
+            \draw [mbrace] (-0.8,0.5)  -- (-0.8,-1.5)
+            node[leftlabel] {6 quarks\\(+6 anti-quarks)};
+            \draw [mbrace] (-0.8,-1.5) -- (-0.8,-3.5)
+            node[leftlabel] {6 leptons\\(+6 anti-leptons)};
+            \draw [mbrace] (-0.5,-3.6) -- (2.5,-3.6)
+            node[bottomlabel]
+            {12 fermions\\(+12 anti-fermions)\\increasing mass $\to$};
+            \draw [mbrace] (2.5,-3.6) -- (5.5,-3.6)
+            node[bottomlabel] {5 bosons\\(+1 opposite charge $W$)};
+
+            \draw [brace] (-0.5,.8) -- (0.5,.8) node[toplabel]         {standard matter};
+            \draw [brace] (0.5,.8)  -- (2.5,.8) node[toplabel]         {unstable matter};
+            \draw [brace] (2.5,.8)  -- (4.5,.8) node[toplabel]          {force carriers};
+            \draw [brace] (4.5,.8)  -- (5.5,.8) node[toplabel]       {Goldstone\\bosons};
+            \draw [brace] (5.5,.8)  -- (7,.8)   node[toplabel] {outside\\standard model};
+
+            \node at (0,1.2)   [generation] {1\tiny st};
+            \node at (1,1.2)   [generation] {2\tiny nd};
+            \node at (2,1.2)   [generation] {3\tiny rd};
+            \node at (2.8,1.2) [generation] {\tiny generation};
+        \end{tikzpicture}
+    \end{flushleft}
+    \caption{Particle zoo of the \acf*{sm} of particle physics. The masses are taken from \cite{pdg}. Since photons ($\gamma$) and
+        gluons are massless in the \ac{sm} and only upper limits exists for their masses, there are not included in the figure. The current limits on the three neutrinos masses are shown despite there are massless in the \ac{sm}.
+        More details can be found in the chapter.}
+    \label{fig:sm-particle}
+\end{figure}
+
+In the following, the discussion will focus on neutrinos and the weak interaction of neutrinos. In the \ac{sm}, neutrinos are massless, neutral
+leptons and can only participate in the weak interaction, which is mediated by two massive gauge bosons: $W^\pm$ and $Z^0$. In
+1930, the existence of the neutrino was ﬁrst postulated by Wolfgang Pauli for observations in the $\beta^-$-decay: A neutron decays weakly into
+proton, electron and electron anti-neutrino ($n \rightarrow p + e^- + \anti{\nu}_e$. Because the naturally assumed two-body decay of the neutron into a proton and a electron
+only would have a monochromatic spectrum, a continous spectrum was observed. Pauli could explain this by introducing a new particle, the neutrino which was
+finally experimentally discovered in the year 1956 by C. L. Cowan Jr. and F. Reines. \\
+
+The weak interaction is maximally parity violating (c.f. Wu et al. \cite{wu:parity}). Parity is a symmetry transformation that equals a point reflection
+of the spatial coordinate $\vec{x}$: $(t, \vec{x}) \leftrightarrow (t, -\vec{x})$. If parity would be conserved, any process and its mirrored version would occur with
+the same probability. Therefore, only left-handed particles and right-handed anti-particles couple to $W^\pm$. A left-handed particle is a
+particle where the direction of the spin is opposite to the direction of motion (and vice versa for right-handed particles). This concept called
+\textit{helicity} is not Lorentz-invariant (for massive particles), because it is always possible to find a reference frame faster than the particle
+where the particle seems to move in the opposite direction, but the spin is untouched and following \textit{helicity} is changed. This enforces that each
+massive left-handed particle contains a right-handed component which scales with the ratio of the particle's mass over its energy. \\
+
+In the \ac{sm}, each generation contains one neutrino associated with one charged lepton, namely: the electron neutrino $\nu_e$,
+the muon neutrino $\nu_\mu$ and the tau neutrino $\nu_\tau$. A quantum number called \textit{weak isospin} $T$ is
+related to the weak interaction which divides the leptons into left-handed doublets with $T = \frac{1}{2}$ and right-handed singlets with
+$T=0$:
+\begin{align*}
+    \begin{pmatrix}
+        \nu_e \\
+        e^-
+    \end{pmatrix}_L
+    \ \ \begin{pmatrix}
+        \nu_\mu \\
+        \mu^-
+    \end{pmatrix}_L
+    \ \ \begin{pmatrix}
+        \nu_\tau \\
+        \tau^-
+    \end{pmatrix}_L
+    \ \ \begin{matrix}
+        \mathrm{with} \ T_3 = +\frac{1}{2} \\
+        \mathrm{with} \ T_3 = -\frac{1}{2}
+    \end{matrix}
+\end{align*}
+\begin{align*}
+    \begin{pmatrix}
+        e^-
+    \end{pmatrix}_R
+    \ \ \begin{pmatrix}
+        \mu^-
+    \end{pmatrix}_R
+    \ \ \begin{pmatrix}
+        \tau^-
+    \end{pmatrix}_R
+    \ \  & \mathrm{with}\ T_3 =0
+\end{align*}
+In this context, left-handed describes a \textit{chirality} state, a Lorentz invariant concept which is the same as the \textit{helicity} in the
+massless case. \\ The \ac{sm} Lagrangian density for a neutrino $\lagrangian_\nu (\psi, \partial \psi)$ can be written as follows:
+\begin{align} \label{eq:nu-lagrangian}
+    \lagrangian_\nu = \sum_{\alpha=e, \mu, \tau} \left[ \anti{\nu}_{\alpha, L} i \fmslash{\partial} \nu_{\alpha, L} + \frac{g}{\sqrt{2}} (W_\mu^+ \anti{\nu}_{\alpha, L} \gamma^\mu \ell_{\alpha, L} + \mathrm{h.c.} ) + \frac{g}{2\cos \theta_\omega}
+        Z_\mu \anti{\nu}_{\alpha, L} \gamma^\mu \nu_{\alpha, L} \right]
+\end{align}
+The first term in Equation \ref{eq:nu-lagrangian} can be interpreted as the kinetic term. The second term is responsible for the weak charge current and the
+third term for the neutral current. This two interaction processes can be described by the two feynamn diagrams in Figure \ref{fig:neutrino-currents}.
+\begin{figure}
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \begin{feynman}
+            \fermion[label=$\nu_\ell$, labelDistance=0.20, labelLocation=0.55]{5.00, 6.00}{6.00, 5.00}
+            \electroweak[label=$W^+$, color=0693e3, labelDistance=0.20, labelLocation=0.55]{5.00, 6.00}{5.00, 7.50}
+            \fermion[label=$\ell^+$, labelDistance=0.50, labelLocation=0.35]{4.00, 5.00}{5.00, 6.00}
+            % \fermion[label=$t$]{4.00, 4.00}{6.00, 4.00}
+        \end{feynman}
+        \caption{Weak charge current}
+        \label{fig:neutrino-charged-current}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \begin{feynman}
+            \fermion[label=$\nu_\ell$, labelDistance=0.20, labelLocation=0.55]{5.00, 6.00}{6.00, 5.00}
+            % \fermion[label=$t$]{4.00, 4.00}{6.00, 4.00}
+            \electroweak[label=$Z^0$, color=0693e3, labelDistance=0.2, labelLocation=0.55]{5.00, 6.00}{5.00, 7.50}
+            \fermion[label=$\nu_\ell$, labelDistance=0.50, labelLocation=0.35]{4.00, 5.00}{5.00, 6.00}
+        \end{feynman}
+        \caption{Weak neutral current}
+        \label{fig:neutrino-neutral-current}
+    \end{subfigure}
+    \caption{Feynman diagrams of the neutrino interaction vertices for the charged and neutral current.}
+    \label{fig:neutrino-currents}
+\end{figure}
+The Figure \ref{fig:neutrino-charged-current} for the charged current can be interpreted as follows: $\ell$ annihilates a charged lepton
+$\alpha (=e, \mu, \tau)$ or creates an anti-lepton while $\antipart{\nu}$ creates a neutrino or annihilates an anti-neutrino. Therefore, looking back at
+Equation \ref{eq:nu-lagrangian}, the term $\anti{\nu}_{\alpha, L} \gamma^\mu \ell_{\alpha, L}$ couples left-handed leptons to left-handed neutrinos with a coupling strength of
+$\frac{g}{\sqrt{2}}$ at the vertex. The analogon can be seen in Figure \ref{fig:neutrino-neutral-current} where the term $Z_\mu \anti{\nu}_{\alpha, L} \gamma^\mu \nu_{\alpha, L}$ symbolises a
+$Z^0$ boson coupling to a neutrino and a anti-neutrino with coupling strength $\frac{g}{2\cos \theta_\omega}$ with $\theta_\omega$ the Weinberg
+angle. If masssive neutrinos exist, a mass term has to be included in the lagrangian. However, because neutrinos in the \ac{sm} only appear with negative helicity, 
+neutrino mass generation via Yukawa coupling is not allowed. For other leptons, mass generation is performed by the spontaneous symmetry breaking of the left-handed doublet
+with the right-handed singlet. Since there are no right-handed neutrinos in the \ac{sm}, there exists no gauge invariant (renormalizable) operator for neutrino mass generation at tree level.\\
+
+As mentioned, neutrinos are produced in nuclear processes via weak interaction. In nature, different types of neutrino sources exist: on the one hand, there
+are the so-called natural neutrinos which are mainly coming from astrophysical sources like the fusion processes in the sun, supernovae and gamma ray bursts or
+from the so-called cosmic neutrino background, a relic neutrino background from the early universe. Furhtermore, radiactive isotopes in the earth produce
+$\beta$-decay neutrinos (geo-neutrinos) and cosmic ray interaction in the upper atmosphere leads to atmospheric neutrinos. On the other hand,
+there are artificial neutrinos which are mainly produced as anti-neutrino beams in nuclear fission processes in man-made reactors as well as intense neutrino
+beams prodcued from accerlerators. An overview about the different types of neutrinos sources and their corresponding flux is illustrated in Figure \ref{fig:neutrino-flux}.
+
+\begin{figure}
+    \centering
+    \includegraphics[width=0.8\textwidth]{2-neutrino_physics/neutrinos_sources}
+    \caption{Measured and expected fluxes of natural and artificial neutrinos with their corresponding energy range. Figure taken from \cite{hep:neutrino-sources}}
+    \label{fig:neutrino-flux}
+\end{figure}
+For many years, physicists assumed that neutrinos were massless fundamental particles and fully described by the lagrangian from Equation \ref{eq:nu-lagrangian}. 
+The picture changed totally after the discovery of \textit{neutrino oscillations}. As already mentioned, nuclear fusion processes in the sun produce a large flux of solar neutrinos
+in a accesible energy range for earth detectors. Hereby, the net reaction of the process is $4p \rightarrow ^4\mathrm{He} + 2e^+ +2\nu_e$ (so-called $pp$-chain). In a first experiment
+from R. Davis et al. \cite{homestake, homestake2}, the neutrinos were detected by the \ac{ibd} of $^{37}\mathrm{Cl}$ via
+\begin{align}
+    ^{37}\mathrm{Cl} + \nu_e \rightarrow ^{37}\mathrm{Ar} + e^-
+\end{align}
+and the subsequent counting of $^{37}\mathrm{Ar}$ after extracting via $\beta$-decay
+\begin{align}
+    ^{37}\mathrm{Ar} \rightarrow ^{37}\mathrm{Cl} + e^- + \antipart{\nu}_e \ .
+\end{align}
+However, the results showed that the measured flux was only a third of the expectation from the \ac{ssm}\footnote{The measured flux was mainly from $^8\mathrm{B}$ from the $pp$-cycle.} \cite{homestake-results, homestake-results2}. 
+This flux deficit became known as the \textit{solar neutrino problem} and was independently confirmed by the epexriments \texttt{GALLEX} (1991 -1996) \cite{gallex}, \texttt{GNO} (1998-2002) \cite{gno}, 
+\texttt{SAGE} (1990 - 2006) \cite{sage, sage2} and \texttt{Borexino} (2007 - 2021) \cite{borrexino, borrexino2, borrexino3}. \\
+
+A possible solution to the problem was suggested 
+
 
 \end{document}

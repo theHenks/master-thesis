@@ -90,6 +90,10 @@
 \usepgfplotslibrary{fillbetween}                                     
 \pgfplotsset{width=12cm}
 
+% feynman package
+\usepackage{feynman}
+
+
 % color definitions
 \usepackage{color}                          
 \definecolor{lightblue}{rgb}{0.8,0.85,1}    
@@ -99,7 +103,45 @@
 
 % eps to PDF converter
 \usepackage{epstopdf}
-
+% tikz for figure settings
+\RequirePackage{tikz}
+\usetikzlibrary{calc,positioning,shadows.blur,decorations.pathreplacing}
+\RequirePackage{etoolbox}
+\tikzset{%
+        brace/.style = { decorate, decoration={brace, amplitude=5pt} },
+       mbrace/.style = { decorate, decoration={brace, amplitude=5pt, mirror} },
+        label/.style = { black, midway, scale=0.5, align=center },
+     toplabel/.style = { label, above=.5em, anchor=south },
+    leftlabel/.style = { label,rotate=-90,left=.5em,anchor=north },   
+  bottomlabel/.style = { label, below=.5em, anchor=north },
+        force/.style = { rotate=-90,scale=0.4 },
+        round/.style = { rounded corners=2mm },
+       legend/.style = { right,scale=0.4 },
+        nosep/.style = { inner sep=0pt },
+   generation/.style = { anchor=base }
+}
+\newcommand\particle[7][white]{%
+  \begin{tikzpicture}[x=1.5cm, y=1.5cm]
+    \path[fill=#1,blur shadow={shadow blur steps=5}] (0.1,0) -- (0.9,0)
+        arc (90:0:1mm) -- (1.0,-0.9) arc (0:-90:1mm) -- (0.1,-1.0)
+        arc (-90:-180:1mm) -- (0,-0.1) arc(180:90:1mm) -- cycle;
+    \ifstrempty{#7}{}{\path[fill=purple!50!white]
+        (0.6,0) --(0.7,0) -- (1.0,-0.3) -- (1.0,-0.4);}
+    \ifstrempty{#6}{}{\path[fill=green!50!black!50] (0.7,0) -- (0.9,0)
+        arc (90:0:1mm) -- (1.0,-0.3);}
+    \ifstrempty{#5}{}{\path[fill=orange!50!white] (1.0,-0.7) -- (1.0,-0.9)
+        arc (0:-90:1mm) -- (0.7,-1.0);}
+    \draw[\ifstrempty{#2}{dashed}{black}] (0.1,0) -- (0.9,0)
+        arc (90:0:1mm) -- (1.0,-0.9) arc (0:-90:1mm) -- (0.1,-1.0)
+        arc (-90:-180:1mm) -- (0,-0.1) arc(180:90:1mm) -- cycle;
+    \ifstrempty{#7}{}{\node at(0.825,-0.175) [rotate=-45,scale=0.2] {#7};}
+    \ifstrempty{#6}{}{\node at(0.9,-0.1)  [nosep,scale=0.37] {#6};}
+    \ifstrempty{#5}{}{\node at(0.9,-0.9)  [nosep,scale=0.4] {#5};}
+    \ifstrempty{#4}{}{\node at(0.1,-0.1)  [nosep,anchor=west,scale=0.45]{#4};}
+    \ifstrempty{#3}{}{\node at(0.1,-0.85) [nosep,anchor=west,scale=0.5] {#3};}
+    \ifstrempty{#2}{}{\node at(0.1,-0.5)  [nosep,anchor=west,scale=1.8] {#2};}
+  \end{tikzpicture}
+}
 
 % biblatex wird zum Setzen des Literaturverzeichnisses verwendet
 \PassOptionsToPackage{sorting=none,autolang=other,backend=biber,
@@ -314,6 +356,7 @@ labelformat=brace, position=bottom]{subcaption}
 \DeclarePairedDelimiter{\normalorder}{\mathbf{:}}{\mathbf{:}}				% Normalordnung von #1
 \newcommand{\evalat}[2]{\ensuremath{\left. {#1} \right|_{#2}}}				% #1 ausgewertet an der Stelle #2
 \newcommand{\cc}[1]{\ensuremath{\overline{#1}}}								% das komplex Konjugierte von #1
+\newcommand{\antipart}[1]{\ensuremath{\overline{#1}}}								% das komplex Konjugierte von #1
 \newcommand{\melement}[3]{\left<#1\left|\vphantom{#1}#2\vphantom{#3}\right|#3\right>}	% das Matrixelement <#1|#2|#3>
 \newcommand{\braket}[2]{\left<\left.#1\vphantom{#2}\right|#2\right>}		% das Skalarprodukt <#1|#2>
 \newcommand{\bra}[1]{\left<#1\right|}										% der Bra-Vektor <#1|1
@@ -360,7 +403,7 @@ labelformat=brace, position=bottom]{subcaption}
 	\RequirePackage[absolute]{textpos}
 	\RequirePackage{xparse}
 	\NewDocumentCommand \DepartmentOrIRC {m}{\def\@departmentorirc{#1}}
-	\DepartmentOrIRC{Fakultät für Physik}
+	\DepartmentOrIRC{Department of Physics}
 	\NewDocumentCommand \DrDegree {m}{\def\@drdegree{#1}}
 	\DrDegree{der Naturwissenschaften}
 	\def\@dissertationfinal{\BooleanFalse}
@@ -479,8 +522,10 @@ labelformat=brace, position=bottom]{subcaption}
 	\if@physics
 	\begin{titlepage}
 		\noindent\begin{minipage}[b]{.5\linewidth}%
-			\normalfont\sffamily Technische Universit\"{a}t M\"{u}nchen\\
-			Fakult\"{a}t f\"{u}r Physik
+			% \normalfont\sffamily Technische Universit\"{a}t M\"{u}nchen\\
+			\normalfont\sffamily Technical University of Munich\\
+			% Fakult\"{a}t f\"{u}r Physik
+			Department of Physics
 		\end{minipage}
 		\hfill
 		\begin{minipage}[b]{.4\linewidth}
@@ -549,10 +594,10 @@ labelformat=brace, position=bottom]{subcaption}
 		\end{flushleft}
 	\end{minipage}
         \vskip 3em
-        München, den \@date 
+        Munich, \@date 
         \begin{minipage}[t]{8cm}
             \centering \dotfill \\
-            Unterschrift
+            Signature
 		\end{minipage}}
 
 \newcommand{\listacroname}{List of Abbreviations}
