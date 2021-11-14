@@ -1,3 +1,6 @@
+# ignore local latexindent.pl settings
+.localSettings.yaml
+
 # igrnore VSCODE auxiliary files
 .vscode 
 
