@@ -4,6 +4,9 @@
 # igrnore VSCODE auxiliary files
 .vscode 
 
+# ignore Franks figures
+figures/frank
+
 # DS_Store Mac auxiliary files
 .DS_Store*
 
