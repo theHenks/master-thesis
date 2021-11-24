@@ -198,7 +198,7 @@
 
 \RequirePackage{booktabs}
 \RequirePackage{caption}
-\RequirePackage[list=true, font=large, labelfont=bf, 
+\RequirePackage[list=true, font=small, labelfont=bf, 
 labelformat=brace, position=bottom]{subcaption}
 \RequirePackage{multirow}
 \RequirePackage{xspace}
@@ -206,8 +206,13 @@ labelformat=brace, position=bottom]{subcaption}
 % Mit dem Paket siunitx lassen sich einheitenbehaftete Größen auf einfache Weise 
 % korrekt setzen.
 \if@loadsiunitx
-	\PassOptionsToPackage{locale=DE,per-mode=symbol-or-fraction,load-configurations={binary,abbreviations}}{siunitx}
+	\PassOptionsToPackage{locale=UK,per-mode=symbol-or-fraction,load-configurations={binary,abbreviations}}{siunitx}
 	\RequirePackage{siunitx}[2010/07/09]
+	\DeclareSIUnit\eVperc{\eV\per\square\c}
+	\DeclareSIUnit\c{\text{\ensuremath{c}}}
+	\DeclareSIUnit\kev{\kilo\eV}
+	\DeclareSIUnit\mev{\mega\eV}
+	\DeclareSIUnit\gev{\giga\eV}
 \fi
 
 % Ein paar Schriften für Sonderzeichen.
@@ -321,8 +326,20 @@ labelformat=brace, position=bottom]{subcaption}
 \newcommand{\kb}{k_{\text{B}}}											% Symbol für die Boltzmannkonstante
 \newcommand{\lagrangian}{\mathcal{L}}                                   % Symbol für Lagrangian
 \newcommand{\adjunct}{\mathcal{y}}                                      % Symbol für adjungierte Matrix
-\newcommand{\angstrom}{\text{\normalfont\AA}}
-                % Symbol für die SI-Einheit Angstrom
+\newcommand{\angstrom}{\text{\normalfont\AA}}							% Symbol für die SI-Einheit Angstrom
+
+% on my own
+\newcommand{\doublebeta}{\ensuremath{2 \nu \beta \beta}}				% Symbol für den zwei Neutrino Doppelbetazerfall
+\newcommand{\neutrinolessdoublebeta}{\ensuremath{0 \nu \beta \beta}}	% Symbol für den neutrinolosen Doppelbetazerfall
+\newcommand{\nue}{\ensuremath{\nu_e}}									% electron neutrino
+\newcommand{\antinue}{\ensuremath{\antipart{\nu}_e}}					% electron anti-neutrino
+\newcommand{\numu}{\ensuremath{\nu_\mu}}								% muon neutrino
+\newcommand{\antinumu}{\ensuremath{\antipart{\nu}_\mu}}					% muon anti-neutrino
+\newcommand{\nutau}{\ensuremath{\nu_\tau}}								% tau neutrino
+\newcommand{\antinutau}{\ensuremath{\antipart{\nu}_\tau}}				% tau anti-neutrino
+\newcommand{\geisotop}{\ensuremath{^{76}\mathrm{Ge}}}					% 76-Ge
+\newcommand{\qbb}{\ensuremath{Q_{\beta \beta}}}							% Q beta beta
+
 
 % Ein paar Operatoren
 \DeclareMathOperator{\diag}{diag}										% Diagonalmatrix
@@ -379,6 +396,10 @@ labelformat=brace, position=bottom]{subcaption}
 		{\fmsl@sh\scriptscriptstyle{#1}{#2}}}
 \newcommand{\fmsl@sh}[3]{%
 	\m@th\ooalign{$\hfil#1\mkern#2/\hfil$\crcr$#1#3$}}						% der Feynman-Slash
+
+% on my own
+
+
 
 \if@noloadhyperref
 	\relax

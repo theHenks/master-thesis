@@ -1,408 +1,142 @@
-\documentclass[../../main/main.tex]{subfiles}
-\graphicspath{{\subfix{../../figures/}}, {\subfix{../figures/}}}
+\documentclass[../../../main/main.tex]{subfiles}
+% \graphicspath{{\subfix{../../figures/}}, {\subfix{../figures/}}, {../figures/}, {../../../figures/}}
+\graphicspath{{../figures/}}
 
 \begin{document}
 \ifSubfilesClassLoaded{
     \begin{acronym}
-        \input{../../main/acro.tex}
+        \input{../../../main/acro.tex}
     \end{acronym}
     \printbibliography
 }{}
-
 \section{Double Beta Decay}
-At present knowledge, we know about four fundamental forces: the electormagnetic, the weak and the strong force as well as
-the gravitation. While gravitation is described by the \acf*{art}, the others are decsribed by the
-\acf*{sm} of particle physics. The \acl*{sm} is a theory of interactions between elementary
-particles without including gravity. It consists of a relativistic quantum field theory in which interactions take place by
-local gauge symmetries and is realized by the three gauge symmetry groups $U(1)_Y\ \times\ SU(2)_L\ \times\ SU(3)_C$. Here, matter consists of
-spin-$\frac{1}{2}$ particles, so-called fermions and spin-$1$ particles, so-called (gauge)
-bosons which are the force mediators. A detailed listing of the \ac{sm} can be found in Figure
-\ref{fig:-particle}. Looking at fermions, one can distinguish between quarks which are strongly interacting and leptopns
-which can not take part in the strong interaction. Up to today, there are six known quarks and six known leptons which can
-be divided into three genrations like shown in Figure \ref{fig:sm-particle} where the particles within one generation can
-be distinguished by their electro-weak interaction. The \ac{sm} like every quantum field theory is typically
-described by a Lagrangian density $\lagrangian (\psi, \partial \psi)$ which goes into the equations of motion for fields
-$\psi$:
+The Weizäcker mass formula describes the mass of nuclei with the same mass number $A$ and different
+nuclear charge $Z$ \cite{weizsaecker}:
+\begin{align} \label{eq:weizsaecker}
+    m(A, Z) & = \alpha \cdot A - \beta \cdot Z + \gamma \cdot Z^2 + \frac{\delta}{\sqrt{A}}\ \mathrm{with} \ \alpha, \beta, \gamma \ \mathrm{const} \\
+\end{align}
+where $\delta$ represents the pairing energy:
 \begin{align}
-    -\partial_\mu \left(\frac{\partial \lagrangian}{\partial(\partial_\mu \psi)}\right) + \frac{\partial \lagrangian}{\partial \psi} = 0
+    \delta = \left\{
+    \begin{array}{rcl}
+        \SI[per-mode=symbol]{-11.2}{\mega\eVperc}                       & \mathrm{if}\ Z \ \mathrm{and}\   & N = A - Z \ \mathrm{even} \\
+        0                                                               & \mathrm{if}\ A \ \mathrm{odd} \  &                           \\
+        \SI[per-mode=symbol, retain-explicit-plus]{+11.2}{\mega\eVperc} & \mathrm{if}\ Z \ \mathrm{and}\   & N = A - Z \ \mathrm{odd}  \\
+    \end{array}
+    \right.
 \end{align}
-Since coupling constants, mixing angle and particle masses are not determined by the \ac{sm}, the
-\ac{sm} contains 19 free parameters to be determinded experimentally: 6 quark masses, 3 lepton masses, 3
-gauge coupling constants, the Higgs boson mass and self-coupling strength, the 4 parameters of the CKM matrix and one
-CP-violating parameter for the strong interaction. \\
-
 \begin{figure}
-    \begin{flushleft}
-        \begin{tikzpicture}[x=2cm, y=2cm]
-            \draw[round] (-0.5,0.5) rectangle (4.4,-1.5);
-            \draw[round] (-0.6,0.6) rectangle (5.0,-2.5);
-            \draw[round] (-0.7,0.7) rectangle (5.6,-3.5);
-
-            \node at(0, 0)   {\particle[gray!20!white]
-                {$u$}        {up}       {$2.3$ MeV}{1/2}{$2/3$}{R/G/B}};
-            \node at(0,-1)   {\particle[gray!20!white]
-                {$d$}        {down}    {$4.8$ MeV}{1/2}{$-1/3$}{R/G/B}};
-            \node at(0,-2)   {\particle[gray!20!white]
-                {$e$}        {electron}       {$511$ keV}{1/2}{$-1$}{}};
-            \node at(0,-3)   {\particle[gray!20!white]
-                {$\nu_e$}    {$e$ neutrino}         {$<1.1$ eV}{1/2}{}{}};
-            \node at(1, 0)   {\particle
-                {$c$}        {charm}   {$1.28$ GeV}{1/2}{$2/3$}{R/G/B}};
-            \node at(1,-1)   {\particle
-                {$s$}        {strange}  {$95$ MeV}{1/2}{$-1/3$}{R/G/B}};
-            \node at(1,-2)   {\particle
-                {$\mu$}      {muon}         {$105.7$ MeV}{1/2}{$-1$}{}};
-            \node at(1,-3)   {\particle
-                {$\nu_\mu$}  {$\mu$ neutrino}    {$<190$ keV}{1/2}{}{}};
-            \node at(2, 0)   {\particle
-                {$t$}        {top}    {$173.2$ GeV}{1/2}{$2/3$}{R/G/B}};
-            \node at(2,-1)   {\particle
-                {$b$}        {bottom}  {$4.7$ GeV}{1/2}{$-1/3$}{R/G/B}};
-            \node at(2,-2)   {\particle
-                {$\tau$}     {tau}          {$1.777$ GeV}{1/2}{$-1$}{}};
-            \node at(2,-3)   {\particle
-                {$\nu_\tau$} {$\tau$ neutrino}  {$<18.2$ MeV}{1/2}{}{}};
-            \node at(3,-3)   {\particle[orange!20!white]
-                {$W^{\hspace{-.3ex}\scalebox{.5}{$\pm$}}$}
-                {}              {$80.4$ GeV}{1}{$\pm1$}{}};
-            \node at(4,-3)   {\particle[orange!20!white]
-                {$Z$}        {}                    {$91.2$ GeV}{1}{}{}};
-            \node at(3.5,-2) {\particle[green!50!black!20]
-                {$\gamma$}   {photon}                        {}{1}{}{}};
-            \node at(3.5,-1) {\particle[purple!20!white]
-                {$g$}        {gluon}                    {}{1}{}{color}};
-            \node at(5,0)    {\particle[gray!50!white]
-                {$H$}        {Higgs}              {$125.1$ GeV}{0}{}{}};
-            \node at(6.1,-3) {\particle
-                {}           {graviton}                       {}{}{}{}};
-
-            \node at(4.25,-0.5) [force]      {strong nuclear force (color)};
-            \node at(4.85,-1.5) [force]    {electromagnetic force (charge)};
-            \node at(5.45,-2.4) [force] {weak nuclear force (weak isospin)};
-            \node at(6.75,-2.5) [force]        {gravitational force (mass)};
-
-            \draw [<-] (2.5,0.3)   -- (2.7,0.3)          node [legend] {charge};
-            \draw [<-] (2.5,0.15)  -- (2.7,0.15)         node [legend] {colors};
-            \draw [<-] (2.05,0.25) -- (2.3,0) -- (2.7,0) node [legend]   {mass};
-            \draw [<-] (2.5,-0.3)  -- (2.7,-0.3)         node [legend]   {spin};
-
-            \draw [mbrace] (-0.8,0.5)  -- (-0.8,-1.5)
-            node[leftlabel] {6 quarks\\(+6 anti-quarks)};
-            \draw [mbrace] (-0.8,-1.5) -- (-0.8,-3.5)
-            node[leftlabel] {6 leptons\\(+6 anti-leptons)};
-            \draw [mbrace] (-0.5,-3.6) -- (2.5,-3.6)
-            node[bottomlabel]
-            {12 fermions\\(+12 anti-fermions)\\increasing mass $\to$};
-            \draw [mbrace] (2.5,-3.6) -- (5.5,-3.6)
-            node[bottomlabel] {5 bosons\\(+1 opposite charge $W$)};
-
-            \draw [brace] (-0.5,.8) -- (0.5,.8) node[toplabel]         {standard matter};
-            \draw [brace] (0.5,.8)  -- (2.5,.8) node[toplabel]         {unstable matter};
-            \draw [brace] (2.5,.8)  -- (4.5,.8) node[toplabel]          {force carriers};
-            \draw [brace] (4.5,.8)  -- (5.5,.8) node[toplabel]       {Goldstone\\bosons};
-            \draw [brace] (5.5,.8)  -- (7,.8)   node[toplabel] {outside\\standard model};
-
-            \node at (0,1.2)   [generation] {1\tiny st};
-            \node at (1,1.2)   [generation] {2\tiny nd};
-            \node at (2,1.2)   [generation] {3\tiny rd};
-            \node at (2.8,1.2) [generation] {\tiny generation};
-        \end{tikzpicture}
-    \end{flushleft}
-    \caption{Particle zoo of the \acf*{sm} of particle physics. The masses are taken from \cite{pdg}. Since photons ($\gamma$) and gluons are massless in the \ac{sm} and only upper limits exists for their masses, there are not included in the figure. The current limits on the three neutrinos masses are shown despite there are massless in the \ac{sm}. More details can be found in the chapter.}
-    \label{fig:sm-particle}
+    \centering
+    \includegraphics[width=0.8\textwidth]{2-neutrino_physics/Mass_parabolae}
+    \caption{Mass parabolas for even-even and odd-odd nuclei using the example of isobars with mass	number $A = 76$.
+        Isobars with even mass and atomic number lie on a lower parabola (straight line) compared to those with odd atomic number
+        (dotted line). Typically, transitions between the curves are realized via single beta decay. In some cases, however, the neighboring  isobar is energetically higher and single beta decay is forbidden, e.g. $^{76}\mathrm{Ge} \nrightarrow \,
+            ^{76}\mathrm{As}$. Then, two-neutrino double beta decay is the only allowed decay mode.}
+    \label{fig:mass_parabolae}
 \end{figure}
-
-In the following, the discussion will focus on neutrinos and the weak interaction of neutrinos. In the
-\ac{sm}, neutrinos are massless, neutral leptons and can only participate in the weak interaction, which is
-mediated by two massive gauge bosons: $W^\pm$ and $Z^0$. In 1930, the existence of the
-neutrino was ﬁrst postulated by Wolfgang Pauli for observations in the $\beta^-$-decay: A neutron decays weakly
-into proton, electron and electron anti-neutrino ($n \rightarrow p + e^- + \anti{\nu}_e$. Because the naturally assumed two-body decay of
-the neutron into a proton and a electron only would have a monochromatic spectrum, a continous spectrum was observed. Pauli
-could explain this by introducing a new particle, the neutrino which was finally experimentally discovered in the year 1956
-by C. L. Cowan Jr. and F. Reines. \\
-
-The weak interaction is maximally parity violating (c.f. Wu et al. \cite{wu:parity}). Parity is a symmetry
-transformation that equals a point reflection of the spatial coordinate $\vec{x}$: $(t, \vec{x}) \leftrightarrow (t, -\vec{x})$. If
-parity would be conserved, any process and its mirrored version would occur with the same probability. Therefore, only
-left-handed particles and right-handed anti-particles couple to $W^\pm$. A left-handed particle is a particle
-where the direction of the spin is opposite to the direction of motion (and vice versa for right-handed particles). This
-concept called \textit{helicity} is not Lorentz-invariant (for massive particles), because it is always possible to
-find a reference frame faster than the particle where the particle seems to move in the opposite direction, but the spin is
-untouched and following \textit{helicity} is changed. This enforces that each massive left-handed particle contains a
-right-handed component which scales with the ratio of the particle's mass over its energy. \\
-
-In the \ac{sm}, each generation contains one neutrino associated with one charged lepton, namely: the
-electron neutrino $\nu_e$, the muon neutrino $\nu_\mu$ and the tau neutrino
-$\nu_\tau$. A quantum number called \textit{weak isospin} $T$ is related to the weak
-interaction which divides the leptons into left-handed doublets with $T = \frac{1}{2}$ and right-handed singlets with
-$T=0$:
-\begin{align*}
-    \begin{pmatrix}
-        \nu_e \\
-        e^-
-    \end{pmatrix}_L
-    \ \ \begin{pmatrix}
-        \nu_\mu \\
-        \mu^-
-    \end{pmatrix}_L
-    \ \ \begin{pmatrix}
-        \nu_\tau \\
-        \tau^-
-    \end{pmatrix}_L
-    \ \ \begin{matrix}
-        \mathrm{with} \ T_3 = +\frac{1}{2} \\
-        \mathrm{with} \ T_3 = -\frac{1}{2}
-    \end{matrix}
-\end{align*}
-\begin{align*}
-    \begin{pmatrix}
-        e^-
-    \end{pmatrix}_R
-    \ \ \begin{pmatrix}
-        \mu^-
-    \end{pmatrix}_R
-    \ \ \begin{pmatrix}
-        \tau^-
-    \end{pmatrix}_R
-    \ \  & \mathrm{with}\ T_3 =0
-\end{align*}
-In this context, left-handed describes a \textit{chirality} state, a Lorentz invariant concept which is the same as the
-\textit{helicity} in the massless case. \\ The \ac{sm} Lagrangian density for a neutrino
-$\lagrangian_\nu (\psi, \partial \psi)$ can be written as follows:
-\begin{align} \label{eq:nu-lagrangian}
-    \lagrangian_\nu = \sum_{\alpha=e, \mu, \tau} \left[ \anti{\nu}_{\alpha, L} i \fmslash{\partial} \nu_{\alpha, L} + \frac{g}{\sqrt{2}} (W_\mu^+ \anti{\nu}_{\alpha, L} \gamma^\mu \ell_{\alpha, L} + \mathrm{h.c.} ) + \frac{g}{2\cos \theta_\omega}
-        Z_\mu \anti{\nu}_{\alpha, L} \gamma^\mu \nu_{\alpha, L} \right]
+Figure \ref{fig:mass_parabolae} shows the isobars with mass number $A = 76$ as example for the Equation
+\ref{eq:weizsaecker} of the Weizsäcker mass formula. In a typical process, the isotopes can convert into more stable ones
+by single $\beta^-$-decay. However, looking at certain isotopes like $^{76}\mathrm{Ge}$, the single
+$beta^-$-decay is energetically forbidden if $m(A, Z) < m(A, Z + 1)$ so that the only allowed
+\ac{sm} mode is the so-called two neutrino double $\beta^-$ decay
+$\doublebeta$\footnote{The decay also occurs if the single $\beta^-$ decay is highly suppressed e.g. by a large angular momentum
+    difference between mother and daughter nuclei.}:
+\begin{align}
+    (A, Z) & \rightarrow (A, Z + 2) & + 2e^- + 2 \antinue \\
+    2n     & \rightarrow 2p         & + 2e^- + 2 \antinue
 \end{align}
-The first term in Equation \ref{eq:nu-lagrangian} can be interpreted as the kinetic term. The second term is responsible
-for the weak charge current and the third term for the neutral current. This two interaction processes can be described by
-the two feynamn diagrams in Figure \ref{fig:neutrino-currents}.
+
 \begin{figure}
     \centering
     \begin{subfigure}[b]{0.45\textwidth}
         \centering
-        \begin{feynman}
-            \fermion[label=$\nu_\ell$, labelDistance=0.20, labelLocation=0.55]{5.00, 6.00}{6.00, 5.00}
-            \electroweak[label=$W^+$, color=0693e3, labelDistance=0.20, labelLocation=0.55]{5.00, 6.00}{5.00, 7.50}
-            \fermion[label=$\ell^+$, labelDistance=0.50, labelLocation=0.35]{4.00, 5.00}{5.00, 6.00}
-            % \fermion[label=$t$]{4.00, 4.00}{6.00, 4.00}
-        \end{feynman}
-        \caption{Weak charge current}
-        \label{fig:neutrino-charged-current}
+        \includegraphics[width=1.0\textwidth]{2-neutrino_physics/2nbb-eps-converted-to.pdf}
+        \caption{Two-neutrino double beta decay ($\doublebeta$ decay)}
+        \label{fig:2nbb}
     \end{subfigure}
     \hfill
     \begin{subfigure}[b]{0.45\textwidth}
         \centering
-        \begin{feynman}
-            \fermion[label=$\nu_\ell$, labelDistance=0.20, labelLocation=0.55]{5.00, 6.00}{6.00, 5.00}
-            % \fermion[label=$t$]{4.00, 4.00}{6.00, 4.00}
-            \electroweak[label=$Z^0$, color=0693e3, labelDistance=0.2, labelLocation=0.55]{5.00, 6.00}{5.00, 7.50}
-            \fermion[label=$\nu_\ell$, labelDistance=0.50, labelLocation=0.35]{4.00, 5.00}{5.00, 6.00}
-        \end{feynman}
-        \caption{Weak neutral current}
-        \label{fig:neutrino-neutral-current}
+        \includegraphics[width=1.0\textwidth]{2-neutrino_physics/0nbb-eps-converted-to.pdf}
+        \caption{Neutrinoless double beta decay ($\neutrinolessdoublebeta$ decay)}
+        \label{fig:0nbb}
     \end{subfigure}
-    \caption{Feynman diagrams of the neutrino interaction vertices for the charged and neutral current.}
-    \label{fig:neutrino-currents}
+    \caption{Feynman diagrams of $\doublebeta$ decay \ref{fig:2nbb} and $\neutrinolessdoublebeta$ decay
+        \ref{fig:0nbb} under the assumption of light neutrino exchange.}
+    \label{fig:feynman_double_beta}
 \end{figure}
-The Figure \ref{fig:neutrino-charged-current} for the charged current can be interpreted as follows: $\ell$ annihilates
-a charged lepton $\alpha (=e, \mu, \tau)$ or creates an anti-lepton while $\antipart{\nu}$ creates a neutrino or
-annihilates an anti-neutrino. Therefore, looking back at Equation \ref{eq:nu-lagrangian}, the term $\anti{\nu}_{\alpha, L} \gamma^\mu \ell_{\alpha, L}$
-couples left-handed leptons to left-handed neutrinos with a coupling strength of $\frac{g}{\sqrt{2}}$ at the vertex. The
-analogon can be seen in Figure \ref{fig:neutrino-neutral-current} where the term $Z_\mu \anti{\nu}_{\alpha, L} \gamma^\mu \nu_{\alpha, L}$ symbolises a
-$Z^0$ boson coupling to a neutrino and a anti-neutrino with coupling strength $\frac{g}{2\cos \theta_\omega}$ with
-$\theta_\omega$ the Weinberg angle. If masssive neutrinos exist, a mass term has to be included in the lagrangian.
-However, because neutrinos in the \ac{sm} only appear with negative helicity,  neutrino mass generation via
-Yukawa coupling is not allowed. For other leptons, mass generation is performed by the spontaneous symmetry breaking of the
-left-handed doublet with the right-handed singlet. Since there are no right-handed neutrinos in the \ac{sm},
-there exists no gauge invariant (renormalizable) operator for neutrino mass generation at tree level.\\
 
-As mentioned, neutrinos are produced in nuclear processes via weak interaction. In nature, different types of neutrino
-sources exist: on the one hand, there are the so-called natural neutrinos which are mainly coming from astrophysical sources
-like the fusion processes in the sun, supernovae and gamma ray bursts or from the so-called cosmic neutrino background, a
-relic neutrino background from the early universe. Furhtermore, radiactive isotopes in the earth produce
-$\beta$-decay neutrinos (geo-neutrinos) and cosmic ray interaction in the upper atmosphere leads to
-atmospheric neutrinos. On the other hand, there are artificial neutrinos which are mainly produced as anti-neutrino beams in
-nuclear fission processes in man-made reactors as well as intense neutrino beams prodcued from accerlerators. An overview
-about the different types of neutrinos sources and their corresponding flux is illustrated in Figure
-\ref{fig:neutrino-flux}.
+Figure \ref{fig:2nbb} shows the feynman diagram of the $\doublebeta$ decay which was first proposed in 1935
+by M. Groeppert Mayer \cite{GoeppertMayer_1935DoubleBetaDisintegration}. Among the isotopes in the \ac{pte}, there exist 35 candidate
+isotopes where so far 10 isotopes have been measured so far with half-lives between $10^{18} \mathrm{yr} < T^{2\nu}_{1/2} <
+    10^{24}\mathrm{yr}$
+\cite{TRETYAK2002TablesDoubleBeta}. The half-life of $\doublebeta$ decay can be calculated by \cite{Kotila2012PhaseSpaceFactors}:
+\begin{align}
+    T^{2\nu}_{1/2} = (G^{2\nu} \cdot g_A^4 \cdot \abs{m_e \cdot M^{2\nu}} )^{-1}
+\end{align}
+with $G^{2\nu}$ the phase space factor, $g_A$ the axial vector coupling and
+$M^{2\nu}$ the \ac{nme}. It should be mentioned here that the  axial vector coupling
+$g_A$ is considered to be an effective constant (quenching) due to limitations in the underlying model
+which was introduced  due to systematical differences between modelled and measured half lifes \cite{Barea2013NuclearMatrixElements}.
+However, novel ab-initio calculations seem to model these effects in the \ac{nme} already for single beta
+decay calculations \cite{Gysbers2019DiscrepancyBetweenExperimental} and expect to model these also for double beta decay. \\
 
+Since the energy of the process is shared between the two electrons and the two electron antineutrinos in the final state,
+the sum of the		       energy of the two electrons is a continuum from $\SI{0}{\kilo\eV}$ to the
+$Q_{\beta \beta}$-value of the decay like seen for the decay of  $\geisotop$ in Figure
+\ref{fig:0nbb_signature}. The energy spectrum is empirically modeled in the Primakoff-Rosen approximation for the
+non-relativistic Coulomb correction by \cite{Primakoff_1961, boehm_vogel_1992}:
+\begin{align}
+    \frac{\d N}{\d E} \approx E \cdot (\qbb - E)^5 \cdot (E^4 + 10 \cdot E^3 + 40 \cdot E^2 + 60 \cdot E + 30)
+\end{align}
 \begin{figure}
     \centering
-    \includegraphics[width=0.8\textwidth]{2-neutrino_physics/neutrinos_sources}
-    \caption{Measured and expected fluxes of natural and artificial neutrinos with their corresponding energy range. Figure taken from \cite{hep:neutrino-sources}}
-    \label{fig:neutrino-flux}
+    \includegraphics[width=0.8\textwidth]{2-neutrino_physics/0vbb_2vbb_spectra.pdf}
+    \caption{Energy histogram of the experimental signature for $\doublebeta$ and $\neutrinolessdoublebeta$-decay for
+        $\geisotop$ with a $\qbb \approx \SI{2039}{\kev}$: while the $\doublebeta$  decay has a continuous
+        spectrum, the $\neutrinolessdoublebeta$ has a sharp peak at $\qbb$-value with width determined by the energy resolution.}
+    \label{fig:0nbb_signature}
 \end{figure}
-For many years, physicists assumed that neutrinos were massless fundamental particles and fully described by the lagrangian
-from Equation \ref{eq:nu-lagrangian}.					    The picture changed totally after the discovery
-of \textit{neutrino oscillations}. As already mentioned, nuclear fusion processes in the sun produce a large flux of solar
-neutrinos in a accesible energy range for earth detectors. Hereby, the net reaction of the process is
-$4p \rightarrow ^4\mathrm{He} + 2e^+ +2\nu_e$ (so-called $pp$-chain). In a first experiment from R. Davis et al.
-\cite{homestake, homestake2}, the neutrinos were detected by the \ac{ibd} of $^{37}\mathrm{Cl}$ via
-\begin{align}
-    ^{37}\mathrm{Cl} + \nu_e \rightarrow ^{37}\mathrm{Ar} + e^-
-\end{align}
-and the subsequent counting of $^{37}\mathrm{Ar}$ after extracting via $\beta$-decay
-\begin{align}
-    ^{37}\mathrm{Ar} \rightarrow ^{37}\mathrm{Cl} + e^- + \antipart{\nu}_e \ .
-\end{align}
-However, the results showed that the measured flux was only a third of the expectation from the
-\ac{ssm}\footnote{The measured flux was mainly from $^8\mathrm{B}$ from the $pp$-cycle.} \cite{homestake-results, homestake-results2}.  This flux deficit became known as the
-\ac{snp} and was independently confirmed by the experiments \texttt{GALLEX} (1991 -1996) \cite{gallex},
-\texttt{GNO} (1998-2002) \cite{gno},  \texttt{SAGE} (1990 - 2006) \cite{sage, sage2} and
-\texttt{Borexino} (2007 - 2021) \cite{borrexino, borrexino2, borrexino3}. \\
+Since two leptons with $L = +2$ and two antileptons with $L = -2$ are emitted, lepton number is
+conserved with $\Delta L = 0$. \\
 
-A possible solution to the \acf*{snp} was already suggested for the Homestake experiment by Pontecorvo in
-1953\cite{pontecorvo}, the so-called neutrino oscillations in analogy to the transitions in the
-$\mathrm{K}^0/\antipart{\mathrm{K}}^0$ system. This means that the $\nu_e$ coming from the sun on their way to the earth
-are converted into the two other neutrino species $\nu_\mu$ and $\nu_\tau$ which can explain the
-flux deficit because the detectors are only sensitive to electron neutrinos.\footnote{Weak interactions mediated by charged currents are only possible for $\nu_e$} \\ Finally, the solar
-neutrino model was solved by the \ac{sno} which was sensitive to all three neutrino flavours via charged and
-neutral current as well as elastic scattering. Thus, the total neutrino flux could be measured as well as the
-$\nu_e$ flux which showed excellent aggreement with the \ac{snp} and strong evidence for
-neutrino oscillation since $\nu_\mu$ and $\nu_\tau$ cannot be produced in the sun so that the
-missing $\nu_e$ have to be converted into $\nu_\mu$/$\nu_\tau$ which the data
-clearly showed. \\ In addition, neutrino oscillation could also be shown for atmospheric neutrinos. While cosmic rays
-(mainly protons) are colliding with nuclei in the upper atmosphere, they produce hadronic showers containing charged pions
-$\pi^\pm,$  and Kaon $\mathrm{K}^\pm$. In subsequent processes, atmospheric neutrinos are produced via
+In contrast, the $\neutrinolessdoublebeta$-decay is a hypothetical predicted new decay mode which is lepton number violating
+with $\Delta L = +2$ and was  already predicted in 1938 by Furry \cite{Furry1939OnTransitionProbabilities} In the
+$\neutrinolessdoublebeta$, two neutrons from the parent nucleus are converted into two protons and two electrons in the
+daughter nucleus without the emission of electron anti-neutrinos
 \begin{align}
-    \pi^{+/-} \ \mathrm{or}\ \mathrm{K}^{+/-} \rightarrow & \mu^{+/-} + \nu_\mu / \antipart{\nu}_\mu                                                \\
-                                                          & \mu^{+/-} \rightarrow e^{+/-} + \nu_e / \antipart{\nu}_e + \antipart{\nu}_\mu / \nu_\mu
+    (A, Z) & \rightarrow (A, Z + 2) & + 2e^- \\
+    2n     & \rightarrow 2p         & + 2e^-
 \end{align}
-From this simple equation, one can expect a ratio of $N_{\nu_\mu} : N_{\nu_e} = 2 : 1$. Super-Kamiokande, a Japanese underground
-experiment using a water-Cerenkov detector with  $\SI{50}{\kilo\tonne}$ ultra-pure water in a large underground tank
-combined with 11200 \ac{pmt} to detect Cerenkov light, measured the ratio to $(N_{\nu_\mu} : N_{\nu_e})_\mathrm{observed} = (1.26 \pm 0.12) : 1$. Despite
-the lack of $\nu_\mu$ with respect to $\nu_e$, the single electron neutrino flux was in
-aggreement with excpectations, Superkamiokande measured a deficit in the muon neutrino flux. This could be explained by the
-flavour transition by neutrino oscilattion from $\nu_\mu \rightarrow \nu_\tau$ on their way to the detector which was not sensitive
-to tau neutrinos. \cite{superkamiokande} \\ Neutrino oscillation occur because the neutrino flavor eigenstates
-$\ket{\nu_l} (l = e, \mu, \tau)$ are not concurrent to the neutrino mass eigenstates $\ket{\nu_i} (i =1,2,3)$, but connected by
-\begin{align}
-    \ket{\nu_\alpha} = \sum_{i=1}^{3} \mathcal{U}^*_{\alpha i} \ket{\nu_i}
-\end{align}
-where $\mathcal{U}^*_{l l}$ denotes a complex $3 \times 3$ matrix, the so-called \ac{pnms}
-matrix.\footnote{It can be seen as analogue to the \ac{ckm} matrix in the quark sector.} The \ac{pnms} matrix can be parametrized by three different mixing angles
-($\theta_{12}$, $\theta_{13}$, $\theta_{23}$) and by one or three complex CP-violating phases
-($\delta$, $\alpha$, $\beta$)\footnote{Here, the existence of only three neutrino mass eigenstates as well as unitarity of the \ac{pnms} matrix is assumed.} \cite{review-cp-majorana-dirac}:
-\begin{align}
-    \mathcal{U}  = & \begin{pmatrix}
-        1 & 0                 & 0                \\
-        0 & \cos \theta_{23}  & \sin \theta_{23} \\
-        0 & -\sin \theta_{23} & \cos \theta_{23}
-    \end{pmatrix} \cdot
-    \begin{pmatrix}
-        cos \theta_{13}               & 0 & \sin \theta_{13} e^{-i\delta} \\
-        0                             & 1 & 0                             \\
-        -\sin \theta_{13} e^{i\delta} & 0 & \cos \theta_{13}
-    \end{pmatrix} \notag                 \\                \cdot
-                   & \begin{pmatrix}
-        \cos \theta_{12}  & \sin \theta_{12} & 0 \\
-        -\sin \theta_{12} & \cos \theta_{12} & 0 \\
-        0                 & 0                & 1
-    \end{pmatrix}
-    \cdot
-    \mathrm{diag}(1, e^{i\alpha}, e^{i\beta})
-\end{align}
-Following this, the probability to find $\ket{\nu_\beta} = \sum_{i=1}^{3} \mathcal{U}^*_{\beta i} \ket{\nu_i}$ can be expressed as \cite{neutrino-osci-probability}
-\begin{align} \label{eq:oscillation-probability}
-    \mathcal{P}(\nu_\alpha \rightarrow \nu_\beta) & = \braket{\nu_\beta}{\nu (t) }^2 \notag                                                                                                                                                                                 \\
-                                                  & = \left| \sum_i \mathcal{U}^*_{\beta i}\mathcal{U}_{\alpha i} e^{-E_i t}\right|^2 \notag                                                                                                                                \\                                                                                                                                                \\
-                                                  & = \delta_{\alpha \beta} - 4 \cdot \sum_{j > i} Re{J^{ij}_{\alpha \beta}} \sin^2 \frac{\Delta_{ij}}{2} + 2 \cdot \sum_{j > i} Im{J^{ij}_{\alpha \beta}} \sin \Delta_{ij}                                                 \\
-    \mathrm{with}\                                & \ket{\nu (t)} = \sum_{j} \mathcal{U}^*_{\alpha j} e^{-i E_j t} \ket{\nu_j}\ \mathrm{and} \ J^{ij}_{\alpha \beta} = \mathcal{U}_{\beta i} \mathcal{U}^*_{\alpha i} \mathcal{U}^*_{\beta j} \mathcal{U}_{\alpha j} \notag
-\end{align}
-where the phase can be approximated as $\frac{1}{2} \Delta_{i j} \approx 1.27 \left(\frac{\Delta m_{ij}^2 }{\mathrm{eV}^2}\right) \left(\frac{L}{\mathrm{km}} \right)
-    \left( \frac{\mathrm{GeV}}{E}\right)$ with $E$ the neutrino energy,
-$L$ the distance between source and detector and $\Delta m_{ij}^2 = m_j^2 - m_i^2$ the mass-squared difference of
-mass eigenstates $i$ and $j$. \\
-
-Because Equation \ref{eq:oscillation-probability} leads to the fact that the three neutrino mass eigenstates must be non-degenerate
-to allow neutrino oscillation, at least two out of the three neutrinos have to be massive. This is a clear hint of physics
-\ac{bsm} with up to 9 (7) new parameters to be determined by experiments for Majorana (Dirac) neutrinos: 3
-mixing angles, 3 neutrino masses, 3 (1) complex CP-violating phase.\footnote{Only looking at the oscialltions, the two additional CP-violating phases $\alpha$ and $\beta$ have no influence on the
-    oscillation probability because they cancel out, but can influence in lepton number violating processes (c.f below)} Because under experimental
-conditions $\Delta m_{21}^2 \ll \abs{\Delta m_{31}^2} \simeq \Delta m_{32}^2$ holds, Equation \ref{eq:oscillation-probability} can be simplified to an oscillation of only two
-neutrino flavors:
-\begin{align}
-    \mathcal{P}(\nu_\alpha \rightarrow \nu_\beta) = \sin^2 (2\theta) \sin^2 \left( 1.27 \left(\frac{\Delta m_{ij}^2 }{\mathrm{eV}^2}\right) \left(\frac{L}{\mathrm{km}} \right) \right)
-\end{align}
-Because atmospheric predominantly oscillate by the transformation of muon neutrinos into tau neutrinos, the mixing angle
-$\theta_{atm}$ is associated with $\theta_{23}$ so that $\Delta m_{atm}^2 = \Delta m_{23}^2$\footnote{It can be described by a two flavor oscillation plus $\theta_{13}$ is small and $\frac{\Delta m_{12}^2 L}{E} \ll 1$}
-Using the similar approximation for solar neutrinos, the mixing angle $\theta_{\odot}$ is associated with
-$\theta_{12}$ so that $\Delta m_{\odot}^2 = \Delta m_{12}^2$.  Since neutrinos interact with matter, but only electron neutrinos
-via charged current, the coherent forward scattering changes the oscillation in matter with respect to vacuum, an effect
-which can lead to a total conversion of $\nu_e$ into $\nu_\mu$/$\nu_\tau$ in the
-sun, the so-called \ac{msw} effect. Because the \ac{msw} effect depends on the sign of
-$\Delta m_{12}^2$, solar neutrino data for $\Delta m_{\odot}^2$ determines the sign to be positive. Because current
-neutrino experiments are not sensitive to $\Delta m_{31}^2$, the open sign of $\Delta m_{31}^2$ leads to two
-possibilities\footnote{According to the latest global fits, the \ac{no} regime is slightly favored over the \ac{io} regime. \cite{no-io-latest-results, no-io-latest-results2}}:
-\begin{enumerate}
-    \item \textbf{\ac{no}} (c.f. Figure \ref{fig:nu-mass-hierarchy} left plot):
-          \begin{itemize}
-              \item $m_1$ is the mass of the lightest mass eigenstate.
-              \item $m_1 < m_2 < m_3$, $\Delta m_{31}^2 > 0$
-              \item $m_2 = \sqrt{m_1^2 + \Delta m_{21}^2}$, $m_3 = \sqrt{m_1^2 + \Delta m_{31}^2}$
-          \end{itemize}
-    \item \textbf{\ac{io}} (c.f. Figure \ref{fig:nu-mass-hierarchy} right plot):
-          \begin{itemize}
-              \item $m_3$ is the mass of the lightest mass eigenstate.
-              \item $m_3 < m_1 < m_1$, $\Delta m_{31}^2 < 0$
-              \item $m_1 = \sqrt{m_3^2 + \Delta m_{23}^2 - \Delta m_{21}^2}$, $m_2 = \sqrt{m_3^2 + \Delta m_{23}^2}$
-          \end{itemize}
-\end{enumerate}
+It is forbidden in the \ac{sm} and is therefore a \ac{bsm} process with a decay rate of
+$T^{0\nu}_{1/2} \propto Q^5$ where $Q$ symbolizes the nuclear transition energy.  This lepton number violation
+could be linked to Baryon number violation via standard model sphaleron processes which is together with the two other
+Skharov conditions a necessary criteria for the dynamic production of baryon asymetry in the early universe, the dominance
+of baryionic matter over antimatter in the early universe\footnote{Standard model sphaleron processes are i.e. non-perturbative solutions to the electroweak ﬁeld equations. The three Sakharov
+    conditions are baryon number violation, $C$ and $CP$ violation as well as interactions out of thermal equilibrium.} \cite{Fukugita1986BarygenesisWithoutGrand, Sakharov1991ViolationOfcpinVariancecasymmetry} In the standard
+interpretation,  the decay is mediated by light massive Majorana neutrinos: the feynman diagram in Figure
+\ref{fig:0nbb} where the virtual  neutrino emitted at the first vertex is absorbed as a virtual anti-neutrino at the
+second vertex. In general, this process could also be mediated by other mechanisms which violate lepton number by two units
+($\Delta L = +2$). Hence, a black box, a system with input and ouput without knowledge of the conversion mechanism is
+needed for the description of the neutrinoless double beta decay.  If then the process does not contain any virtual Majorana
+neutrinos in the black box like for the exchange of R-parity violating supersymetric particles, right handed-currrents or
+Higss triplets, the connection between the $\neutrinolessdoublebeta$-decay and the Majorana theory cannot be drawn that sinmple
+anymore \cite{RODEJOHANN2011NeutrinoLessDouble, DellOro_2016NeutrinolessDoubleBeta}.  The Schechter-Valle theorem states that independent of the underlying process any
+realization that allows $\neutrinolessdoublebeta$-decay contains non-zero effective Majorana mass term which corresponds to the
+Majorana nature of the electron neutrinos\footnote{The theorem works under the assumption of a descirption of the weak interaction by a local gauge theory.} \cite{Schechter1982NeutrinolessDoubleUpbetadecay}. This is shown in Figure
+\ref{fig:schechter-valle}.
 \begin{figure}
     \centering
-    \includegraphics[width=\textwidth]{2-neutrino_physics/Nu_Mass_Hierarchies}
-    \caption{The two possible orderings for neutrinos: \acf*{no} and \acf*{io}. The neutrino mass eigenstates are a superposition of the ﬂavor eigenstates, and vice versa.}
-    \label{fig:nu-mass-hierarchy}
+    \includegraphics[width=0.8\textwidth]{2-neutrino_physics/schechter_valle_resize.pdf}
+    \caption{Schechter-Valle diagram where a none vanishing four loop Majorana mass term in case of a $\neutrinolessdoublebeta$-decay occurs
+        independent of the underlying mechanism in the black box. Figure taken from \cite{Duerr2011OnQuantitativeImpact}}
+    \label{fig:schechter-valle}
 \end{figure}
-As already mentioned, neutrinos are considered massless in the \ac{sm} and no mass-term occurs in the
-lagrangian (c.f. Equation \ref{eq:nu-lagrangian}).   Because of the neutrino oscillations, a mass term has to be added to
-the lagrangian which is generally a \textit{Dirac} mass term
-\begin{align}
-    \lagrangian_D^{\mathrm{mass}} = m_D \antipart{\nu} \nu = m_D (\antipart{\nu}_L \nu_R + \antipart{\nu}_R \nu_L) \ .
-\end{align}
-This \textit{Dirac} mass term extends the \ac{sm} by a new right-handed neutrino
-$\nu_R$ to couple the left-handed fermion field with the  right-handed one and allows mass generation via
-the Higgs mechanism.\footnote{The new right-handed neutrino has no gauge interactions at all.}  However, this mechanism does not explain the smallness of neutrino masses and
-requires special ﬁne-tuning because the scale of the corresponding Yukawa coupling is unnaturally small compared to the ones
-for other particles. \cite{neutrino-dirac-mass} \\ An alternative is a \textit{Majorana} mass term: Instead of
-introducing a new particle, one require that $\nu_R = (\nu_L)^C$ with $C$ the charge  conjugation so
-that the neutrino becomes its one anti-particle, a so-called Majorana particle. This Majorana mass-term can be written as
-\begin{align}
-    \lagrangian_{M, L}^{\mathrm{mass}} = \frac{1}{2} m_{M, L} \left( (\antipart{\nu}_L)^C \nu_L + \antipart{\nu}_L (\nu_L)^C \right) + \ \mathrm{h.c.}
-\end{align}
-However, a Majorana term in the \ac{sm} can only exist for truly neutral particles because in terms like
-$m_{M, L} (\antipart{\nu}_L)^C \nu_L$, $\nu_L$ annihilates a neutrino with $Y_W = -1$ whereas
-$(\antipart{\nu}_L)^C$ creates a neutrino with $Y_W = +1$ so that hypercharge is not conserved  and the
-interaction is not gauge invariant under $U_Y(1)$. If again a right-chiral neutrino singlet is introduced,
-also mass terms as
-\begin{align}
-    \lagrangian_{M, R}^{\mathrm{mass}} = \frac{1}{2} m_{M, R} \left( (\antipart{\nu}_R)^C \nu_R + \antipart{\nu}_R (\nu_R)^C \right) + \ \mathrm{h.c.}
-\end{align}
-are allowed without any constraints on $m_{M, R}$ because no interaction with the Higgs field is required. \\
-The two mass terms can combined in the most general form to
-\begin{align}
-    \lagrangian^{\mathrm{mass}} = \frac{1}{2}
-    \begin{pmatrix}
-        \antipart{\nu}_L & (\antipart{\nu}_R)^C
-    \end{pmatrix}
-    \underbrace{\begin{pmatrix}
-            m_{M, L} & m_D      \\
-            m_D      & m_{M, R}
-        \end{pmatrix}}_\mathcal{M}
-    \begin{pmatrix}
-        (\nu_L)^C \\
-        \nu_R
-    \end{pmatrix}
-    + \ \mathrm{h.c.}
-\end{align}
-which leads under the assumptions of $m_{M, L} = 0$, $m_D \ll m_{M, R}$ to eigenvalues of the matrix
-$\mathcal{M}$:
-\begin{align}
-    m_1 & = \frac{m_D^2}{m_{M, R}}                                                \\
-    m_2 & = m_{M, R} \left( 1 + \frac{m_D^2}{m_{M, R}^2} \right) \approx m_{M, R}
-\end{align}
-This mechanism is called the \texttt{Seesaw type I} mechanism\footnote{More Seesaw mechanisms for mass generation exist which are not discussed here. \cite{more-seesaw}} and provides with its light
-$m_1$ eigenstate and its heavy $m_2$ eigenstate  a natural way of small neutrino mass
-while the Yukawa coupling stays competible to the ones of other particles \cite{seesaw, seesaw2, seesaw3, seesaw4}.
+As already mentioned, the final state of the neutrinoless double beta decay contains only two electrons and the daughter
+nucleus. Because the mass difference between the daughter nucleus and the two electrons  is huge (e.g.
+$2 m_{e} = 2 \cdot \SI{511}{\kilo\eV} \ll m_{\geisotop} \approx \SI{70.9}{\giga\eV}$), the nuclear recoil can be neglected so that the two emitted electrons share the total energy
+$\qbb$ released in the decay and the experimental signature is a mono-energetic peak centered at the
+$\qbb$ value with the peak width determined by the detector resolution as illustrated in Figure
+\ref{fig:0nbb_signature}. 
 
 \end{document}
