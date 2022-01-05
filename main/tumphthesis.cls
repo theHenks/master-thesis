@@ -213,6 +213,9 @@ labelformat=brace, position=bottom]{subcaption}
 	\DeclareSIUnit\kev{\kilo\eV}
 	\DeclareSIUnit\mev{\mega\eV}
 	\DeclareSIUnit\gev{\giga\eV}
+	\DeclareSIUnit\year{yr}
+	\DeclareSIUnit\atoms{atoms}
+	\DeclareSIUnit\muons{muons}
 \fi
 
 % Ein paar Schriften für Sonderzeichen.
@@ -338,7 +341,11 @@ labelformat=brace, position=bottom]{subcaption}
 \newcommand{\nutau}{\ensuremath{\nu_\tau}}								% tau neutrino
 \newcommand{\antinutau}{\ensuremath{\antipart{\nu}_\tau}}				% tau anti-neutrino
 \newcommand{\geisotop}{\ensuremath{^{76}\mathrm{Ge}}}					% 76-Ge
+\newcommand{\thisotop}{\ensuremath{^{228}\mathrm{Th}}}					% Th-228
 \newcommand{\qbb}{\ensuremath{Q_{\beta \beta}}}							% Q beta beta
+\newcommand{\effmbb}{\ensuremath{\left< m_{\beta \beta} \right>}}		% effective majorana mass
+\newcommand{\order}[1]{\ensuremath{{\mathcal{O}({#1})}}}					% landau symbol
+
 
 
 % Ein paar Operatoren
