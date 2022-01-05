@@ -1,0 +1,383 @@
+\documentclass[../../../main/main.tex]{subfiles}
+% \graphicspath{{\subfix{../../figures/}}, {\subfix{../figures/}}, {../figures/}, {../../../figures/}}
+\graphicspath{{\subfix{../../figures/}}, {\subfix{../figures/}}}
+
+\begin{document}
+\ifSubfilesClassLoaded{
+    \begin{acronym}
+        \input{../../../main/acro.tex}
+    \end{acronym}
+    \printbibliography
+}{}
+\section{Semiconductor Detectors}
+
+\subsection{Detector basics}
+To describe detector physics, it is crucial to understand the physics  of the underlying material and their properties, for LEGEND
+especially germanium. Germanium is a solid crystal as well as a direct semiconductor and is widely used for the spectroscopic
+detection of ionizing radiation. Starting from the physcial fundamentals, a solid can be described by its underlying energy bands of
+the electrons in their shells which normally consist of two individual bands: the conduction band and the valence band (c.f. Figure
+\ref{fig:bandgaps})
+\begin{figure}
+    \centering
+    \includegraphics[width=0.8\textwidth]{2-neutrino_physics/insulator_conductor.pdf}
+    \caption{Band structure in solids for the cases of an insulator, a semiconductor and a conductor. In conductors, valence and conduction band are overlapping while the energy gap between the two bands is about $E_g \approx \SI{1}{\eV}$ in
+        semicondutcors and $E_g > \SI{5}{\eV}$ for insulators.}
+    \label{fig:bandgaps}
+\end{figure}
+Because electrons in the conduction are free to move, they contribute to the electrical conductivity of the material. As illustrated
+in Figure \ref{fig:bandgaps},  the two bands in conductors are overlapping so that electrons can move easily between the two
+bands for example by thermal excitation while in insulators the bands are sperarated by a large energy gap $E_g > \SI{5}{\eV}$ so
+that the valence band is fully occupied     and the conduction band is empty. In contrast, the band gap in semiconcutors is small
+(e.g. $E_g > \SI{0.66}{\eV}$ for Germanium) so that a valence electron can overcome the gap if it gains sufficient thermal energy
+while leaving an associated hole in the valence band which represents a net positive charge. The new conduction electron  and the hole
+always occur as a so-called \textit{electron-hole pair}. \\ This band gap in semiconductors can be used for radiation detection where a
+particle can enter the material under excitation of valence electrons into the conduction band.  This leads to the creation of a
+certain number of electron-hole pairs which are direct proportional to the absorbed enegry and can be represented by
+\begin{align} \label{eq:number_ehpairs}
+    n = \frac{E_{abs}}{\epsilon(T)}
+\end{align}
+with $\epsilon$ the average energy needed to create a electron-hole pair which is temperature dependent and can be
+calculated for germanium by \cite{Emery1965AverageEnergyExpended}
+\begin{align} \label{eq:epsilon_para}
+    \epsilon(T) = 2.2 \cdot E_g(T) + 1.99 \cdot E_g^{3/2}(T) \cdot \exp \left(4.75 \frac{E_g(T)}{T} \right)
+\end{align}
+Hereby, the energy dependent band gap can be described by Varshni's empirical formula which corresponds for germanium to
+\cite{Varshni1967TemperatureDependenceEnergy, Schaevitz2011IndirectAbsorptionGermanium}
+\begin{align} \label{eq:eg_para}
+    E_g(T) = E_g(\SI{0}{\kelvin}) - \frac{\SI{4.774e-4}{\eV \per \square\kelvin} \cdot T^2}{T + \SI{235}{\kelvin}}
+\end{align}
+If in the presence of an external electric field the so produced electrons and holes can be collected at the anode and the cathode,
+the deposited energy can be measured.  Following this, it is necessary to have a high number of electron-hole pairs created which can
+be achieved by a low $\epsilon(T)$ which would require a higher temperature as illustrated by the parametrization of
+$\epsilon(T)$ from Equation \ref{eq:epsilon_para} in Figure \ref{fig:epsilon_para}.
+\begin{figure}
+    \centering
+    \begin{subfigure}[t]{0.3\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{2-neutrino_physics/bandgap_plots/eh_Energy.pdf}
+        \caption{Parametrization of temperature dependent $\epsilon(T)$ for germanium}
+        \label{fig:epsilon_para}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.3\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{2-neutrino_physics/bandgap_plots/Bandgap_Energy}
+        \caption{Parametrization of temperature dependent band gap $E_g(T)$ for germanium}
+        \label{fig:eg_para}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.3\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{2-neutrino_physics/bandgap_plots/exc_Prob.pdf}
+        \caption{Temperature dependent transition probability from valence to conduction band for germanium}
+        \label{fig:transition_para}
+    \end{subfigure}
+    \caption{Parametrizations of $\epsilon(T)$, band gap energy $E_g(T)$ and transition probability $P(T)$ for germanium versus temperature.}
+    \label{fig:germanium_paras}
+\end{figure}
+On the other hand, a higher temperature also decreases the band gap as illustrated by the parametrization of $E_g(T)$
+from Equation \ref{eq:eg_para} in Figure \ref{fig:eg_para}. The probability of an electron to overcome the band gap by
+thermal excitation is described by a Boltzmann distribution \cite{knoll2010radiation}
+\begin{align}
+    P(T) \propto T^{3/2} \exp \left( -\frac{E_g}{2 k T} \right)
+\end{align}
+which increases strongly with higher temperatures as shown in Figure \ref{fig:transition_para}. The current induced by these electrons
+overcoming the band gap is called leakage current and is a source of noise while too high  leakge currents prevent the detectors from
+being functional. Therefore, a compromise has to be found which is typically at \ac{ln2} temperatures
+($T = \SI{77}{\kelvin}$) with $\epsilon(\SI{77}{\kelvin}) = \SI{2.96}{\eV}$ and $E_g(\SI{77}{\kelvin}) = \SI{0.73}{\eV}$ or at \ac{lar} temperatures
+($T = \SI{87}{\kelvin}$) with $\epsilon(\SI{87}{\kelvin}) = \SI{2.91}{\eV}$ and $E_g(\SI{87}{\kelvin}) = \SI{0.73}{\eV}$. \\ Because ideal crystals without any impurities
+cannot be produced, small residual crystal impurities are always included during manufacturing and affect the band gap and band
+levels. If an \textit{acceptor} impurity is included in the crystal, e.g. any group III element like boron in a crystal of group
+IV like germanium, the crystal is called p-type (presence of positive acceptor impurities) because e.g. an \textit{acceptor}
+atom with three valence electrons is inserted into a four four-valent crystal so that an additional hole is available as shown in
+Figure \ref{fig:acceptor_impurity}. On the other hand, if a \textit{donor} impurity is included in the crystal, e.g. any group V
+element like arsenic in a crystal of group IV like germanium, the crystal is called n-type (presence of  negative donor impurities)
+because e.g. an \textit{donor} atom with five valence electrons is inserted into a four four-valent crystal so that one
+additional electron is available as shown in Figure \ref{fig:donor_impurity}.
+\begin{figure}
+    \centering
+    \begin{subfigure}[t]{0.45\textwidth}
+        \centering
+        \includegraphics[width=1.0\textwidth]{2-neutrino_physics/impurities/ptype_ge.pdf}
+        \caption{Acceptor impurity}
+        \label{fig:acceptor_impurity}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.45\textwidth}
+        \centering
+        \includegraphics[width=1.0\textwidth]{2-neutrino_physics/impurities/ntype_ge.pdf}
+        \caption{Donor imourity}
+        \label{fig:donor_impurity}
+    \end{subfigure}
+    \caption{Acceptor and donor impurities in the case of germanium as group IV element with boron as acceptor impurity of group III which creates
+        an additional hole (p-type) \ref{fig:acceptor_impurity} and with arsenium as donor impurity of group V with which creates an additional
+        electron (n-type)}
+    \label{fig:impurities}
+\end{figure}
+Often times, both types of impurities are present in a crystal. Furhtermore, intenional doping can be used to compensate imbalances in
+the impurities as well as making electrical contact with semiconductor devices like readout systems \cite{knoll2010radiation}. \\ By
+combining this two types of materials as illustrated in \ref{fig:detector_combination}, free holes and free electrons can diffuse into the
+opposite material and recombine in the junction between these materials called p-n-junction. This so-called \textit{depletion zone}
+where no free charge carriers are left can be used as \textit{active volume} of a semiconductor detector.
+\begin{figure}
+    \centering
+    \includegraphics[width=0.6\textwidth]{2-neutrino_physics/impurities/pn_junction.pdf}
+    \caption{Combination of a p-type and n-type detector material where the free electrons and free holes diffuse into the opposite material and
+        recombine while leaving the so-called depletion zone without any free charge carriers.}
+    \label{fig:detector_combination}
+\end{figure}
+If a eletron-hole pair is produced in this \textit{active volume}, the electron and hole can be sperarated by an external electric
+field and read out by an amplification system. The semiconductor detector then acts as a $\mathrm{n}^+ - \mathrm{p} - \mathrm{p}^+$ diode. Furthermore,
+the width of the depleted zone can be enlarged by applying a positive bias voltage $V_{bias}$ to the n-type material which
+increases the potential difference at the p-n-junction which can be described in the relation
+\begin{align} \label{eq:depleted_region}
+    d \propto \left( \frac{V_{bias}}{e \cdot N_{impurity}}\right)^{1/2}
+\end{align}
+where $N_{impurity}$ is the net impurity concentration. When this so-called \textit{reverse bias voltage} is applied to the
+detector, the detector is called fully depleted if no free charge carrier are left in the depletion zone. This voltage is called
+\textit{depletion voltage} where the detector acts electrically as a capactitor with capacitance $C_D$ as soon as the
+\textit{depletion voltage} is reached.
+
+\subsection{High-purity germanium detectors}
+In the typical way of detector production which is also used for \acs{legend}, germanium detectors are made of a single
+crystal of p-type material. The p$^+$ contact or signal readout contact is formed by boron implantation with a
+thickness of around $\SI{100}{\nano\meter}$ to  build up a p-type junction. The n$^+$ contact to form the
+$\mathrm{n}^+ - \mathrm{p} - \mathrm{p}^+$ diode is formed by drifting lithium onto the surface of the detector with a thickness of around
+$1-\SI{2}{\milli\meter}$. To achieve then an \textit{active region} of $\mathcal{O}(\mathrm{cm})$, the impurity concentration has to be of
+$\mathcal{O}(\SI{e10}{\atoms\per\cubic\centi\meter})$ with a \textit{reverse bias voltage} of $\order{\mathrm{kV}}$. Germanium detectors with such low impurity
+concentrations are called \ac{hpge} detectors.
+
+\subsubsection{Signal formation and weighting potential}
+With a positive \ac{hv} applied to the $\mathrm{n}^+$ contact, the detector bulk can be fully depleted. If a
+particle now enters the detector bulk, electron-hole pairs are created along the trajectory and the signal formation process starts:
+since the electrons and holes are moving towards their electrodes, they induce mirror charges up to the point where all generated
+electron-hole pairs are collected at their certain electrode. The time it takes for the charges to be fully collected is collected is
+called drift time $\tau_{drift}$. The observable net charge $Q(t)$ and current $I(t)$ induced
+at the electrodes can be calculated by the Shockley-Ramon theorem to \cite{Shockley1938CurrentsToConductors, Ramo1939CurrentsInducedElectron}
+\begin{align}
+    Q(t) & = - Q \cdot [\Phi(\varvec{r}_h(t)) -  \Phi(\varvec{r}_e(t) )]                                                       \\
+    I(t) & = Q \cdot [\varvec{E}(\varvec{r}_h(t)) \cdot \varvec{v}_h(t) -  \varvec{E}(\varvec{r}_e(t) ) \cdot \varvec{v}_e(t)]
+\end{align}
+where $Q$ is the total charge of the incoming particle, $\Phi(\varvec{r})$ the weighting potential and
+$\varvec{E}(\varvec{r})$ the weighting field at position $\varvec{r}$ and $\varvec{r}_{h(e)}(t)$ and $\varvec{v}_{h(e)}(t)$
+the position and velocity of the hole (electron) cloud at time $t$, respectively. The weighting potential
+$\Phi(\varvec{r})$ can be computed by solving the Laplace equation
+\begin{align}
+    \laplace \Phi(\varvec{r}) = 0
+\end{align}
+for the particular detector geometry under the boundary conditions that the voltage at the $\mathrm{p}^+$ contact is unity
+$\Phi(\varvec{r}_{\mathrm{p}^+}) = 1$ and zero at the $\mathrm{n}^+$ contact $\Phi(\varvec{r}_{\mathrm{n}^+}) = 0$ which is only numerically solvable often
+times. The weighting field can then be obtained  by the gradient of the weighting potential \cite{knoll2010radiation}
+\begin{align}
+    \varvec{E}(\varvec{r}) = \nabla \Phi(\varvec{r})
+\end{align}
+The so produced signals are typically very small and need to be amplified with a \ac{csa}: the induced current at the
+$\mathrm{p}^+$ contact is converted  into a voltage signal and amplified. The detailed functionalities of
+\ac{csa}s is explained in the following sections. \\
+
+\subsubsection{Detector geometries}
+In the \acs{legend} experiments, three types of detector geometries are used which will be explained in this section. These
+detector types are shown in Figure  \ref{fig:geometries} together with their simulated weighting potential and the drift paths of
+some events in the bulk.
+\begin{figure}[h]
+    \centering
+    \begin{subfigure}[b]{0.3\textwidth}
+        \centering
+        \includegraphics[width=1.0\textwidth]{2-neutrino_physics/geometries/3_BEGe_fin.pdf}
+        \caption{\acf{bege} detector}
+        \label{fig:bege_geometry}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.3\textwidth}
+        \centering
+        \includegraphics[width=1.0\textwidth]{2-neutrino_physics/geometries/2_PPC_fin.pdf}
+        \caption{\acf{ppc} detector}
+        \label{fig:ppc_geometry}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.3\textwidth}
+        \centering
+        \includegraphics[width=1.0\textwidth]{2-neutrino_physics/geometries/4_ICPC_fin.pdf}
+        \caption{\acf{icpc} detector}
+        \label{fig:icpc_geometry}
+    \end{subfigure}
+    \caption{Overview of the detector types used in \acs{legend}: BEGe (a), PPC (b) and ICPC detector (c). The ﬁgure shows the electrode arrangements and indicates typical dimensions.
+        Moreover, the weighting potential inside the detector (blue and yellow areas correspond to low and high values, respectively), and the drift paths (red thin lines) are illustrated}
+    \label{fig:geometries}
+\end{figure}
+\begin{itemize}
+    \item \textbf{\ac{bege} detectors} have a low detector capacitance of $C_D \approx 3- \SI{5}{\pico\farad}$ at full depletion. As illustrated in Figure
+          \ref{fig:bege_geometry}, the detectors have a large cylindrical shape and a short length. The $\mathrm{p}^+$ contact has a
+          larger radius of up to $\SI{7}{\milli\meter}$ and is separated from the $\mathrm{n}^+$ contact which covers the whole bottom and
+          mantle surface by an insultating, passivated groove with a typical depth of $\SI{2}{\milli\meter}$ and an outer diameter of
+          $\SI{21}{\milli\meter}$. \ac{bege} detectors are less sensitive to surface backgrounds and have enhanced
+          \ac{psd} capabilities which enables efficient background rejection \cite{Agostini2011SignalModelingHigh, Agostini2019Characterization30}.
+    \item \textbf{\ac{ppc} detectors} are higher then \ac{bege} detectors while shwoing the same cylndrical shape as illustrated in
+          Figure \ref{fig:ppc_geometry}. The $\mathrm{p}^+$ contact is made by a small dimple in the center of the top surface with a
+          radius of $3 - \SI{4}{\milli\meter}$ and a depth of $1 - \SI{2}{\milli\meter}$ which leads to a lower capacitance of $C_D \approx 1 - \SI{2}{\pico\farad}$ at
+          full depletion compared to traditional semi-coaxial detectors which are no longer used in modern $\neutrinolessdoublebeta$ experiments
+          due to their poor \ac{psd} capabilities. In addition, \ac{ppc} detectors have lower energy threshold of
+          $<\SI{1}{\kilo\eV}$ which makes them usable in all kind of radiation applications inclduing low-energy nuclear reciols such as in
+          dark matter \cite{Aalseth2013CogentSearchFor, Giovanetti2015ADarkMatter} and coherent elastic neutrino-nucleus scattering \cite{Akimov2017ObservationCoherentElastic, Bonet2021ConstraintsElasticNeutrino}.
+    \item \textbf{\ac{icpc} detectors} are the largest of all three detector types with a typical cylindrical shape with radius up to
+          $\SI{100}{\milli\meter}$ and typical length of $80 - \SI{90}{\milli\meter}$ and have been proposed recently \cite{Cooper2011ANovelHpge}. The
+          $\mathrm{p}^+$ contact is located at the top surface separated from the $\mathrm{n}^+$ contact by an insulating groove
+          or passivation layer. In contrast to the other types, it features a concentric borehole which avoids undepleted regions together with
+          optimized electric fields in the inside. Since the singal discovery sensitivity can be easily increased by increasing the isotope
+          mass, \ac{icpc} detectors with their much higher masses of $\order{\SI{1}{\kg}}$ are favoured as baseline design for the
+          future ton-scale experiments like \acs{legend}-1000 because they fullfil the same advantages as \ac{bege} and
+          \ac{ppc} detectors in terms of low capacitance, low threshold and good backrgound rejection performance while haveing
+          $30 - 40\%$ lower surface to volume ratio which makes them less susceptible to surface backgrounds. Nevertheless, the
+          extended size increases drift times to values around $\tau_{drift} \approx \SI{2}{\micro\second}$ where collective effects like diffusion and self-repulsion
+          of the charge cloud have to be taken into account \cite{Comellato2021ChargeCarrierCollective}.
+\end{itemize}
+
+\subsection{Interaction of particles with matter}
+A key factor to fully understand radiation detectors is the interaction of particles with matter. In the following section, these
+fundamentals are explained ordered according to the type of the incoming particle.
+
+\subsubsection{Charged particles}
+Heavy charged particles with masses $\gtrsim \SI{1}{\giga\eV}$ interact via electromagnetic force in inelastic collisions  with the shell
+electrons of the atoms while they are traverse through matter leaving ions behind \cite{knoll2010radiation}. The Bethe-Bloch formula
+describes the average energy loss $\d E$ per unit path lenght $\d x$ for a single charged particle of
+charge $ze$ with velocity $v = \beta \speedoflight$ trough a material with number density $N$ and
+atomic number $Z$ \cite{knoll2010radiation}:
+\begin{align} \label{eq:bethe}
+    - \left< \frac{\d E}{\d x} \right> = \frac{4\pi e^4 z^2}{m_e v^2} NZ \left[ \log\left( \frac{2m_ev^2}{I}\right) - \log(1 -\beta^2) - \beta^2 \right]
+\end{align}
+with $m_e$ the electron mass, and $I$ the average excitation and ionization potential of the
+absorber material. Absorber materials with higher electtron density $NZ$ have a higher stopping power.  Because
+alpha particles have a $z=2$ and Equation \ref{eq:bethe} shows a $z^2$ dependence, they
+have a short mean free path which can be approximated by the \ac{csda} which assumes that the energy loss rate at every
+point of the trakc is equal to the total stopping power which is possible since alpha particle interactions mainly take place at a
+single site \cite{knoll2010radiation}. Figure \ref{fig:csda_alpha} illustrates the \ac{csda} for alpha particles  in
+germanium and \acs{lar} and shows that for alpha particles with energies $\order{\SI{1}{\mega\eV}}$ traverse only up to
+$\order{\SI{10}{\micro\meter}}$ and are therefore already stopped at the $\mathrm{p}^+$ and $\mathrm{n}^+$ contacts at the
+mantle surface of the detectors. \\
+\begin{figure}
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=1.0\textwidth]{2-neutrino_physics/csda/CSDA_range_alphas.pdf}
+        \caption{\acs{csda} range of alpha particles in germanium and \acs{lar}}
+        \label{fig:csda_alpha}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=1.0\textwidth]{2-neutrino_physics/csda/CSDA_range_electrons.pdf}
+        \caption{\acs*{csda} range of electrons in germanium and \acs*{lar}}
+        \label{fig:electrons_csda}
+    \end{subfigure}
+    \caption{\acf*{csda} for alphas \ref{fig:csda_alpha} and electrons \ref{fig:electrons_csda} in germanium and
+        \acl*{lar}}
+    \label{fig:csda}
+\end{figure}
+Because the Bethe formula in Equation \ref{eq:bethe} assumes that the mass of the incoming particle is much higher than for
+the shell electrons, these assumption can not be hold for electrons and positrons anymore. The energy loss due to excitation and
+ionization is more comples: low energy electrons loose their energy mainly via ionization wher above a certain critical energy
+$E_C$ the loss is dominated by Bremsstrahlung which is the radiation of a photon in the electrostatic field of a
+nucleus. The critical energy can be approximated by \cite{Thomson2013ModernParticlePhysics}
+\begin{align} \label{eq:ec_electrons}
+    E_C \approx \frac{\SI{800}{\mega\eV}}{Z} \ \rightarrow \  E_C^\mathrm{Ge} \approx \SI{25}{\mega\eV}
+\end{align}
+with $Z$ the nucleus charge. Follwoing Equation \ref{eq:ec_electrons} and the \ac{csda} for
+electrons shon in Figure \ref{fig:electrons_csda}, the energy loss is driven by ionization up to  $\order{\mathrm{MeV}}$ and the
+average path length in germanium and \ac{lar} is up to $\order{\mathrm{mm}}$. \\ Positrons behave almost the same as
+electrons and only differ if their are almost at rest at $E_{e^+} \lesssim \SI{10}{\kilo\eV}$ where they can annihilate with another electron from
+the absorber material under the prodcution of two photons with $E_\gamma = \SI{511}{\kilo\eV}$ each.
+
+\subsubsection{Gamma radiation}
+Gamma radiation as highly penetrating radiation is strongly dependent on the enrgy and the atomic number of the absorber material. The
+attenuation law of gamma rays in terms of mass attenuation is described by the Beer-Lambert law which is a formula for the the
+radiation intensity $I(x)$ \cite{knoll2010radiation}:
+\begin{align}
+    I(x)             & = I_0 \cdot \exp\left(- \lambda \frac{\mu}{\rho}\right) \ \mathrm{with} \ \lambda = \rho x \\
+    \frac{\mu}{\rho} & \propto \sum_i \sigma_i \notag                                                             \\
+                     & = \sigma_{PA} + \sigma_{IS} + \sigma_{PP} \label{eq:attenuation_coeff}
+\end{align}
+Here, $I_0$ is the initial intensity, $\mu$ the linear attenuation coefficient and
+$\rho$ the mass density of the absorber material. Figure \ref{fig:ge_attenuation} shows the total attenuation
+coefficient with all three relevant effects included. It is clearly visible that Compton scattering is the dominant process at the
+$\qbb$ value while the other two are about two orders of magnitude less dominant. 
+\begin{figure}
+    \centering
+    \includegraphics[width=0.8\textwidth]{2-neutrino_physics/interactionwithmatter/Germanium_Attenuation.pdf}
+    \caption{Attenuation coefficient $\mu/ \rho$ in $\geisotop$ as a function of the photon energy $E_\gamma$
+        where the three main processes, \acf*{pa}, \acf*{is} and \acf*{pp} are shown in their corresponding energy range.}
+    \label{fig:ge_attenuation}
+\end{figure}
+The total mass attenuation coefficient $\frac{\mu}{\rho}$ can be described by a sum of the cross sections $\sigma_i$
+of these three main interaction processes:
+\begin{enumerate}
+    \item \textbf{\Ac{pa}}: \Acl{pa} is most dominant at low energies up to about $\lesssim \SI{150}{\kilo\eV}$ for
+          $\geisotop$ where the incident photon is fully absorbed by one of the shell electrons and is subsequently emitted leaving
+          an excited absorber atom behind which is then de-excited by the emission of characteristic X-ray photons or Auger electrons. If the
+          electron is fully absorbed, a characteristic peak called \ac{fep} can be recongized in the energy spectrum
+          \cite{knoll2010radiation}.
+    \item \textbf{\Ac{is} (Compton scattering)}: Compton scattering is most dominant at energies in the range from $\SI{150}{\kilo\eV}$ to
+          $\SI{8}{\mega\eV}$ for $\geisotop$ where the photon scatters off a bound or free electron with an angle
+          $0 \leq \theta \leq \pi$ to its original direction. The energy of the scattered photon is reduced to
+          \begin{align}
+              E_\gamma' = \frac{E_\gamma}{1 + \frac{E_\gamma}{m_e \speedoflight^2} ( 1- \cos \theta)}
+          \end{align}
+          where the difference in energy is carried away from the electron recoil which is shown in Figure \ref{fig:compton}. Since the
+          electron share the total energy, Compton scattering is visible as the so-called Compton continuum in the enrgy spectrum with the
+          Compton edge, a visible shoulder at the maximum energy
+          \begin{align}
+              \mathrm{max}(E_e) = E_e(\theta = \pi) = \frac{2E_\gamma^2}{2E_\gamma + m_e \speedoflight^2}
+          \end{align}
+          \begin{figure}[ht!]
+              \centering
+              \includegraphics[width=0.4\textwidth]{2-neutrino_physics/interactionwithmatter/Compton_scattering.pdf}
+              \caption{Illustration of Compton scattering wher an incoming photon $\gamma$ scatters off an bound or free electron
+                  $e^-$ and is subsequently deflected through an angle $\theta$ with reduced energy
+                  $E_\gamma$}
+              \label{fig:compton}
+          \end{figure}
+          \pagebreak
+    \item \textbf{\Ac{pp} and pair annihilation}: \Acl{pp} is most dominant at energies $\gtrsim \SI{8}{\mega\eV}$ for
+          $\geisotop$ where the incident photon reacts with a nucleus in the absorber material so that it is converted into an
+          electron-positron pair (pair prodcution) while the pair shares the energy
+          \begin{align}
+              E_{\mathrm{pair}} = E_\gamma - 2 m_e \speedoflight^2 \ \mathrm{with} \ E_\gamma \geq 2 \cdot \SI{511}{\kilo\eV}
+          \end{align}
+          Following this, the positron is slowed down in the absorber material and subsequently annihilates with another electron (pair
+          annihilation) under the emiitance  of two photons with $\SI{511}{\kilo\eV}$ back to back which is illustrated in Figure
+          \ref{fig:pair_prod}. These two photons trigger a special event topology in a germanium detector:
+          \begin{figure}[h!]
+              \centering
+              \includegraphics[width=0.7\textwidth]{2-neutrino_physics/interactionwithmatter/pairProductionAnnihilation.pdf}
+              \caption{Pair production and pair annihilation where an incident photon interacts with the nucleus under production of an electron-positron.
+                  The positron is then slowed down and finally annihilates with another electron under the production of two $\SI{511}{\kilo\eV}$
+                  photons back to back.}
+              \label{fig:pair_prod}
+          \end{figure}
+          \begin{itemize}
+              \item If the process happens outside the detector, one of the two photons may enter the active volume leading to a characteristic
+                    $\SI{511}{\kilo\eV}$ peak in the energy spectrum.
+              \item If the process happens inside the detector, three possibilites exists:
+                    \begin{enumerate}
+                        \item If the two photons are absorbed inside the active volume, a gamma peak at the full initial energy $E_\gamma$ of the
+                              incident photon can be recongized in the energy spectrum called \acf{fep}.
+                        \item If one of the two photons can escape the active volume, a gamma peak at $E_\gamma - \SI{511}{\kilo\eV}$ is visible in the energy spectrum
+                              called \ac{sep}
+                        \item If both photons can escape the active volume, a gamma peak at $E_\gamma - 2 \cdot \SI{511}{\kilo\eV}$ is visible in the energy spectrum called
+                              \ac{dep}
+                    \end{enumerate}
+                    The explained spectral features are illustrated in the Figure \ref{fig:th228_energyspectrum} for a $\thisotop$ calibration
+                    measurement with a germanium detector \footnote{In principle, there is also the possibility that only a fraction of the energy of the annihilation photons is deposited in the detector.}.
+          \end{itemize}
+\end{enumerate}
+
+\begin{figure}[ht!]
+    \centering
+    \includegraphics[width=1.0\textwidth]{2-neutrino_physics/interactionwithmatter/SSE_MSE_Overview.pdf}
+    \caption{Energy spectrum of a $\thisotop$ calibration measurement: The \acf{fep} are events where the whole energy of
+        the incident photon is absorbed in the active volume, the \acf{sep} where one of the annihilation photons can escape the active volume and the \acf{dep} where
+        both annihilation photons can escape the active volume. The compton edge is characterized by the the maximum deflection angle of the
+        incident photon under Compton scattering where events after the Compton edge can happen due to multiple Compton scattering.}
+    \label{fig:th228_energyspectrum}
+\end{figure}
+
+\end{document}
