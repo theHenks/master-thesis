@@ -1,0 +1,49 @@
+\documentclass[../../../main/main.tex]{subfiles}
+% \graphicspath{{\subfix{../../figures/}}, {\subfix{../figures/}}, {../figures/}, {../../../figures/}}
+\graphicspath{{\subfix{../../figures/}}, {\subfix{../figures/}}}
+
+\begin{document}
+\ifSubfilesClassLoaded{
+    \begin{acronym}
+        \input{../../../main/acro.tex}
+    \end{acronym}
+    \printbibliography
+}{}
+A typical readout chain for \ac{hpge} detectors is shwon in Figure \ref{fig:hpge_readoutchain}. The detector operated as a diode is biased with the
+\ac{hv} as reverse bias voltage and acts electronically as capacitor $C_D$ in the circuit.
+\begin{figure}
+    % \centering
+    \includegraphics[width=\textwidth]{3-legend200/signal_architecture/schematic_readoutHPGe/schematic_florian_clean.pdf}
+    \caption{Example of a readout chain for \ac{hpge} detectors where the detector with its bias voltage is followed by the \acl{csa} which integrates the
+        charge and outputs a voltage signal which is then send to a \acl{daq} system which digitizes the signals before enabling the further \acl{dsp}
+        with the energy reconstruction etc. Plot idea from \cite{frank_thesis}.}
+    \label{fig:hpge_readoutchain}
+\end{figure}
+When energy is deposited in the detector bulk, a charge signal is created whose proportional to the energy deposited. The signal is then integrated by the
+\acf{csa} and a voltage signal is realeased as output. The voltage signal can then processed by a \ac{daq} system to digitize the macroscopic
+signal before enabling further offline \ac{dsp} to extract energy information etc. In \geisotop-based \neutrinolessdoublebeta decay searches, the detector
+and the \ac{csa} are typically operated at cryogenic temperatures like e.g. $\SI{87.2}{\kelvin}$ for \ac{lar}. Since \ac{dsp}
+enables the possibility for offline analysis, \ac{psd} techniques can easily be applied and a number of different shaping filter can be used to increase
+resolution and effectively reject radioactive backgrounds.
+
+\subsection{\Acf{csa}}
+In a typical signal from \ac{hpge} detctors, a energy deposition of $\SI{1}{\mega\eV}$ in germanium corresponds to $\num{3.38e5}$ electron-hole
+pairs which creates a charge of $Q_S \approx \SI{55}{\femto\coulomb}$ with a signal collection time of $\order{\SI{100}{\nano\second}}$ wherefore the signal can be modeled as a short delta-like
+current pulse. Since the physcial quantity of interest is the deposited energy, this short current pulse has to be integrated to get
+\begin{align}
+    E \propto Q_S = \int I_S(t) dt
+\end{align}
+In \ac{hpge} detector systems, the main purpose of a \ac{csa} is to perform this integration while returning a voltage output signal in a
+range which is amplified so that it can be processed by the \ac{daq}. A configuration of the most simple \ac{csa} can be found in Figure
+\ref{fig:simple_csa}.
+\begin{figure}
+    \centering
+    \includegraphics[width=0.6\textwidth]{3-legend200/signal_architecture/schematic_csa/schematic_simpleCSA.pdf}
+    \caption{Basic configuration of a \acl{csa} where a feedback capacitor $C_F$ is in parallel with a \acl{opamp} with gain
+        $-A$. The input signal is modeled as a delta-like current pulse. Figure idea from \cite{Spieler2003FrontEndElectronics}.}
+    \label{fig:simple_csa}
+\end{figure}
+It consists of a feedback capacitor $C_F$ in parallel with a \ac{opamp} with gain $-A$ which is commonly known as a
+integrator.  \subsection{Requirements for \neutrinolessdoublebeta decay experiments}
+
+\end{document}

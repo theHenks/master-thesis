@@ -1,0 +1,50 @@
+\begin{figure}
+\begin{center}
+\begin{circuitikz}[scale=0.8, transform shape] 
+\draw
+(0,2.3) -- (5.5,2.3)
+(0,-2.3) -- (11.5,-2.3)
+
+(0,-2.3) to [ioosource, l=$Q\delta(t)$, -] (0,2.3) 
+(2.4,-2.3) to [capacitor, l=$C_{\text{D}}+C_{\text{i}}$, *-*] (2.4,2.3) 
+
+(4,-1.3) to [generic, l=$R_{\text{p}}$, -] (4,1.3)
+(5,-1.3) to [ioosource, -] (5,1.3) 
+
+(4.5,-2.3) node[circ]{} to (4.5,-1.3) node[circ]{}
+(4.5,2.3) node[circ]{} to (4.5,1.3) node[circ]{}
+
+(4,-1.3) -- (5,-1.3)
+(4,1.3) -- (5,1.3)
+
+(5.5,2.3) to [generic, l=$R_{\text{s}}$, -] (7,2.3)
+(7,2.3) to [ioosource, l=$1/f$, -] (8.5,2.3)
+(8.5,2.3) to [ioosource, l=$s$, -] (10,2.3)  
+
+(10,2.3) to [amp, t=A, -] (11.5,2.3) 
+
+(11.5,2.3) -- (11.5,0.3)
+(11.5,-2.3) -- (11.5,-0.3)
+
+(11.5,0.3) -- (12,0.3)
+(11.5,-0.3) -- (12,-0.3)
+
+(12,-0.5) -- (12,0.5)
+(12,-0.5) -- (13.8,-0.5)
+(12,0.5) -- (13.8,0.5)
+(13.8,-0.5) -- (13.8,0.5)
+; 
+ 
+\draw[-latex] (-0.4,-0.3) -- (-0.4,0.3); 
+ 
+\draw
+(5.5,0) node[] {p}[]
+(10.75,3.6) node[] {Noiseless}[]
+(10.75,3.1) node[] {preamplifier}[]
+(12.9,0) node[] {Digitizer}[]
+;
+\end{circuitikz}
+\end{center}
+\caption[Signal and noise sources in the readout system of a HPGe detector.]{Signal and noise sources in the readout system of a HPGe detector. The output signal transmitted to the digitizer is modeled as the output of a noiseless preamplifier, connected to a detector with capacitance $C_{\text{D}}$, a series voltage generator (index $s$), and a parallel current generator (index $p$). The current signal is modeled as a delta-like charge pulse $Q\delta(t)$, and the CSA input capacitance is denoted as $C_{\text{i}}$. Plot idea from \cite{Radeka1988, Agostini2015}.}
+\label{graph:noise_circuit}
+\end{figure}

@@ -9,25 +9,214 @@
     \end{acronym}
     \printbibliography
 }{}
-\section{The Large Enriched GErmanium Experiment for $\neutrinolessdoublebeta$ Decay}
-This chapter explains the detailed plans for the \acs{legend} experiment in its two phases, namely
-\acs{legend}-200 and \acs{legend}-1000 as well as their contributing backgrounds and
-sensitivity. The \ac{legend} experiment and its collaboration aim to a ton-scale search for $\neutrinolessdoublebeta$ decay in $\geisotop$ in a 
-phased approach with a discovery potential beyond $\SI{e28}{\year}$ which would scan the whole \acf{io} area (c.f. Section !) \cite{}
-In addition, it will give a short overview about the two predecessor experiments, namely the
-European-based \acs{gerda} experiment and the US-based \ac{mjd} experiment.
-\subsection{Predecessor experiments} 
-\subsubsection{\acs{gerda}} The \acf{gerda} experiment was a
-$\geisotop$ based $\neutrinolessdoublebeta$ low-background experiment using \ac{hpge}
-detectors located at the \ac{lngs} where the gran sasso massif of $\SI{3500}{\meter}$ water
-equivalent (m.w.e.) reduced hadronic particles of cosmic ray showers and the muon flux at the experiment site
-by about six orders of magnitude to $\Phi_\mu \approx \SI{1.25}{\muons\per\square\meter\per\hour}$ \cite{Agostini2013ResultsNeutrinolessDouble, 2017BackgroundFreeSearch, Ackermann2013TheGerdaExperiment, Agostini2018UpgradeForPhaseii}.
+\section{The Large Enriched Germanium Experiment for $\neutrinolessdoublebeta$ Decay}
+This chapter explains the detailed plans for the \acs{legend} experiment in its two phases, namely \acs{legend}-200 and
+\acs{legend}-1000 as well as their contributing backgrounds and sensitivity. The \ac{legend} experiment and its
+collaboration aim to a ton-scale search for $\neutrinolessdoublebeta$ decay in $\geisotop$ in a  phased approach with a discovery
+potential beyond $\SI{e28}{\year}$ which would cover the whole \acf{io} in the neutrino sector (c.f. Section !)
+\cite{legendcollaboration2021legend1000}. In addition, it will give a short overview about the two predecessor experiments, namely the European-based
+\acs{gerda} experiment and the US-based \ac{mjd} experiment.
+
+\subsection{Predecessor experiments}
+
+\subsubsection{\acs{gerda}}
+The \acf{gerda} experiment was a $\geisotop$ based $\neutrinolessdoublebeta$ low-background experiment using
+\ac{hpge} detectors located at the \ac{lngs} where the gran sasso massif of $\SI{3500}{\meter}$ water equivalent
+(m.w.e.) reduced hadronic particles of cosmic ray showers and the muon flux at the experiment site by about six orders of magnitude to
+$\Phi_\mu \approx \SI{1.25}{\muons\per\square\meter\per\hour}$ \cite{Agostini2013ResultsNeutrinolessDouble, 2017BackgroundFreeSearch, Ackermann2013TheGerdaExperiment, Agostini2018UpgradeForPhaseii}.
+
 \subsubsection{\acl{mjd}}
-Majorana Demonstrator absatz fehlt hier noch
+Majorana Demonstrator still missing.
+
 \subsection{LEGEND-200}
+In the first phase of the \acl{legend} experiment called \ac{legend}-200, up to $\SI{200}{\kg}$ of
+\ac{hpge} detectors will be operated for a period of  about five years in the existing \ac{gerda} infracstructure at
+\ac{lngs} giving a target exposure of $M\cdot t = \SI{1}{\tonne\year}$. As direct follow up experiment of \ac{gerda},
+\ac{legend}-200 also deploys the detectors in \ac{lar} which acts both as cooling medium as well as an active
+shielding. The \ac{lar} veto system which was developed in \ac{gerda} phase II uses the scintilattion light in
+\ac{lar} with higher optical purity to increase the attenuation length to $> \SI{60}{\centi\meter}$ at $\SI{128}{\nano\meter}$. Since
+the detectors are surrounded by novel \ac{wlsr} to shift the wavelength of the scintillation to reflect visible light which can
+then be readout, one can set veto cuts on $\mu$ events as well as on $\gamma$ events which can escape the active
+volume of detectors. This setup is illustrated in Figure \ref{fig:l200_strings}.
+\begin{figure}
+    \centering
+    \includegraphics[width=0.8\textwidth]{2-neutrino_physics/l200/L200_strings.pdf}
+    \caption{Artistic views of the LEGEND-200 setup. The figures show details of the detector array conﬁguration (circular arrangement of
+        strings, and of the \ac{lar} veto system (light-guiding ﬁbers). Figures provided by M. Busch and M. Willers.}
+    \label{fig:l200_strings}
+\end{figure}
+Following the approach from \acl{mjd}, an enhanced signal readout electronics solution is in use which further reduces electronic
+noise and therefore energy resolution and \ac{psd} performance. Parts of this work show status and further improvements of this
+setup in the \ac{legend}-200 setup at \ac{lngs}. \\ In addition, novel low-mass base plates made of active transparent
+\ac{pen} (c.f. Figure \ref{fig:pen}) are used for detector holding structure since they are also scintillating to improve light collection efficiency of the
+\ac{lar} veto system \cite{Efremenko2019UsePolyethyleneNaphthalate}. Last but not least, the clean room was modified togther with a novel lock system
+and a new detector mounting system and	    a novel \ac{daq} system was deployed.
+\begin{figure}
+    \centering
+    \includegraphics[width=0.6\textwidth]{2-neutrino_physics/l200/PEN_plate.pdf}
+    \caption{Low-mass \acf{pen} plates as drawing (left) and photograph where the scintillating properties are clearly shown in the blue region.
+        Figures provided by L. Manzanillas.}
+    \label{fig:pen}
+\end{figure}
+At the moment, \ac{legend}-200 has started with first measurements with 4 detectors in November 2021 for which results are shown in
+Section . However, construction and manufacturing of electronic components, detectors etc. is still ongoing. Since the cryostat is filled with
+purified \ac{lar} and parts of the readout system and the \ac{daq} are ready to start taking measurements, several
+test campaigns are currently ongoing to verify the functionality of all components together in the real setup at \ac{lngs}.
 
 \subsection{LEGEND-1000}
+The final stage of the \ac{legend} experiment, called \ac{legend}-1000	will operate up to $\SI{1000}{\kg}$ of
+\ac{hpge} detectors for $\SI{10}{\year}$ to reach a target exposure of $M\cdot t = \SI{10}{\tonne\year}$ \cite{legendcollaboration2021legend1000}. The
+baseline designs contains the operation of $\sim 200 - 300$ \ac{icpc} detectors with masses of $\sim 2 - \SI{3}{\kg}$ each.
+The current strategy plans to operate the detectors in four or five batches with loads of around $\SI{250}{\kg}$ or
+$\SI{200}{\kg}$ each in separate \ac{lar} cryostats so that single batches can already start data taking will others are
+still under construction. The artistic view of the experiment is illustrated in Figure \ref{fig:l1000_setup}.
+\begin{figure}
+    \centering
+    \includegraphics[width=\textwidth]{2-neutrino_physics/l1000/L1k_setup.pdf}
+    \caption{Artistic view of the \ac{legend}-1000 setup with the detector strings installled in several re-entrant tubes made from ultra-pure
+        electroformed copper. Each tube is filled with \acl{uglar} while the cryostat itself is filled with normal \ac{lar}.
+        Figures provided by M. Busch.}
+    \label{fig:l1000_setup}
+\end{figure}
+The baseline designs sets the tubes to be made from ultra-pure electroformed copper filled with so-called \ac{uglar} which has
+lower contents of the radioactive isotopes $^42\mathrm{Ar}$ and $^39\mathrm{Ar}$ due to its extraction from deep mines while the
+outer cryostat is filled with normal \ac{lar}. The exclusive use of \ac{icpc} detectors further suppresses surface
+alpha events. As experiment sites, \acs{snolab} as well as \ac{lngs} are taken into consideration where
+\acs{snolab} has by far the lowest muon flux in the laboratory and therefore background index \cite{legendcollaboration2021legend1000}. Since the
+\ac{lngs} as experiment site has several advantages in terms of construction, new event topology discrimination techniques
+together with delayed coincidence cuts are under development to suppress $^{77(m)}\mathrm{Ge}$ as the main in-situ cosmogenic background
+contributor \cite{Wiesinger2018VirtualDepthActive}. \\ Another important step towards \ac{legend}-1000 is the development of new readout
+electronics based on the use of custom-designed \ac{asic} technology to integrate the entire \acf{csa} into a single
+chip. This would allow to get access to the ultimate spectral and noise performance and also further reduce backgrounds coming from the readout
+electronics by the reduction of sheer mass near to the detectors \cite{Edzards2020InvestigationAsicBased}. One of the main objectives of this work was to
+demonstrate the status of such newly developed \ac{asic} based readout electronics. More details of the signal readout electronics
+of \ac{legend}-1000 will be discussed in Chapter
 
-\subsection{Overview and backgrounds in $\neutrinolessdoublebeta$ decay searches}
+\subsection{Overview and backgrounds in $\neutrinolessdoublebeta$ decay searches with $\geisotop$}
+Figure \ref{fig:radio_backgrounds} illustrates typical background events appearing inside a detector. Radioactive decays and there decay chains are
+one of the main background sources since small amounts of the isotopes can be contained inside detector material and nearby components.
+\begin{figure}
+    \centering
+    \includegraphics[width=0.8\textwidth]{2-neutrino_physics/backgrounds/0vbb_background_v2.pdf}
+    \caption{Typical radioactive backgrounds inside a $\geisotop$ \ac{hpge} detector. While gamma events typically take place at
+        multiple locations due to the Compton scattering, alpha and beta events can only penetrate the surface.}
+    \label{fig:radio_backgrounds}
+\end{figure}
+$^{238}\mathrm{U}$ and $^{232}\mathrm{Th}$ can have gamma backgrounds with $E_\gamma > \SI{2}{\mega\eV}$
+where at the $\qbb$-value \chem{208}{Tl} and \chem{214}{Bi} lead to contributions with energy deposits in the
+signal \ac{roi}. Surface alpha events can arise from surface contaminations with \chem{222}{Rn} and
+\chem{210}{Po}. On the other hand, surface beta events from the long-lived isotopes \chem{42}{Ar} and \chem{42}{K}
+in the $\mathrm{n}^+$ contact cause problems in the $\qbb$ \ac{roi}. In addition, cosmogenic activation
+trough muons  creates \chem{68}{Ge} and \chem{60}{Co} which also produce beta and gamma backgrounds in the
+\ac{roi} and can furthermore  produce low- and high-energy neutrons by hitting the rocks which causes de-excitation and capture
+reactions. \\ The anticipated backgrounds for the two \ac{legend} stages are illustrated in Figure \ref{fig:bi}. The
+overall \acf{bi} for both experiments is shown in Table \ref{tab:bi}.
+\begin{table}
+    \centering
+    \caption{Overall \acf{bi} for \ac{legend}-200 and \ac{legend}-1000 based on Monte Carlo simulations and verified by
+        material screening. While \ac{legend}-200 wants to improve by a factor of two compared to \ac{gerda}, \ac{legend}-1000 wants to even improve by a factor of 10 \cite{legendcollaboration2021legend1000}.}
+    \label{tab:bi}
+    \begin{tabular}{c||c|c|l}
+                       & \ac{legend}-200 & \ac{legend}-1000 & Units                                 \\
+        \hline \hline
+        $\mathrm{BI}<$ & \num{2e-4}      & \num{1e-5}       & \si{\cts\per\kilo\eV\per\kg\per\year} \\
+        $\mathrm{BI}<$ & \num{0.6}       & \num{0.03}       & \si{\cts\per\fwhm\per\tonne\per\year}
+    \end{tabular}
+\end{table}
+\begin{figure}
+    \centering
+    \begin{subfigure}[b]{0.8\textwidth}
+        \centering
+        \includegraphics[width=1.0\textwidth]{2-neutrino_physics/backgrounds/BackgroundEstimates_2020_07_30_200.pdf}
+        \caption{\ac{legend}-200}
+        \label{fig:bi_l200}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.8\textwidth}
+        \centering
+        \includegraphics[width=1.0\textwidth]{2-neutrino_physics/backgrounds/BackgroundEstimates_2021_04_13_1K.pdf}
+        \caption{\ac{legend}-1000}
+        \label{fig:bi_l1000}
+    \end{subfigure}
+    \caption{Anticipated backgrounds in \ac{legend}-200 in \ref{fig:bi_l200} and \ac{legend}-1000 in \ref{fig:bi_l1000}.
+        Colored bars provide the estimated background contributions, while grey bars indicate $1\sigma$ uncertainties due to uncertainties in the screening measurements and Monte Carlo simulations. For
+        the contributions of U, Th internal to germanium detectors, and for the alpha emitters on detector surfaces, only upper limits are estimated. Plot courtesy of the LEGEND collaboration.}
+    \label{fig:bi}
+\end{figure}
+With experiment running times of five years for \ac{legend}-200 and ten years for \ac{legend}-1000, this
+\ac{bi} would allow to achieve the target decay half-life  of $T^{0 \nu}_{1/2} > \SI{e27}{\year}$ for \ac{legend}-200 and
+$T^{0 \nu}_{1/2} > \SI{e28}{\year}$ for \ac{legend}-1000 as illustrated in Figure \ref{fig:ds_sensitivity}.
+\begin{figure}
+    \centering
+    \includegraphics[width=0.8\textwidth]{2-neutrino_physics/backgrounds/LEGEND_DS_sensitivity.pdf}
+    \caption{Evolution of the signal discovery sensitivity as a function of the experiment running time where the sensitivity is calculated assuming by
+        simple counting analysis and using the inversion of Poissonian probabilites \cite{Agostini2017DiscoveryProbabilityNext}}
+    \label{fig:ds_sensitivity}
+\end{figure}
+To deal with these various backgrounds, background rejection strategies are applied in \ac{legend} which are illustrated in
+\ref{fig:background_rejection}.
+\begin{figure}
+    \centering
+    \includegraphics[width=0.95\textwidth]{2-neutrino_physics/backgrounds/background_rejection.png}
+    \caption{Graphical representation of the background reduction strategy of \ac{legend}. The anticipated backgrounds can be largely rejected by
+        using muon and liquid argon veto systems, as well as scintillating materials, such as detector holders made from \ac{pen}. These techniques are supported by analysis methods such as detector anti-coincidence
+        cuts and pulse shape discrimination techniques to reject multi-site events, and alpha and beta surface events. Figure and caption from \cite{Edzards2020TheFutureNeutrinoless}.}
+    \label{fig:background_rejection}
+\end{figure}
+\begin{figure}
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{2-neutrino_physics/backgrounds/sse.png}
+        \caption{\Acf{sse}}
+        \label{fig:sse}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=1.0\textwidth]{2-neutrino_physics/backgrounds/mse.png}
+        \caption{\Acf{mse}}
+        \label{fig:mse}
+    \end{subfigure}
+    \vfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=1.0\textwidth]{2-neutrino_physics/backgrounds/nplus.png}
+        \caption{$\mathrm{n}^+$ surface event}
+        \label{fig:nplus}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=1.0\textwidth]{2-neutrino_physics/backgrounds/pplus.png}
+        \caption{$\mathrm{p}^+$ event}
+        \label{fig:pplus}
+    \end{subfigure}
+    \caption{Charge and current signal of a \acl{sse} in \ref{fig:sse}, \acl{mse} in \ref{fig:mse}, $\mathrm{n}^+$ surface event in \ref{fig:nplus} and $\mathrm{p}^+$ event in
+        \ref{fig:nplus}}
+    \label{fig:events_topology}
+\end{figure}
+Here, muon events can be rejected by the dedicated muon veto based on Cherenkov light in water which can be read out by \acl{pmt}.
+In addition, the \ac{lar} veto system also detects scintilation light from muon events which is read out by optical fibers. The
+detctor holders are made out of \ac{pen} which scintilates as active material light which can also be read out with the
+\ac{lar} veto system. Furhtermore, detector anti-coincidence cuts can reject \ac{mse} in several detectors. In
+addition, the so-called \acf{psd} is used to reject Compton scattered \ac{mse} inside one detector as well as
+surface events coming from the radioactive impurities as described above. Figure \ref{fig:sse} and \ref{fig:mse} show
+typical waveforms of  the charge and current signal of a \ac{sse} and \ac{mse} event. While the total energy
+$E$ of both events is the same, the charge current shows topological differences which can be used to discriminate between
+the events and reject \ac{mse} events since the signal of $\neutrinolessdoublebeta$ decay is a \ac{sse} event with
+energy deposition within a $\sim \SI{1}{\milli\meter\cubed}$ volume. \\
+In the analysis, this can be fulfilled by the ratio $A/E$ of the maximum amplitude of the current $A$ and the amplitude of the charge pulse $E$ (energy). 
+In a typical calibration run, \chem{228}{Th} is often used as calibration source which has a \ac{fep} at $\SI{2614.5}{\kilo\eV}$, a \ac{sep} at $\SI{2103.5}{\kilo\eV}$ and
+a \ac{dep} at $\SI{1592.5}{\kilo\eV}$. In the analysis, the $A/E$ is then tuned such that 90\% of the \ac{sse}s (signal like events) in this \ac{dep} surrive while the \ac{sep} and \ac{fep} 
+can be used to determine the surrival efficiencies in the Compton continuum. This leads to a surrival band of \ac{sse}s in the $A/E$ distribution which is shown in Figure \ref{fig:aoe_example}.
+\begin{figure}
+    \centering
+    \includegraphics[width=0.9\textwidth]{2-neutrino_physics/backgrounds/AoE_example.pdf}
+    \caption{Normalized $A/E$ distribution for a \chem{228}{Th} calibration run as a function of energy with the \ac{sse} band located around $A/E = 1$. \ac{mse}s and $\mathrm{n}^+$ surface events have $A/E < 1$ while events close to the $\mathrm{p}^+$ contact have $A/E > 1$.}
+    \label{fig:aoe_example}
+\end{figure}
+In addition, also $\mathrm{n}^+$ surface events as well as events close to the $\mathrm{p}^+$ signal readout contact show topolgy differences in the charge and current signal as illustrated in Figures \ref{fig:nplus} and \ref{fig:pplus}.
+By using the same quantitive discriminator, cuts on these events can be set which is described in detail in \cite{frank_thesis}.
 
 \end{document}

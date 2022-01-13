@@ -92,7 +92,8 @@
 
 % feynman package
 \usepackage{feynman}
-
+% circuitikz
+\usepackage{circuitikz}
 
 % color definitions
 \usepackage{color}                          
@@ -149,6 +150,31 @@
 	bibstyle=numeric,citestyle=numeric-comp
 	}{biblatex}
 \RequirePackage{biblatex}
+% \renewbibmacro*{doi+eprint+url}{%
+%   \iftoggle{bbx:doi}
+%     {\iffieldundef{url}{\printfield{doi}}{}}
+%     {}%
+%   \newunit\newblock
+%   \iftoggle{bbx:eprint}
+%     {\usebibmacro{eprint}}
+%     {}%
+%   \newunit\newblock
+%   \iftoggle{bbx:url}
+%     {\usebibmacro{url+urldate}}
+%     {}}
+\renewbibmacro*{doi+eprint+url}{%   
+	\iftoggle{bbx:url}     
+		{\iffieldundef{doi}{\usebibmacro{url+urldate}}{}}     
+		{}%   
+	\newunit\newblock   
+	\iftoggle{bbx:eprint}     
+		{\usebibmacro{eprint}}     
+		{}%   
+	\newunit\newblock   
+	\iftoggle{bbx:doi}     
+		{\printfield{doi}}     
+		{}
+} 
 % \RequirePackage{bibtex}
 
 \IfFileExists{\jobname.bib}{\addbibresource{\jobname.bib}}{\relax}%
@@ -216,6 +242,9 @@ labelformat=brace, position=bottom]{subcaption}
 	\DeclareSIUnit\year{yr}
 	\DeclareSIUnit\atoms{atoms}
 	\DeclareSIUnit\muons{muons}
+	\DeclareSIUnit\cts{cts}
+	\DeclareSIUnit\fwhm{FWHM}
+	\DeclareSIUnit\eminus{\text{\ensuremath{e^-}}}
 \fi
 
 % Ein paar Schriften für Sonderzeichen.
@@ -344,7 +373,11 @@ labelformat=brace, position=bottom]{subcaption}
 \newcommand{\thisotop}{\ensuremath{^{228}\mathrm{Th}}}					% Th-228
 \newcommand{\qbb}{\ensuremath{Q_{\beta \beta}}}							% Q beta beta
 \newcommand{\effmbb}{\ensuremath{\left< m_{\beta \beta} \right>}}		% effective majorana mass
-\newcommand{\order}[1]{\ensuremath{{\mathcal{O}({#1})}}}					% landau symbol
+\newcommand{\order}[1]{\ensuremath{{\mathcal{O}({#1})}}}				% landau symbol
+\newcommand{\chem}[2]{\ensuremath{{^{#1}\mathrm{#2}}}}					% chemical symbols
+\newcommand{\enc}{\ensuremath{{\mathrm{ENC}}}}					  		% ENC noise
+\newcommand{\fwhm}{\ensuremath{{\mathrm{FWHM}}}}					  		% FWHM 
+
 
 
 
@@ -406,7 +439,7 @@ labelformat=brace, position=bottom]{subcaption}
 
 % on my own
 
-
+\RequirePackage{extarrows}
 
 \if@noloadhyperref
 	\relax
@@ -627,7 +660,9 @@ labelformat=brace, position=bottom]{subcaption}
             \centering \dotfill \\
             Signature
 		\end{minipage}}
-
+% für abkürzungen
+% \RequirePackage[nohyperlinks, printonlyused, withpage, smaller]{acronym}
+\RequirePackage[printonlyused, withpage, smaller]{acronym}
 \newcommand{\listacroname}{List of Abbreviations}
 \newcommand{\listofabbreviations}{
 	% \clearpage

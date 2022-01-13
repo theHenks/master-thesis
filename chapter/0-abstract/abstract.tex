@@ -1,8 +1,16 @@
 \documentclass[../../main/main.tex]{subfiles}
 % \graphicspath{{\subfix{../figures/}}}
-\begin{document}
-\textbf{Hello world!}
-This is the abstract.
+\addbibresource{\subfix{main.bib}}
+\graphicspath{{\subfix{../../figures/}}, {\subfix{../figures/}}}
 
+\begin{document}
+\ifSubfilesClassLoaded{
+    \begin{acronym}
+        \input{../../main/acro.tex}
+    \end{acronym}
+    \printbibliography
+}{}
+\textbf{Hello world!}
+This is the abstract. Why not test \ac{sm} \cite{pdg}
 
 \end{document}
