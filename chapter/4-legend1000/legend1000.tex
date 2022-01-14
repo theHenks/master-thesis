@@ -7,32 +7,17 @@
         \input{../../main/acro.tex}
     \end{acronym}
     \printbibliography
+    \tableofcontents
+    \newpage
 }{}
 
-\section{Charge Sensitive Amplifier for LEGEND-1000}
-
-\subsection{Application-specific integrated circuit (ASIC) technology}
-
-\subsection{Status and overview}
+\section{\Acf{csa} for \ac{legend}-1000}
+\subfile{csa_l1000/csa_l1000}
 
 \section{The Berkeley ASIC (LBNL-1k ASIC)}
+\subfile{lbnl_asic/lbnl_asic}
 
-\subsection{Overview}
-
-\subsection{First measurement results}
-
-\subsection{Noise measurement results}
-
-\subsection{Pole-zero correction}
-
-\section{Outlook}
-
-\subsection{Integrated resistor approach}
-
-\subsection{Second-stage circuit approach}
-
-\subsection{External resistor approach}
-
-\subsection{The TUM-ASIC}
+\section{Second-stage circuit approach}
+\subfile{second_stage/second_stage}
 
 \end{document}
