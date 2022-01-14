@@ -8,42 +8,166 @@
         \input{../../../main/acro.tex}
     \end{acronym}
     \printbibliography
+    \tableofcontents
+    \newpage
 }{}
-A typical readout chain for \ac{hpge} detectors is shwon in Figure \ref{fig:hpge_readoutchain}. The detector operated as a diode is biased with the
-\ac{hv} as reverse bias voltage and acts electronically as capacitor $C_D$ in the circuit.
+A typical readout chain for \ac{hpge} detectors is shwon in Figure \ref{fig:hpge_readoutchain}. The detector
+operated as a diode is biased with the \ac{hv} as reverse bias voltage and acts electronically as
+capacitor $C_D$ in the circuit.
 \begin{figure}
     % \centering
     \includegraphics[width=\textwidth]{3-legend200/signal_architecture/schematic_readoutHPGe/schematic_florian_clean.pdf}
-    \caption{Example of a readout chain for \ac{hpge} detectors where the detector with its bias voltage is followed by the \acl{csa} which integrates the
-        charge and outputs a voltage signal which is then send to a \acl{daq} system which digitizes the signals before enabling the further \acl{dsp}
-        with the energy reconstruction etc. Plot idea from \cite{frank_thesis}.}
+    \caption{Example of a readout chain for \ac{hpge} detectors where the detector with its bias voltage is followed by
+        the \acl{csa} which integrates the charge and outputs a voltage signal which is then send to a
+        \acl{daq} system which digitizes the signals before enabling the further \acl{dsp} with the
+        energy reconstruction etc. Plot idea from \cite{frank_thesis}.}
     \label{fig:hpge_readoutchain}
 \end{figure}
-When energy is deposited in the detector bulk, a charge signal is created whose proportional to the energy deposited. The signal is then integrated by the
-\acf{csa} and a voltage signal is realeased as output. The voltage signal can then processed by a \ac{daq} system to digitize the macroscopic
-signal before enabling further offline \ac{dsp} to extract energy information etc. In \geisotop-based \neutrinolessdoublebeta decay searches, the detector
-and the \ac{csa} are typically operated at cryogenic temperatures like e.g. $\SI{87.2}{\kelvin}$ for \ac{lar}. Since \ac{dsp}
-enables the possibility for offline analysis, \ac{psd} techniques can easily be applied and a number of different shaping filter can be used to increase
-resolution and effectively reject radioactive backgrounds.
+When energy is deposited in the detector bulk, a charge signal is created whose proportional to the energy deposited.
+The signal is then integrated by the \acf{csa} and a voltage signal is realeased as output. The voltage
+signal can then processed by a \ac{daq} system to digitize the macroscopic signal before enabling further
+offline \ac{dsp} to extract energy information etc. In \geisotop-based $\neutrinolessdoublebeta$ decay
+searches, the detector and the \ac{csa} are typically operated at cryogenic temperatures like e.g.
+$\SI{87.2}{\kelvin}$ for \ac{lar}. Since \ac{dsp} enables the possibility for offline
+analysis, \ac{psd} techniques can easily be applied and a number of different shaping filter can be used
+to increase resolution and effectively reject radioactive backgrounds.
 
 \subsection{\Acf{csa}}
-In a typical signal from \ac{hpge} detctors, a energy deposition of $\SI{1}{\mega\eV}$ in germanium corresponds to $\num{3.38e5}$ electron-hole
-pairs which creates a charge of $Q_S \approx \SI{55}{\femto\coulomb}$ with a signal collection time of $\order{\SI{100}{\nano\second}}$ wherefore the signal can be modeled as a short delta-like
-current pulse. Since the physcial quantity of interest is the deposited energy, this short current pulse has to be integrated to get
+In a typical signal from \ac{hpge} detctors, a energy deposition of $\SI{1}{\mega\eV}$ in germanium
+corresponds to $\num{3.38e5}$ electron-hole pairs which creates a charge of $Q_S \approx \SI{55}{\femto\coulomb}$ with a
+signal collection time of $\order{\SI{100}{\nano\second}}$ wherefore the signal can be modeled as a short delta-like current
+pulse $I_S$. Since the physcial quantity of interest is the deposited energy, this short current pulse
+has to be integrated to get the energy $E$ back
 \begin{align}
     E \propto Q_S = \int I_S(t) dt
 \end{align}
-In \ac{hpge} detector systems, the main purpose of a \ac{csa} is to perform this integration while returning a voltage output signal in a
-range which is amplified so that it can be processed by the \ac{daq}. A configuration of the most simple \ac{csa} can be found in Figure
+In \ac{hpge} detector systems, the main purpose of a \ac{csa} is to perform this integration
+while returning a voltage output signal in a range which is amplified so that it can be processed by the
+\ac{daq}. A configuration of the most simple \ac{csa} can be found in Figure
 \ref{fig:simple_csa}.
 \begin{figure}
     \centering
     \includegraphics[width=0.6\textwidth]{3-legend200/signal_architecture/schematic_csa/schematic_simpleCSA.pdf}
-    \caption{Basic configuration of a \acl{csa} where a feedback capacitor $C_F$ is in parallel with a \acl{opamp} with gain
-        $-A$. The input signal is modeled as a delta-like current pulse. Figure idea from \cite{Spieler2003FrontEndElectronics}.}
+    \caption{Basic configuration of a \acl{csa} where a feedback capacitor $C_f$ is in parallel with an
+        inverted \acl{opamp} with gain $-A$. The input signal is modeled as a delta-like current
+        pulse. Figure idea from \cite{Spieler2003FrontEndElectronics}.}
     \label{fig:simple_csa}
 \end{figure}
-It consists of a feedback capacitor $C_F$ in parallel with a \ac{opamp} with gain $-A$ which is commonly known as a
-integrator.  \subsection{Requirements for \neutrinolessdoublebeta decay experiments}
+It consists of a feedback capacitor $C_f$ in parallel with a inverted \ac{opamp} with gain
+$-A$ which is commonly known as a integrator. If a current pulse enters the \ac{csa},
+also a voltage pulse is generated according to the general capacitor equation
+\begin{align}
+    V_S = \frac{Q_S}{C_{D} + C_i}
+\end{align}
+with $C_D$ the detector capacitance and $C_i$ the total input capacitance of the
+\ac{csa}. Following, this voltage is then amplified by the gain $-A$ of the
+\ac{opamp} to $V_O = {-A} \cdot V_S$. By applying Kirchhoff's second law via the closed loop going from the
+left node over the capacitor to the second node on the right closing via ground as illustrated in Figure
+\ref{fig:simple_csa}, one can derive
+\begin{align}
+    V_S             & = V_f + V_O \quad \text{and} \quad V_O = {-A} \cdot V_S \\
+    \Rightarrow V_f & = (A + 1) \cdot V_S \label{eq:feedback_voltage}
+\end{align}
+An ideal \ac{opamp} has infinite input impedance so that no current flows into the amplifier. Therefore,
+all input charge $Q_S$ is flowing onto the feedback capacity $C_f$ leading to
+\begin{align}
+                & Q_S \ (= Q_f) = C_f \cdot V_f \xlongequal{\ref{eq:feedback_voltage}} C_f \cdot (A + 1) \cdot V_S                     \\
+    \Rightarrow & V_O = \frac{-A}{C_f \cdot (A + 1)} Q_S \ \overset{A \gg 1}{\approx} \ \frac{- Q_S}{C_f} \label{eq:simple_csa_output}
+\end{align}
+As seen in Equation \ref{eq:simple_csa_output} for the simple example of a \ac{csa}, the output voltage
+$V_O$ of the circuit is direct proportional to the signal charge $Q_S$ coming from
+the detector system. Furthermore, it shows that on the one hand, the feedback capacity $C_f$ should be
+small to achieve large output signals, but on the other hand not too small to map the desired dynamic range of the
+detector system to output signals with $\order{\SI{1}{\volt}}$ so that they can be processed by the
+\ac{fadc} in the \ac{daq} which typically favours $C_f = \order{\SI{100}{\femto\farad}}$. \\  In real
+circuits, \ac{opamp}s do not act as a infinite fast device with no current flowing into itself. The time
+response of a real \ac{csa} is not  instantaneously, but rather often times much slower then the signal
+itself. This time response affetcs the measured pulse shape.
+\begin{figure}
+    \centering
+    \includegraphics[width=0.6\textwidth]{3-legend200/signal_architecture/schematic_csa/real/schematic_realCSA_annotated.pdf}
+    \caption{Basic configuration of a \acl{csa} with a real \ac{opamp}. The \ac{opamp} consists
+        of a p-\ac{mosfet} with transconductance $g_m$, a load resistance $R_L$ and a output capacitance $C_O$. Plot idea from
+        \cite{Spieler2003FrontEndElectronics}.}
+    \label{fig:real_csa}
+\end{figure}
+Figure \ref{fig:real_csa} shows a schematic of a simple real \ac{csa}. The \ac{opamp}
+consists here of a p-\ac{mosfet} with transconductance $g_m$, a load resistance
+$R_L$ and a output capacitance $C_O$. Since the output current changes as the input
+voltage varies, the voltage gain of the \ac{opamp} can be calculated to \cite{Spieler2003FrontEndElectronics}
+\begin{align}
+    A_V         & = g_m \cdot Z_L \quad \text{with} \quad \frac{1}{Z_L} = \frac{1}{R_L} + i \omega C_O \\
+    \Rightarrow & A_V = g_m \left(\frac{1}{R_L} + i \omega C_O \right) \label{eq:csa_voltagegain}
+\end{align}
+with $Z_L$ the load impedance, $\omega$ the frequency and $i$ the
+imaginary unit. Equation \ref{eq:csa_voltagegain} states that at low frquencies $\omega$, the amplifier has
+a constant gain $A_V = g_m \cdot R_L$. However, at higher frequencies the gains drops off linearly with a
+$\ang{90}$ phase shift. This is illustrated in Figure \ref{fig:frequ_response} together with the cutoff
+frequency $f_U = 1 / (R_L C_O)$ at which the asymptotic low and high frequency responses intersect
+\cite{Spieler2003FrontEndElectronics}.
+\begin{figure}
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=1.0\textwidth]{3-legend200/signal_architecture/schematic_csa/real/frequency_response.pdf}
+        \caption{Frequency response}
+        \label{fig:frequ_response}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=1.0\textwidth]{3-legend200/signal_architecture/schematic_csa/real/pulse_response.pdf}
+        \caption{Pulse response}
+        \label{fig:pulse_response}
+    \end{subfigure}
+    \caption{Frequency and pulse response of a real amplifier. While at low frequencies the gain is constan with
+        $A_V = g_m \cdot R_L$, it drops linearly with a $\ang{90}$ phase shift. This translates also in pulse response where the shape of
+        the input pulse is changed. Figures from \cite{Spieler2003FrontEndElectronics}}
+    \label{fig:realcsa_response}
+\end{figure}
+Moreover, the frequency response also translates into a time response which disturbs the shape of the input signal as
+illustrated in Figure \ref{fig:pulse_response}. because a voltage step from the detector must first charge up the output
+capacity \cite{Spieler2003FrontEndElectronics}. \\ In practice applications, \ac{csa} often use multiple stages all of
+which contribute to a overall frequency response. As seen in Figure \ref{fig:hpge_readoutchain},  the
+\ac{csa} here consists of a \ac{jfet} as first stage followed by a commercial
+\ac{opamp} stage. Since the \ac{jfet} cancels out the slow loading of the high ouptut
+capacity of the \ac{opamp} by acting as a current source for the following section, this allows to
+generate higher cutoff frequencies and therefore the possibility to process faster signals whithout disturbing the
+signal shape which is enormously important for the application of \ac{psd} techniques. In addition, the
+signal-to-noise ratio of a \ac{csa} is mainly determined by the first component closest to the detector
+as explained in Section \ref{m-sec:electronic_noise}. Because \ac{jfet}s have		 much slower electronic
+noise then for example commercial \ac{opamp}s, this gives another advantage of the layout with a
+\ac{jfet} in the firs stage. \\ If now a readout chain of this layout is used inside a
+\ac{hpge} detector radiation application, one major problem still remains: if several events deposit
+their energy in the detector and the corresponding charge is measured with the \ac{csa}, the feedback
+capacity $C_f$ is loaded with more and more charge until it saturates at some		 point. To
+avoid this behaviour, the charge has to drain off the capacitor. This can be achieved by a feedback resistor
+$R_f$ in parallel to the feedback capacity  over which the charge can constantly drain off as shown in
+Figure \ref{fig:csa_withR}. This leads to a output pulse shape with a exponential decaying tail with a decay time
+$\tau = R_f \cdot C_f$. Since the values of the resistor and the capacitor do not change during measurement campaigns,
+every output waveform of every event shows the same decay tail independent of the energy deposited.
+\begin{figure}
+    \centering
+    \includegraphics[width=0.6\textwidth]{3-legend200/signal_architecture/schematic_csa/real/schematic_csa_withR.pdf}
+    \caption{\Acl{csa} with feedback resistor: since the readout of multiple events loads the capacity until it
+        saturates, the resistor enables the constant drain off the charge from the resistor.}
+    \label{fig:csa_withR}
+\end{figure}
+
+\subsection{Requirements for $\neutrinolessdoublebeta$ decay experiments}
+Since $\neutrinolessdoublebeta$ experiments are low background experiments, the electronic readout chain has to fulfill
+special requirements. At first look, the \ac{csa} should be placed as close as possible to the detectors
+because this reduces the capacity load due to reduced cable length and the pick up noise and is crucial to keep the
+electronic noise low (c.f. Section \ref{m-sec:electronic_noise} for electronic noise). Another advantage is the extended
+bandwidth of the system which enables faster signal rise times and therefore the application of \ac{psd}
+techniques as explained in the previous section. On the other hand, it is crucial to reduce the material load near to
+the detector because this highly increases the background contribution coming from the readout system. Furhtermore, the
+used materials must be ultra-radiopure and screened to measure the activity. Therefore, a compromise between these two
+requirements has to be found for every experiment. In addition, the \ac{csa} must be capable of driving
+differential signals over length of $\order{\SI{10}{\meter}}$ in order to get signals out of the cryostat to the
+\ac{daq} system without using too much power since this could lead to bubble formation in the
+\ac{lar} due to local boiling which enacts mircophonic noise. Moreover, the \ac{csa}s
+have to work with a lot of different detector types and capacities with a high reliability during many cooling cycles
+and to be robust against electrostatic discharges when connecting it to the detector.
 
 \end{document}
