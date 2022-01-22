@@ -97,14 +97,18 @@ $R_L$ and a output capacitance $C_O$. Since the output current changes as the in
 voltage varies, the voltage gain of the \ac{opamp} can be calculated to \cite{Spieler2003FrontEndElectronics}
 \begin{align}
     A_V         & = g_m \cdot Z_L \quad \text{with} \quad \frac{1}{Z_L} = \frac{1}{R_L} + i \omega C_O \\
-    \Rightarrow & A_V = g_m \left(\frac{1}{R_L} + i \omega C_O \right) \label{eq:csa_voltagegain}
+    \Rightarrow & A_V = \frac{g_m}{\frac{1}{R_L} + i \omega C_O} \label{eq:csa_voltagegain}
 \end{align}
 with $Z_L$ the load impedance, $\omega$ the frequency and $i$ the
-imaginary unit. Equation \ref{eq:csa_voltagegain} states that at low frquencies $\omega$, the amplifier has
-a constant gain $A_V = g_m \cdot R_L$. However, at higher frequencies the gains drops off linearly with a
-$\ang{90}$ phase shift. This is illustrated in Figure \ref{fig:frequ_response} together with the cutoff
-frequency $f_U = 1 / (R_L C_O)$ at which the asymptotic low and high frequency responses intersect
-\cite{Spieler2003FrontEndElectronics}.
+imaginary unit. The load impedance $Z_L$ is the parallel combination of the total load resistor
+$R_L$ and the total load capacitor $C_O$ (c.f. Figure \ref{fig:real_csa}) where
+the latter one is unaviodable since every real gain device has an output capacitance, following stages have input
+capacitances  and other components in the circuit introduce stray capacitances which all contribute to the total load
+capacity $C_O$ \cite{Spieler2003FrontEndElectronics}. Equation \ref{eq:csa_voltagegain} states that at low frquencies
+$\omega$, the amplifier has a constant gain $A_V = g_m \cdot R_L$. However, at higher frequencies the
+gains drops off linearly with a $\ang{90}$ phase shift. This is illustrated in Figure
+\ref{fig:frequ_response} together with the cutoff frequency $f_U = 1 / (R_L C_O)$ at which the asymptotic low and high
+frequency responses intersect \cite{Spieler2003FrontEndElectronics}.
 \begin{figure}
     \centering
     \begin{subfigure}[b]{0.45\textwidth}
@@ -135,12 +139,12 @@ capacity of the \ac{opamp} by acting as a current source for the following secti
 generate higher cutoff frequencies and therefore the possibility to process faster signals whithout disturbing the
 signal shape which is enormously important for the application of \ac{psd} techniques. In addition, the
 signal-to-noise ratio of a \ac{csa} is mainly determined by the first component closest to the detector
-as explained in Section \ref{m-sec:electronic_noise}. Because \ac{jfet}s have		 much slower electronic
-noise then for example commercial \ac{opamp}s, this gives another advantage of the layout with a
-\ac{jfet} in the firs stage. \\ If now a readout chain of this layout is used inside a
+as explained in Section \ref{m-sec:electronic_noise}. Because \ac{jfet}s have		    much slower
+electronic noise then for example commercial \ac{opamp}s, this gives another advantage of the layout with
+a \ac{jfet} in the firs stage. \\ If now a readout chain of this layout is used inside a
 \ac{hpge} detector radiation application, one major problem still remains: if several events deposit
 their energy in the detector and the corresponding charge is measured with the \ac{csa}, the feedback
-capacity $C_f$ is loaded with more and more charge until it saturates at some		 point. To
+capacity $C_f$ is loaded with more and more charge until it saturates at some		      point. To
 avoid this behaviour, the charge has to drain off the capacitor. This can be achieved by a feedback resistor
 $R_f$ in parallel to the feedback capacity  over which the charge can constantly drain off as shown in
 Figure \ref{fig:csa_withR}. This leads to a output pulse shape with a exponential decaying tail with a decay time
@@ -154,7 +158,7 @@ every output waveform of every event shows the same decay tail independent of th
     \label{fig:csa_withR}
 \end{figure}
 
-\subsection{Requirements for $\neutrinolessdoublebeta$ decay experiments}
+\subsection{Requirements for $\neutrinolessdoublebeta$ decay experiments} \label{sec:requirements_neutrinolessdoublebeta}
 Since $\neutrinolessdoublebeta$ experiments are low background experiments, the electronic readout chain has to fulfill
 special requirements. At first look, the \ac{csa} should be placed as close as possible to the detectors
 because this reduces the capacity load due to reduced cable length and the pick up noise and is crucial to keep the

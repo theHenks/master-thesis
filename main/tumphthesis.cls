@@ -244,6 +244,7 @@ labelformat=brace, position=bottom]{subcaption}
 	\DeclareSIUnit\muons{muons}
 	\DeclareSIUnit\cts{cts}
 	\DeclareSIUnit\fwhm{FWHM}
+	\DeclareSIUnit\samples{S}
 	\DeclareSIUnit\eminus{\text{\ensuremath{e^-}}}
 \fi
 
@@ -662,7 +663,7 @@ labelformat=brace, position=bottom]{subcaption}
 		\end{minipage}}
 % für abkürzungen
 % \RequirePackage[nohyperlinks, printonlyused, withpage, smaller]{acronym}
-\RequirePackage[printonlyused, withpage, smaller]{acronym}
+\RequirePackage[printonlyused, withpage, smaller, nohyperlinks]{acronym}
 \newcommand{\listacroname}{List of Abbreviations}
 \newcommand{\listofabbreviations}{
 	% \clearpage
