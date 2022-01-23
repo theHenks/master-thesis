@@ -4,6 +4,7 @@
 
 \begin{document}
 \ifSubfilesClassLoaded{
+    \selectlanguage{british}
     \begin{acronym}
         \input{../../../main/acro.tex}
     \end{acronym}
@@ -11,6 +12,95 @@
     \tableofcontents
     \newpage
 }{}
+As detailed explained in Section \ref{m-sec:pole_zero}, the major problem of the \ac{lbnl} \ac{asic} is the decay tail
+which features non-linearities that are not suitbale  for a reliable analsis of the pulses. The unavailibility of large-value resistors in
+\ac{ic} and therefore \ac{asic} technology features design problems so that the  typical design layout of a
+\ac{csa} made from discrete components with resistive feedback loop $\order{\SI{1}{\giga\ohm}}$ cannot be applied. Therefore, a resistorless
+solution is needed. As seen for the \ac{lbnl} \ac{asic}, a first approach by using a n\ac{mosfet} feedback loop
+(c.f. Figure \ref{m-fig:lbnl_circuit_simple}) features waveforms with the  desired decay times, but has non-linearities that arise from the fact that a
+\ac{mosfet} is no linear device as a classical resistor. A new approach from Pullia et. al. suggests the expansion of  such a circuit with
+a so-called second stage to cancel out arising non-linearities of the \ac{mosfet} \cite{Pullia2012DesignResistorlessAsic}. The proposed circuit of such a
+layout is shown in  Figure \ref{fig:second_stage_layout}.
+\begin{figure}
+    \centering
+    \includegraphics[width=0.9\textwidth]{4-legend1000/second_stage/secondstage_schematic.pdf}
+    \caption{Circuit layout of the second-stage circuit approach from Pullia et. al. \cite{Pullia2012DesignResistorlessAsic}. The non-linearities introduced from the differential
+        pair $T_1/T_2$ in the first stage is cancled out by a second stage employing a second differential pair $T_3/T_4$ working
+        with the same gate source and drain voltages as the first pair. Figure from \cite{Pullia2012DesignResistorlessAsic}.}
+    \label{fig:second_stage_layout}
+\end{figure}
+The first stage features the typical non-linear behaviour for \ac{mosfet} based feedback loops with a transfer function that can be
+calculated in small signal approximation to \cite{Pullia2012DesignResistorlessAsic}
+\begin{align}
+    V_O = - \frac{I_D}{C_F}\frac{\frac{2}{g_m} C_F}{1 + s C_F \frac{2}{g_m}}
+\end{align}
+with $C_F$ the feedback capacity, $g_m$ the transconductance of the \ac{mosfet}, $s$
+the independent variable in the Laplace domain and $I_D$ the Laplace conterpart of the current signal $i_D$ coming
+from the detector  \footnote{The Laplace domain can be understood as the equivalent to Fourier domain where the Laplace relates to discrete signals rather than continous
+    functions.}. This transfer function depends on the transconductance $g_m$ which can be seen as a
+"small signal" parameter since it can change in a huge amount over the full voltage swing of the \ac{csa} resulting  in the non-linear
+behaviour with input dependent decay tail shapes. If now a second stage consisting of a second differential pair $T_3/T_4$ always woking
+with the same gate, source and drain voltages as the first pair and a feedback capacitor $C_F$ both only scaled in size with a scale
+factor $n$ is cascaded to the first stage, both differential pairs cancel each other out resulting in a single pole introduced by
+the $C_0 R_0$ feedback loop resulting in a new transfer function which can be calculated to \cite{Pullia2012DesignResistorlessAsic}
+\begin{align} \label{eq:second_stage_transfer}
+    V_O = \underbrace{\frac{Q_S}{C_F}}_{\text{charge integration}} \underbrace{\left(n \frac{C_F}{C_0}\right)}_{\text{gain term}} \underbrace{\frac{C_0 R_0}{1 + s C_0R_0}}_{\text{single pole}}
+\end{align}
+whith $Q_S$ being the signal charge coming from the detector. Equation \ref{eq:second_stage_transfer} shows that this new transfer function
+is now independently of the transconductance $g_m$ and only contains  linear devices. Furhtermore, it has a clean exponential decay
+over the full voltage swing as needed with a new decay constant $\tau = \frac{1}{C_0 R_0}$ \footnote{A single pole in a transfer function in the Laplace domain as the one seen in Equation	\ref{eq:second_stage_transfer} translates into a exponential decay in
+    the time domain with decay constant at the pole because the Laplace transform of $\frac{1}{s + \alpha}$ is $e^{-\alpha t}\cdot u(t)$ with
+    $u(t)$ the unit step \cite{proakis2007digital}.}. Because this new decay time constant
+is now independent of the feedback capacity which has to fulfill special criteria for the charge integration (c.f. Section \ref{m-sec:csa_explanation}),
+it can be adjusted by adjusting $C_0$ without the need to have a high ohmic resistor $R_0$ to get to appropiate
+decay tails of $\tau \sim \order{\SI{100}{\micro\second}}$. Furhtermore, the gain term introduced can further amplify the signal  to counterbalance the choice of
+$C_0$. \\ To test the possible implementation of such a design into the \ac{lbnl} \ac{asic}, a
+proof-of-concept study was conducted in this thesis. Here, a \textsc{LTSpice} simulation was used to simulate  a possible second stage circuit
+while using real waveform data aquired from the \ac{asic} chip as input to the circuit.
+\begin{figure}
+    \centering
+    \includegraphics[width=0.95\textwidth]{4-legend1000/second_stage/second_stage_simulationProcedure.pdf}
+    \caption{Simulation procedure for a proof-of-concept study of a second-stage circuit approach for the \ac{lbnl} \ac{asic}. Waveforms
+        are aquired with the chip at room temperature for different input voltages. Following, the aquired data is feed into a \textsc{LTSpice} simulation which simulates several possible second stage circuits by varying over components
+        like the feedback capacity $C_F$. Some components like the \ac{opamp} and the \ac{mosfet}s have been
+        preselected by a trial and error study to get appropiate waveforms out of the circuit. At the end, all simulated waveforms are stored on disk. }
+    \label{fig:second_stage_simu_procedure}
+\end{figure}
+This procedure is illustrated in Figure \ref{fig:second_stage_simu_procedure}. At first, waveform data was aquired for different input voltages at room temperature
+to avoid the need to simulate at cryogenic temeperatures. Following, a simulation was set up by remodeling the second stage from Figure
+\ref{fig:second_stage_layout} in \textsc{LTSpice} and varying different circuit parameters like supply voltages and currents in the different sources.
+Finally, after setting all circuit parameters and component types to fixed values at which clean output waveforms could be detected, a optimization
+was  performed based on only the capacitor $C_1$ as varyied parameter. This approach was chosen because no concrete values for the
+\ac{mosfet} behaviour in the \ac{asic} can be extracted in live which would be needed to fulfill the coupling of the two
+differential pairs as explained above. Therefore, it was much easier to vary the capacitance instead of varying the types of the
+\ac{mosfet} or other components. An example of so extracted waveforms with varied capacitor is shown in Figure \ref{fig:second_stage_simusExample}.
+\begin{figure}
+    \centering
+    \includegraphics[width=0.7\textwidth]{4-legend1000/second_stage/warm_secondStage_selectedSimus_withlegend.pdf}
+    \caption{Example of the output of the \textsc{LTSpice} simulation for the variation of the capacitance $C_1$. The input data to the
+        simulated circuit was based on real \ac{asic} with a pulser input voltage of $\SI{4}{\volt}$. The circuit highly influences the
+        shape of the decaying tail while leaving leading edge and baseline unaffected.}
+    \label{fig:second_stage_simusExample}
+\end{figure}
+The variation of this single input parameter highly influences the shape of the decaying tail while leaving the leading edge and the baseline
+unaffected. In a final step, all resulting waveforms have been fitted with a exponential function and a optimization algorithm extracted the minimum
+in terms of covariance of the fit. Figure \ref{fig:second_stage_simu_finalWVF} shows the resulting waveform after the optimization. The simulated circuit
+opimization was able to remove the non-linear behaviour of the chip resulting in a clean exponential decay shape with a decay time in the range of
+typical decay times at room temeperature.
+\begin{figure}
+    \centering
+    \includegraphics[width=0.7\textwidth]{4-legend1000/second_stage/warm_secondStage_bestFitSimu.pdf}
+    \caption{Resulting waveform of the proof-of-concept study. The circuit opimization could remove the non-linear behaviour of the \ac{lbnl}
+        \ac{asic} resulting in a clean exponential decay tail shape without concerning real electronical and physical design requirements of a
+        real world implementation.}
+    \label{fig:second_stage_finalWVF}
+\end{figure}
+
+% This procedure has been chosen since no actual information about the concrete values of the circuit components and their corresponding
+% parameters for the \ac{lbnl} \ac{asic} was available so that the actual transistor types and therefore its properties as well as the concrete values for 
+% gain, source and drain voltages were unknown. Therefore, the simulation targeted only to reach appropiate output shapes at the end of the circuit without concerning 
+% concrete transistor and \ac{opamp} types as well as voltage and current values. Following this approach, a appropiate configuration was found for the values and parameters 
+% shown in Figure \ref{fig:second_stage_simu_procedure} so that a final simulation could be performed by only varying the feedback capacity $C_F$ in a moderate range. 
 
 \subsection{The TUM-ASIC}
 

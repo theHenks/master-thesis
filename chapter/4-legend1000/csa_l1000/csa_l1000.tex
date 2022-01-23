@@ -11,118 +11,107 @@
     \tableofcontents
     \newpage
 }{}
-In \ac{legend}-1000, the baseline design aims for a readout scheme based on state-of-the-art
-\acf{asic} technology.			\Ac{asic} technology allows to integrate the
-whole \ac{csa} into a single low-mass chip while achieving a huge miniaturization like illustrated in
-Figure \ref{fig:l1000-asic-schematic}.
+In \ac{legend}-1000, the baseline design is a readout scheme based on state-of-the-art \acf{asic} technology.
+\Ac{asic} technology allows to integrate the whole \ac{csa} into a single low-mass chip while achieving a huge
+miniaturization as illustrated in Figure \ref{fig:l1000-asic-schematic}.
 \begin{figure}
     \centering
     \includegraphics[width=0.6\textwidth]{4-legend1000/csa_l1000/schematic_CSA.pdf}
-    \caption{Example of a readout chain for \ac{hpge} detectors with a \ac{asic} based
-        \ac{csa}. By the use of the \ac{asic} technology, it is possible to integrate the two stages consisting of the \ac{lmfe} and the CC4 (c.f. Figure
-        \ref{m-fig:l200_readout_scheme}) into one single low-mass chip and achieving the ultimate noise performance. The chip will
-        just need one bias voltage while driving the signal differentially out of the cryostat without the need of second stage
-        in between.}
+    \caption{Example of a readout chain for \ac{hpge} detectors with a \ac{asic} based \ac{csa}. By the use of
+        the \ac{asic} technology, it is possible to integrate the two stages used in \ac{legend}-200, consisting of the \ac{lmfe} and the CC4 (c.f. Figure \ref{m-fig:l200_readout_scheme}) into one single low-mass chip and achieving an
+        excellent noise performance. The chip will just need one bias voltage while driving the signal differentially out of the cryostat without the need of
+        second stage in between.}
     \label{fig:l1000-asic-schematic}
 \end{figure}
-The main adavantage for $\neutrinolessdoublebeta$ decay search is the fact that only this configuration would allow to
-achieve the ultimate noise performance. Since there is no need for a second stage further away from the detector like
-the CC4 in \ac{legend}-200 (c.f. Section \ref{m-sec:signal_readout_l200}), the high amplification gain is
-already applied directly at the detector itself. In addition, the elimination of the second stage leads to faster rise
-times and the whole circuit is less sensitive to external noise like pick-up noise because no sperate components and no
-cables between the components and the stages exist. Moreover, another advantage is the higher per-channel radiopurity.
-In principle, \ac{asic} chips can be produced out of very clean materials which allows them to be
-placed very close to the detector. Furthermore, the miniaturization reduces the overall mass of the readout electronics
-which facilitates expected lower background levels contributing to the overall backrgound and can enable much easier
-installation of the readout electronics since only one chip needs to be placed close to the detector whith their
-contributing signal and supply cables withput the need of several stages. \\  In principle, the readout
-\ac{asic} for \ac{legend}-1000 challenges the same aspects as already explained in
-Section \ref{m-sec:requirements_neutrinolessdoublebeta}. The proximity to the detctor enables the ultimate noise performance and fast rise
-times which is crucial for the energy resolution and the \ac{psd} (c.f. Section \ref{m-sec:electronic_noise}). Furthermore, this includes a low
-threshold, a large dynamic range, a low input and feedback capacitance, a sufﬁcient bandwidth, small dimensions and
-mass, radiopure material and a clean production process, a differential signal output, functionality at cryogenic
-temperatures, robustness to electrostatic discharges and a low power consumption. Usually, a commercial
-\ac{asic} chip has several external components like bypass capacitors and several power supplies which
-would increase the radioactive material close to the detctor and need to be avoided \cite{Edzards2020InvestigationAsicBased}.
-Therefore, a   \ac{csa} chip based on \ac{asic} technology for
-\ac{legend}-1000 should include all this components with a on-chip \ac{ldo} regulator
-which generate stable voltages and avoids  power supply noise.
+The main advantage for the $\neutrinolessdoublebeta$ decay searches is that this configuration would allow achieving the ultimate noise performance.
+Since there is no need for a second stage further away from the detector such as the CC4 in \ac{legend}-200 (c.f. Section
+\ref{m-sec:signal_readout_l200}), the high amplification gain is already applied directly at the detector itself. In addition, the elimination of the
+second stage leads to faster rise times, and the whole circuit is less sensitive to external noise such as pick-up noise because no separate
+components and no cables between the components and the stages exist.
+
+Moreover, another advantage could be a potential higher per-channel radiopurity. In principle, \ac{asic} chips can be produced out
+of clean materials, which allows to place them very close to the detector. Furthermore, the miniaturization reduces the overall mass of the readout
+electronics, which facilitates low background level contributions to the overall background and can enable much easier installation of the readout
+electronics since only one chip needs to be placed close to the detector.  The elimination of the second stage could potentially reduce backgrounds
+due to reuced cables, too. \\ In principle, the readout \ac{asic} for\ac{legend}-1000 challenges the same aspects as
+already explained in Section \ref{m-sec:requirements_neutrinolessdoublebeta}. The proximity to the detector enables an excellent noise performance and fast rise times
+which is crucial for the energy resolution and the \ac{psd} (c.f. Section \ref{m-sec:electronic_noise}). Furthermore, this includes a low threshold, a large dynamic range, low
+input and feedback capacitance, a sufﬁcient bandwidth, small dimensions and mass, radiopure material and a clean production process, a differential
+signal output, functionality at cryogenic temperatures, robustness to electrostatic discharges and low power consumption.  So far, commercially
+available \ac{asic} chips are designed with an different objective that is focused on simplifying the \ac{asic}
+design and not on the specific requirements of \ac{legend} (i.e. high radiopurity and minimal number of cables). They therefore trade design complexity of the \ac{asic}
+chip for additional power supply lines and external components which is more cost effective, but less radiopure. Therefore, a
+\ac{csa} chip based on \ac{asic} technology for \ac{legend}-1000 must avoid any external components
+with a on-chip \ac{ldo} regulator which can generate stable supply voltages even in the case where the \ac{asic}
+chip draws more current and can potentially avoid power supply noise.
 
 \begin{figure}
     \centering
     \includegraphics[width=0.8\textwidth]{4-legend1000/csa_l1000/L1k_ASIC_Mounting.pdf}
-    \caption{Preliminary design study of a \ac{legend}-1000 \ac{icpc} detetor with a
-        \ac{asic} based \ac{csa} readout on top of the detctor. The chip is located on a
-        long-flex substrate and is connected to the $p^+$ contact of the detector by wire bonding.
-        Ideally, the chip has only one power supply, two signal lines and one pulser line which add up to four individual cable lines on the flex cable. The detector is
-        mounted on a \ac{pen} plate and hold by support rods made from ultra-pure copper. Renderings provided
-        by M. Busch.}
+    \caption{Preliminary design study of a \ac{legend}-1000 \ac{icpc} detetor with a \ac{asic} based
+        \ac{csa} readout on top of the detctor. The chip is located on a long-flex substrate and is connected to the
+        $p^+$ contact of the detector by wire bonding. Ideally, the chip has only one power supply, two signal lines and one pulser line which add up to four individual cable lines on the flex cable. The detector is mounted on a
+        \ac{pen} plate and hold by support rods made from ultra-pure copper. Renderings provided by M. Busch.}
     \label{fig:l1000-readout}
 \end{figure}
-Figure \ref{fig:l1000-readout} shows a rendering of the baseline design for \ac{legend}-1000 in the
-idela setup: The chip is mounted on top of a \ac{icpc} detector which is hold by a
-\ac{pen} plate supported by rods made from ultra-pure copper. The \ac{asic} chip
-itself is mounted on a long flex substrate which contains only one power supply line, one pulser line and two signal
-cable lines.
+Figure \ref{fig:l1000-readout} shows a rendering of the baseline design for \ac{legend}-1000 in the ideal setup: The chip is
+mounted on top of a \ac{icpc} detector, which is held by a \ac{pen} plate supported by rods made from ultra-pure
+copper. The \ac{asic} chip itself is mounted on a long flex cable substrate which contains only one power supply line, one pulser
+line, and two signal cable lines.
 
 \subsection{\Acf{asic} technology}
-Traditionally, the \ac{csa} in a \ac{hpge} readout system is based on a
-\ac{jfet} in the front-end (c.f. Figure \ref{m-fig:hpge_readoutchain}). A \ac{mosfet} is
-also a field effective transistor with similar operating principle with a gate that is electrically insulated from the
-drain-source channel by a thin layer of metal oxide and therefore higher input impedance \cite{Barton2016UltraLowNoise}.
-\Ac{mosfet}s are typically used to design a \ac{ic} realized using so-called
-\ac{cmos} technology. \Ac{cmos} technology is a type of fabrication for
-\ac{ic} and is characterized by the complementary use of n- and p-type \ac{mosfet}s
-in s single substrate. Since \ac{cmos} technology is mainly used in digital electronics appliactions,
-it has nowadays also big importance in analog electronics because it has low electronic noise levels, low power
-consumption and high speeds. It can characterized by the size of the transistors with typical values of
-$\SI{250}{\nano\meter}$, $\SI{180}{\nano\meter}$ or $\SI{65}{\nano\meter}$. Smaller transistors have lower power
-consumption, higher speeds and need less space, but can handle lower supply voltages and hence dynamic range without
-affecting electronic noise. However,  smaller transistors also increase production costs wherefore typically a
-trade-off has to be found for the used technology \cite{knoll2010radiation}. \ac{asic}s are chips
-designed and fabricated by \ac{cmos} technology and characterized by being \ac{ic}s
-custom designed for a particular use rather than a general-purpose. The development process is based on circuit
-simulations and prototype production in several design cycles and prototype versions before prodcuing a final chip. In
-contrast to digital \ac{asic}s, analog \ac{asic} cannot be controlled from outside
-and are limited in flexibility, but have no digital noise from switching clock devices and hih reliability.
+Traditionally, the \ac{csa} in a \ac{hpge} readout system is based on a \ac{jfet} in the
+front-end (c.f. Figure \ref{m-fig:hpge_readoutchain}). A \ac{mosfet} is also a field effective transistor with a similar operating
+principle with a gate that is electrically insulated from the drain-source channel by a thin layer of metal oxide and, therefore, higher input
+impedance \cite{Barton2016UltraLowNoise}. \Ac{mosfet}s are typically used to design a \ac{ic} realized using so-called
+\ac{cmos} technology. \Ac{cmos} technology is a type of fabrication process for \ac{ic} and is
+characterized by the complementary use of n- and p-type \ac{mosfet}s in s single substrate. While \ac{cmos}
+technology is mainly used in digital electronics applications, it has nowadays also big importance in analog electronics because it has low
+electronic noise levels, low power consumption and high speeds \cite{Grundmann2016ThePhysicsSemiconductors}. It is characterized by the size of the transistors with
+typical values of $\SI{250}{\nano\meter}$, $\SI{180}{\nano\meter}$ or $\SI{65}{\nano\meter}$. Smaller transistors require lower power
+consumption, higher speeds ,and need less space, but can handle lower supply voltages and hence lower dynamic range without affecting electronic
+noise. However, smaller transistors also increase production costs, wherefore typically a trade-off has to be found for the used technology
+\cite{knoll2010radiation}. \ac{asic}s are chips designed and fabricated by \ac{cmos} technology and characterized
+by being \ac{ic}s custom-designed for a particular use rather than a general purpose. The development process is based on circuit
+simulations and prototype production in several design cycles and prototype versions before producing a final chip. In contrast to digital
+\ac{asic}s, analog \ac{asic} cannot be controlled from outside and are limited in flexibility, but have no digital
+noise from switching clock devices and feature high reliability.
 
 \subsection{Status and overview}
-In the past, several attempts for the design of a \ac{asic} based readout system for
-\ac{hpge} detectors have been fulfilled. The main problems attended to be the integration of the
-RC-feedback loop and especially a correct working resistor in the range of $\order{\SI{1}{\giga\ohm}}$ as desired for
-\ac{legend}.  In analog circuits, resistors are ideal linear devices at their corresponding working
-point. However, in \ac{ic}, the use of high ohmic resistors with very good  linear characteristics
-over the whole dynamic range is not as trivial as for analog circuits as e.g. for the \ac{lmfe} (c.f. Section \ref{m-sec:signal_readout_l200}). In
-the past, several publicatiosn have tried to realize feedback loops using various \ac{ic} techniques
-as e.g. in \ac{gerda} with a substrate isolated n\ac{mosfet} operating in the
-subthreshold area without achieving the the stability and linearity needed for \ac{legend} especially at
-cryogenic temperatures \cite{gerda_asic}. \\ Recently, a commercially available CUBE
-\ac{asic} from XGLab SRL, a single-channel low-noise \ac{csa} based on
-\ac{cmos} technology was tested together with a \ac{hpge} detector
-\cite{Edzards2020InvestigationAsicBased}. It could be shown that the CUBE \ac{asic} has a very low electronic noise
-of $\SI{655}{\eV}$ baseline FWHM obtained at a filter rise time of $\SI{4}{\micro\second}$ as illustrated
-in Figure \ref{fig:cube_noise}.
+In the past, several attempts for the design of a \ac{asic} based readout system for \ac{hpge} detectors have been
+undertaken. The main problems arised to be the integration of a proper continous RC-feedback loop with decay times  $\order{\SI{100}{\micro\second}}$ as
+desired for \ac{legend}.  In analog circuits, resistors are ideal linear devices at their corresponding working point. However, in
+\ac{ic}, the use of high ohmic resistors with very good  linear characteristics over the whole dynamic range is not as trivial as
+for analog circuits as e.g. for the \ac{lmfe} (c.f. Section \ref{m-sec:signal_readout_l200}). In the past, several publicatiosn have tried to realize feedback loops using various
+\ac{ic} techniques as e.g. in \ac{gerda} with a substrate isolated n\ac{mosfet} operating in the
+subthreshold area without achieving the the stability and linearity needed for \ac{legend} especially at cryogenic temperatures
+\cite{gerda_asic}. \\ Recently, a commercially available CUBE \ac{asic} from XGLab SRL, a single-channel low-noise
+\ac{csa} based on \ac{cmos} technology was tested together with a \ac{hpge} detector
+\cite{Edzards2020InvestigationAsicBased}. It could be shown that the CUBE \ac{asic} has a very low electronic noise of $\SI{655}{\eV}$
+baseline FWHM obtained at a filter rise time of $\SI{4}{\micro\second}$ as illustrated in Figure \ref{fig:cube_noise}.
 \begin{figure}
     \centering
     \includegraphics[width=0.6\textwidth]{4-legend1000/csa_l1000/Baseline_NoiseCurve.pdf}
-    \caption{Baseline noise performance of the CUBE \ac{asic} with the PONaMa1 \ac{hpge} \ac{ppc} detector.
-        A minimum baseline noise of $\SI{655}{\eV}$ baseline FWHM was obtained at a ﬁlter rise time of
-        $\SI{4}{\micro\second}$ . The dashed lines in the plot correspond to the series (down-sloping), parallel (up-sloping), and 1/f (horizontal) noise contributions. Figure and caption taken from \cite{frank_thesis, Edzards2020InvestigationAsicBased}.}
+    \caption{Baseline noise performance of the CUBE \ac{asic} with the PONaMa1 \ac{hpge} \ac{ppc} detector. A
+        minimum baseline noise of $\SI{655}{\eV}$ baseline FWHM was obtained at a ﬁlter rise time of $\SI{4}{\micro\second}$ . The dashed lines
+        in the plot correspond to the series (down-sloping), parallel (up-sloping), and 1/f (horizontal) noise contributions. Figure and caption taken from \cite{frank_thesis, Edzards2020InvestigationAsicBased}.}
     \label{fig:cube_noise}
 \end{figure}
-In addition, the chip showed very good energy resolution of $\SI{2.3}{\kilo\eV}$ FWHM at the
-$\qbb$ value and very good \ac{psd} performance with highly reliable cuts on the
-\ac{sep} and \ac{fep} \cite{Edzards2020InvestigationAsicBased}. Moreover, radiopurity measurements done by 
-direct gamma counting, ICP-MS and radon emanation technqiues could show that the chip already fulfills the very stringent background
-limitations for \ac{legend}-1000 \cite{Edzards2020InvestigationAsicBased}. However, several disadvantages remain for the CUBE \ac{asic}: most important, 
-the chip does not include a continous feedback circuit with a high ohmic resistor $R_F$ and a feedback capacity $C_F$, but instead uses a feedback capacity 
-in a pulsed reset mode where the capacity is discharged by an external logic signal. This is not apropiate for \ac{legend}-1000: the experiment will have more than
-600 individual channels of \ac{hpge} detectors to achieve the overall mass of $\SI{1}{\tonne}$. If now the readout electronics is based on \ac{asic} technology with
-pulsed reset, all 600 channels need to reset simultenously since otherwise no coincidence cuts between the detectors can be applied. The pusled reset time will then 
-be mainly driven by the detctor with the highest leakage current in low rate physics run which will lead to high detector dead times in which now events will be recognized by
-the whole detector array and therefore decrease total exposure by a significal amount. In addition, the CUBE \ac{asic} is not optimized for higher detctor capacitances since it was 
-originially designed for a low capacity silicon drift detector and can therefore not handel the \ac{icpc} detector with higher capacity which are the \ac{legend}-1000
-baseline design \cite{Edzards2020InvestigationAsicBased}. Moreover, the CUBE \ac{asic} has a lot of external components on a separate bias board with the need of several 
-external supply voltages and no internal \ac{ldo} which is also optimal as explained above. Last but not least, it cannot drive differential signals over ranges of $\order{\SI{10}{\meter}}$ which is needed to get signals out 
-of teh cryostat to the \ac{daq}.
+In addition, the chip showed very good energy resolution of $\SI{2.3}{\kilo\eV}$ FWHM at the $\qbb$ value and very good
+\ac{psd} performance with highly reliable cuts on the \ac{sep} and \ac{fep}
+\cite{Edzards2020InvestigationAsicBased}. Moreover, radiopurity measurements done by  direct gamma counting, ICP-MS and radon emanation technqiues could show that
+the chip already fulfills the very stringent background limitations for \ac{legend}-1000 \cite{Edzards2020InvestigationAsicBased}. However,
+several disadvantages remain for the CUBE \ac{asic}: most important, the chip does not include a continous feedback circuit with a
+high ohmic resistor $R_F$ and a feedback capacity $C_F$, but instead uses a feedback capacity  in a pulsed
+reset mode where the capacity is discharged by an external logic signal. This is not apropiate for \ac{legend}-1000: the experiment
+will have more than 600 individual channels of \ac{hpge} detectors to achieve the overall mass of $\SI{1}{\tonne}$. If
+now the readout electronics is based on \ac{asic} technology with pulsed reset, all 600 channels need to reset simultenously since
+otherwise no coincidence cuts between the detectors can be applied. The pusled reset time will then  be mainly driven by the detctor with the highest
+leakage current in low rate physics run which will lead to high detector dead times in which now events will be recognized by the whole detector
+array and therefore decrease total exposure by a significal amount. In addition, the CUBE \ac{asic} is not optimized for higher
+detctor capacitances since it was  originially designed for a low capacity silicon drift detector and can therefore not handel the
+\ac{icpc} detector with higher capacity which are the \ac{legend}-1000 baseline design \cite{Edzards2020InvestigationAsicBased}.
+Moreover, the CUBE \ac{asic} has a lot of external components on a separate bias board with the need of several  external supply
+voltages and no internal \ac{ldo} which is also optimal as explained above. Last but not least, it cannot drive differential
+signals over ranges of $\order{\SI{10}{\meter}}$ which is needed to get signals out  of teh cryostat to the \ac{daq}.
 \end{document}
