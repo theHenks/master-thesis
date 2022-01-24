@@ -1,0 +1,56 @@
+\documentclass[../../../main/main.tex]{subfiles}
+% \graphicspath{{\subfix{../../figures/}}, {\subfix{../figures/}}, {../figures/}, {../../../figures/}}
+\graphicspath{{\subfix{../../figures/}}, {\subfix{../figures/}}}
+
+\begin{document}
+\ifSubfilesClassLoaded{
+    \selectlanguage{british}
+    \begin{acronym}
+        \input{../../../main/acro.tex}
+    \end{acronym}
+    \printbibliography
+    \tableofcontents
+    \newpage
+}{}
+The course of this thesis inlcuded a second research stay in October 2021 at \ac{lngs} in which the commissioning of the first detectors
+in the \ac{legend}-200  cryostat was performed. To be able to deploy the detectors in the \ac{lar} cryostat, the
+\ac{hv} system was tested to check performance which is described in Section \ref{sec:hv_testing}. Following, the so-called four
+detector test is explained in Section \ref{sec:four_detector_test} given an overview of the setup and the corresponding measurement together with the
+analysis of the full data set.
+
+\subsubsection{High voltage system testing} \label{sec:hv_testing}
+The \acf{hv} system of \ac{legend}-200 consists of a CAEN \ac{hv} system which can provide
+\ac{hv} in 120 individual channels. A picture of the  CAEN system is illustrated in Figure \ref{fig:caen_hv}.
+\begin{figure}
+    \centering
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=1.0\textwidth]{3-legend200/commissioning/hv/caen_system_florian.jpeg}
+        \caption{CAEN \ac{hv} system}
+        \label{fig:caen_hv}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.45\textwidth}
+        \centering
+        \includegraphics[width=1.0\textwidth]{3-legend200/commissioning/hv/filter_card.jpg}
+        \caption{\Ac{hv} filter card mounted at the flange on top of the lock}
+        \label{fig:hv_filter}
+    \end{subfigure}
+    \caption{The \ac{hv} system of \ac{legend}-200 consisting of a CAEN \ac{hv} system and a custom-designed filter card.
+        The CAEN system is connected with special \ac{hv} cables to the filter card which is mounted at the flange on top of the lock system.
+        The \ac{hv} is the feed trough the cryostat with custom-designed \ac{hv} cables which then connect to the detectors via
+        wire bonding.}
+    \label{fig:hv_system}
+\end{figure}
+It is connected with special \ac{hv} cables to the filter card which is a custom-designed \ac{hv} filter system mounted
+at the cryostat flange on top of the lock to filter noise. The \ac{hv} is then feedtrough the cryostat with custom-designed clean
+\ac{hv} cables before they connect to each detector via wire bonding. To test the function, three \ac{hv} cables coming
+out of the lock next to the signal cables (c.f. Figure \ref{m-fig:open_lock}) have been connected over a capacity to the pulser lines of three
+\ac{dfe}s. Following, square wave pulses have been injected into the pulser input of the head electronics consisting of a single fanout
+board and a head card mounted at the flange (c.f. Section \ref{m-sec:integration}). The chain was closed by a CC4 connected with the
+\ac{dfe} hosting the \ac{hv} connection. The data was then taken with the \texttt{FlashCam} system for several
+runs. An example of a resulting waveform is shown in Figure
+
+\subsubsection{The 4 detector test} \label{sec:four_detector_test}
+
+\end{document}

@@ -232,8 +232,9 @@ labelformat=brace, position=bottom]{subcaption}
 % Mit dem Paket siunitx lassen sich einheitenbehaftete Größen auf einfache Weise 
 % korrekt setzen.
 \if@loadsiunitx
-	\PassOptionsToPackage{locale=UK,per-mode=symbol-or-fraction,load-configurations={binary,abbreviations}}{siunitx}
+	\PassOptionsToPackage{locale=DE,per-mode=symbol-or-fraction,load-configurations={binary,abbreviations}}{siunitx}
 	\RequirePackage{siunitx}[2010/07/09]
+	% \sisetup{math-micro=\text{µ},text-micro=µ}
 	\DeclareSIUnit\eVperc{\eV\per\square\c}
 	\DeclareSIUnit\c{\text{\ensuremath{c}}}
 	\DeclareSIUnit\kev{\kilo\eV}
@@ -244,6 +245,7 @@ labelformat=brace, position=bottom]{subcaption}
 	\DeclareSIUnit\muons{muons}
 	\DeclareSIUnit\cts{cts}
 	\DeclareSIUnit\fwhm{FWHM}
+	\DeclareSIUnit\ppm{ppm}
 	\DeclareSIUnit\samples{S}
 	\DeclareSIUnit\eminus{\text{\ensuremath{e^-}}}
 \fi
@@ -663,7 +665,7 @@ labelformat=brace, position=bottom]{subcaption}
 		\end{minipage}}
 % für abkürzungen
 % \RequirePackage[nohyperlinks, printonlyused, withpage, smaller]{acronym}
-\RequirePackage[printonlyused, withpage, smaller, nohyperlinks]{acronym}
+\RequirePackage[nohyperlinks, printonlyused, withpage, smaller]{acronym}
 \newcommand{\listacroname}{List of Abbreviations}
 \newcommand{\listofabbreviations}{
 	% \clearpage

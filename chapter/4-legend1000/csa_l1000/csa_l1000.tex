@@ -79,39 +79,38 @@ noise from switching clock devices and feature high reliability.
 
 \subsection{Status and overview}
 In the past, several attempts for the design of a \ac{asic} based readout system for \ac{hpge} detectors have been
-undertaken. The main problems arised to be the integration of a proper continous RC-feedback loop with decay times  $\order{\SI{100}{\micro\second}}$ as
-desired for \ac{legend}.  In analog circuits, resistors are ideal linear devices at their corresponding working point. However, in
-\ac{ic}, the use of high ohmic resistors with very good  linear characteristics over the whole dynamic range is not as trivial as
-for analog circuits as e.g. for the \ac{lmfe} (c.f. Section \ref{m-sec:signal_readout_l200}). In the past, several publicatiosn have tried to realize feedback loops using various
-\ac{ic} techniques as e.g. in \ac{gerda} with a substrate isolated n\ac{mosfet} operating in the
-subthreshold area without achieving the the stability and linearity needed for \ac{legend} especially at cryogenic temperatures
-\cite{gerda_asic}. \\ Recently, a commercially available CUBE \ac{asic} from XGLab SRL, a single-channel low-noise
-\ac{csa} based on \ac{cmos} technology was tested together with a \ac{hpge} detector
-\cite{Edzards2020InvestigationAsicBased}. It could be shown that the CUBE \ac{asic} has a very low electronic noise of $\SI{655}{\eV}$
-baseline FWHM obtained at a filter rise time of $\SI{4}{\micro\second}$ as illustrated in Figure \ref{fig:cube_noise}.
+undertaken. The main problems arised to be the integration of a proper continous RC-feedback loop with decay times $\order{\SI{100}{\micro \second}}$ as
+desired for \ac{legend}. In \ac{ic}, the use of high ohmic resistors with high linear characteristics over the
+whole dynamic range is not as trivial as for analog circuits such as e.g. for the \ac{lmfe} (c.f. Section \ref{m-sec:signal_readout_l200}). In the past, several publications have
+tried to realize feedback loops using various \ac{ic} techniques as e.g. in \ac{gerda} with a substrate isolated
+n\ac{mosfet} operating in the subthreshold area without achieving the stability and linearity requirements for
+\ac{legend} especially at cryogenic temperatures \cite{gerda_asic}. \\ Recently, a commercially available CUBE
+\ac{asic} from XGLab SRL, a single-channel low-noise \ac{csa} based on \ac{cmos} technology was
+tested together with a \ac{hpge} detector \cite{Edzards2020InvestigationAsicBased}. It could be shown that the CUBE \ac{asic}
+features very low electronic noise with minimal baseline noise of $\SI{655}{\eV}$ FWHM obtained at a filter rise time of
+$\SI{4}{\micro\second}$ as illustrated in Figure \ref{fig:cube_noise}.
 \begin{figure}
     \centering
     \includegraphics[width=0.6\textwidth]{4-legend1000/csa_l1000/Baseline_NoiseCurve.pdf}
     \caption{Baseline noise performance of the CUBE \ac{asic} with the PONaMa1 \ac{hpge} \ac{ppc} detector. A
-        minimum baseline noise of $\SI{655}{\eV}$ baseline FWHM was obtained at a ﬁlter rise time of $\SI{4}{\micro\second}$ . The dashed lines
+        minimum baseline noise of $\SI{655}{\eV}$ baseline FWHM was obtained at a filter rise time of $\SI{4}{\micro\second}$ . The dashed lines
         in the plot correspond to the series (down-sloping), parallel (up-sloping), and 1/f (horizontal) noise contributions. Figure and caption taken from \cite{frank_thesis, Edzards2020InvestigationAsicBased}.}
     \label{fig:cube_noise}
 \end{figure}
-In addition, the chip showed very good energy resolution of $\SI{2.3}{\kilo\eV}$ FWHM at the $\qbb$ value and very good
+In addition, the chip showed very good energy resolution of $\SI{2.3}{\kilo\eV}$ FWHM at the $\qbb$ of $\geisotop$ and very good
 \ac{psd} performance with highly reliable cuts on the \ac{sep} and \ac{fep}
-\cite{Edzards2020InvestigationAsicBased}. Moreover, radiopurity measurements done by  direct gamma counting, ICP-MS and radon emanation technqiues could show that
-the chip already fulfills the very stringent background limitations for \ac{legend}-1000 \cite{Edzards2020InvestigationAsicBased}. However,
-several disadvantages remain for the CUBE \ac{asic}: most important, the chip does not include a continous feedback circuit with a
-high ohmic resistor $R_F$ and a feedback capacity $C_F$, but instead uses a feedback capacity  in a pulsed
-reset mode where the capacity is discharged by an external logic signal. This is not apropiate for \ac{legend}-1000: the experiment
-will have more than 600 individual channels of \ac{hpge} detectors to achieve the overall mass of $\SI{1}{\tonne}$. If
-now the readout electronics is based on \ac{asic} technology with pulsed reset, all 600 channels need to reset simultenously since
-otherwise no coincidence cuts between the detectors can be applied. The pusled reset time will then  be mainly driven by the detctor with the highest
-leakage current in low rate physics run which will lead to high detector dead times in which now events will be recognized by the whole detector
-array and therefore decrease total exposure by a significal amount. In addition, the CUBE \ac{asic} is not optimized for higher
-detctor capacitances since it was  originially designed for a low capacity silicon drift detector and can therefore not handel the
-\ac{icpc} detector with higher capacity which are the \ac{legend}-1000 baseline design \cite{Edzards2020InvestigationAsicBased}.
-Moreover, the CUBE \ac{asic} has a lot of external components on a separate bias board with the need of several  external supply
-voltages and no internal \ac{ldo} which is also optimal as explained above. Last but not least, it cannot drive differential
-signals over ranges of $\order{\SI{10}{\meter}}$ which is needed to get signals out  of teh cryostat to the \ac{daq}.
+\cite{Edzards2020InvestigationAsicBased}. Moreover, radiopurity measurements performed by direct gamma counting, ICP-MS, and radon emanation techniques have shown that
+the chip already fulfills the very stringent background limitations for \ac{legend}-1000 \cite{Edzards2020InvestigationAsicBased, legendcollaboration2021legend1000}. However,
+several disadvantages remain for the CUBE \ac{asic}: most important, the chip does not include a continuous feedback circuit with a
+high ohmic resistor $R_F$ but instead uses a pulsed reset capacitor where an external logic signal discharges the capacity. This is not appropriate for \ac{legend}-1000: the experiment
+will have more than 400 individual channels of \ac{hpge} detectors to achieve the overall mass of $\SI{1}{\tonne}$. If
+now the readout electronics is based on \ac{asic} technology with pulsed reset, all 400 channels need to reset simultaneously since
+otherwise no coincidence cuts between the detectors can be applied. The reset time would mainly be driven by the detector with the highest
+leakage current in low rate physics runs, which will lead to high detector dead times in which no events will be recognized by the whole detector
+array. Longer dead times need in general longer overall measurement times to achieve the same exposure as for shorter dead times. In addition, the CUBE \ac{asic} is not optimized for highest
+detector capacitances since it was originally designed for a low capacity silicon drift detector and can therefore not handle the
+\ac{icpc} detectors with a higher capacity, which are the \ac{legend}-1000 baseline design \cite{Edzards2020InvestigationAsicBased}.
+Moreover, the CUBE \ac{asic} has a large number of external components on a separate bias board with the need of several  external supply
+voltages and no internal \ac{ldo}. Last but not least, it cannot drive differential
+signals over ranges of $\order{\SI{10}{\meter}}$ which is needed to get signals out of the cryostat to the \ac{daq}.
 \end{document}

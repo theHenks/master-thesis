@@ -14,28 +14,28 @@
 }{}
 
 \subsection{Overview}
-The \ac{lbnl} \ac{asic} is a single-channel low-noise \ac{csa} based on $\SI{180}{\nano\meter}$
-\ac{cmos} technology. The chip is        currently developed at \ac{lbnl} where version 5 was avalibale at TUM for
-extensive testing during the summer 2021. Version 5 was produced as $\SI{1}{\milli\meter} \times \SI{1}{\milli\meter} \times \SI{8}{\micro\meter}$ die together with a testing \ac{pcb}.
-Figure \ref{fig:lbnlasic_closeup} shows a close-up of the chip and its testing board.
+The \ac{lbnl} \ac{legend}-1000 \ac{asic} is a single-channel low-noise \ac{csa} based on $\SI{180}{\nano\meter}$
+\ac{cmos} technology. The chip is        currently developed at \ac{lbnl} where chiplet 5 was avalibale at TUM for
+extensive testing during the summer 2021. Chiplet 5 was produced as $\SI{1}{\milli\meter} \times \SI{1}{\milli\meter} \times \SI{8}{\micro\meter}$ die together with a testing \ac{pcb}.
+Figure \ref{fig:lbnlasic_closeup} shows a close-up of the chip and the \ac{pcb}.
 \begin{figure}
     \centering
     \includegraphics[width=0.95\textwidth]{4-legend1000/lbnl_asic/close_up_lbnl.pdf}
-    \caption{Close-up of the \ac{lbnl} \ac{asic} prototype version 5 for \ac{legend}-1000. The chip (right) is connected to the
+    \caption{Close-up of the \ac{lbnl} \ac{asic} prototype chiplet 5 for \ac{legend}-1000. The chip (right) is connected to the
         traces on a testing board (middle) via special wire bonds. The board contains the bypass       capacitor for the main supply voltage and several SMA
         connectors for signal outputs, pulser input and power supply.}
     \label{fig:lbnlasic_closeup}
 \end{figure}
-The baseline designs plans to enable electronic noise levels of $\sim \SI{20}{\eminus}$ RMS and a threshold of $<\SI{1}{\kilo\eV}$ with a dynamic
-range up to $\sim \SI{10}{\mega\eV}$. It contains a feedback capacitance of $C_f \approx \SI{500}{\femto\farad}$ is implemented. Signal rise times of
-$\order{\SI{10}{\nano\second}}$ can be measured resulting in a bandwidth of $20 - \SI{50}{\mega\hertz}$ It is optimized for detector capacities of
+The chip was designed to achieve baseline noise levels of $\sim \SI{20}{\eminus}$ RMS and a threshold of $<\SI{1}{\kilo\eV}$ with a dynamic
+range up to $\sim \SI{10}{\mega\eV}$ and contains a feedback capacitance of $C_f \approx \SI{500}{\femto\farad}$. Signal rise times of
+$\order{\SI{10}{\nano\second}}$ are the design goal resulting in a bandwidth of $20 - \SI{50}{\mega\hertz}$ It is optimized for detector capacities of
 $1.0 \leq C_D \leq \SI{5}{\pico\farad}$ and it can drive signals differntially over cables with $\order{\SI{10}{\meter}}$ with characteristic impedance of
-$\SI{50}{\ohm}$. In the final design, it should contain \ac{ldo} regulators providing all supply voltages. However, the version
-5 still  needs bypass capacitors on the test board to generate stable power supply while it already needs only one power input signal of
+$\SI{50}{\ohm}$. In the final design, it should contain a \ac{ldo} regulator providing a single $\SI{1.9}{\volt}$ supply voltage. However, the chiplet
+5 still needs bypass capacitors on the test board to generate stable power supply while it already needs only one power input signal of
 $V_{DD} = \SI{1.9}{\volt}$ and a ground connection $V_{SSA} = \SI{0}{\volt}$. A common mode voltage of $V_{CM} = \frac{V_{DD}}{2}$ is generated together with all
 bias currents needed for the device: The input stage of the \ac{csa} needs a current of $I_{INP} = \SI{8}{\milli\ampere}$, the casode stage
 (second \ac{csa}) which controlls linearity and dynmaic range needs $I_{CAS} = \SI{0.5}{\milli\ampere}$ while the feedback stage which discharges
-the feedback capacity $C_f$ requires a bias current of $I_{FB} = \SI{100}{\pico\ampere}$. The third stage so-called buffer stage controls the
+the feedback capacity $C_f$ requires a bias current of $I_{FB} = \SI{100}{\pico\ampere}$. The buffer stage controls the
 single-to-differential input, DC-level gain and bandwidth and needs a bias current of $I_{BUF} = \SI{1}{\milli\ampere}$ with a bias current of
 $I_{S2D} = \SI{30}{\micro\ampere}$ of the differential driver at the end of the circuit. The board contains a pulser capacity made from a stray capacitance
 between the traces on the board of $C_P \approx \SI{22}{\pico\farad}$ to test the chip with pulser input signals.
@@ -66,8 +66,8 @@ The chip was extensively tested during summer 2021 in three different measuremen
         \label{fig:cube_withasic}
     \end{subfigure}
     \caption{Simplified sectional view (left) of the CUBE$^3$ cryostat together with the measurement setup for the \ac{lbnl}
-        \ac{asic} (left). Since no detector was mounted, the asic board was screwed into a copper box to allow thermal coupling and then placed inside the cryostat. All cables have been feed trough the
-        signal feedthrough on the right with Kapton cables. Simpliffied sectional view from \cite{frank_thesis}.}
+        \ac{asic} (left). Since no detector was installed, the \ac{pcb} hosting the chip was mounted into a copper box to allow thermal coupling and then placed inside the cryostat. All cables have been feed trough the
+        signal feedthrough on the right with ribbon cables. Simpliffied sectional view from \cite{frank_thesis}.}
     \label{fig:cube_measurement}
 \end{figure}
 \begin{figure}
@@ -81,31 +81,31 @@ The chip was extensively tested during summer 2021 in three different measuremen
 \end{figure}
 
 \begin{enumerate}
-    \item The first runs have been performed at room temperature where the testing board were installed in a aluminium box to reduce the electronic noise
-          (referred to as \textbf{room temperature}). A arbitrary waveform generator (Keysight 33522B Series), the so-called pulser was used for the generation of
+    \item The first measurement have been performed at room temperature where the testing board were installed in an aluminium box to reduce the electronic noise
+          (in the following referred to as \textbf{room temperature}). An arbitrary waveform generator (Keysight 33522B Series) was used for the generation of
           input signals in the form of square waves with different rising edges of $\order{\SI{10}{\nano\second}}$, pulse width of $\SI{10}{\milli\second}$, frequency of
-          $\SI{50}{\hertz}$ and a input termination of $\SI{50}{\ohm}$ while the power was supplied by a standard power supply (Keithley 2230-30-1
-          DC) at $\SI{1.9}{\volt}$. The output signals of the positive and negative ouput have then been aquired with an oscilloscope (Tektronix MS44 4
-          Series) which could store the raw waveform data of the positive and negative outputs (CH1 + CH2) of the differential signal in a CSV format on disk
-          while providing DC coupling with $\SI{1}{\mega\ohm}$ termination. The scope sampled at $\SI{62.5}{\mega\samples\per\second}$ with 12-bit accurancy and full
-          bandwidth of $\SI{350}{\mega\hertz}$ while trigering on the clock trigger provided by the waveform generator. The  analysis was performed offline
+          $\SI{50}{\hertz}$ and an input termination of $\SI{50}{\ohm}$ while the power was supplied by a standard power supply (Keithley 2230-30-1
+          DC) at $\SI{1.9}{\volt}$. The output signals of the positive and negative output have then been acquired with an oscilloscope (Tektronix MSO4 4
+          Series) which stores the raw waveform data of the positive and negative outputs (CH1 + CH2) of the differential signal in a CSV format on disk
+          while providing DC coupling with $\SI{1}{\mega\ohm}$ termination. The scope was set to sample at $\SI{62.5}{\mega\samples\per\second}$ with 12-bit vertical resolution and the full
+          bandwidth of $\SI{350}{\mega\hertz}$ while triggering on the clock signal provided by the waveform generator. The analysis was performed offline
           using \textsc{python}. Figure \ref{fig:roomT_setup} shows a image of the setup.
-    \item A second measurement was performed in a vacuum of $p = \SI{2.3e-6}{\milli\bar}$ at cryogenic temperatures of $\sim \SI{84}{\kelvin}$ (referred to as
-          \textbf{vacuum and cold}). The CUBE$^3$ setup was build at TUM during the measurement campaign for the CUBE \ac{asic}
-          and is shown in Figure \ref{fig:cube_measurement}. The \ac{asic} is placed into a copper box and screwed with signal and supply cables going
-          trough a hole in the copper box. The CUBE$^3$ cryostat is made from stainless steel with a quick lock door for easy acces (c.f.
-          Figure \ref{fig:cube_withasic}) with additional feedthrough flanges at the outsides. The cables are feed trought the the signal flange on the right
-          outside of the cryostat where the can be connected the same way as for the setup at room temperature. The copper box is thermally coupled to a cold
+    \item A second measurement was performed in a vacuum cryostat with residual pressure of $p = \SI{2.3e-6}{\milli\bar}$ and residual temperature of $\sim \SI{84}{\kelvin}$ (in the following referred to as
+          \textbf{vacuum and cold}). The CUBE$^3$ setup was built at TUM during the measurement campaign for the CUBE \ac{asic}
+          and is shown in Figure \ref{fig:cube_measurement} \cite{Edzards2020InvestigationAsicBased}. The \ac{asic} is mounted in a copper box with signal and supply cables going
+          through a hole in the copper box. The CUBE$^3$ cryostat is made from stainless steel with a quick lock door for easy access (c.f.
+          Figure \ref{fig:cube_withasic}) with additional feedthrough flanges at the outsides. The cables are fed trough the signal flange on the right
+          outside of the cryostat, where they connect to scope, supply and pulser in the same way as for the setup at room temperature. The copper box is thermally coupled to a cold
           finger which is inserted into a \ac{ln2} dewar. The cryostat is evacuated with a pumping unit (Pfeiffer HiCUBE 80) consisting of a
-          diaphragm forepump and a \ac{tmp}. The stability was checked with three temperature diodes and two pressure gauges. During data taking,
-          the vaccum valve between the \ac{tmp} and the cryostat was closed to avoid microphonic noise.
-    \item The third measurement was taken in a small custom designed electronic and detector test stand with a \ac{ln2} dewar inside a glove box
-          which is shown in Figure \ref{fig:tum_teststand} (referred to as \textbf{liquid nitrogen}). The opening of the dewar is big enough to handle all kind of testing electronics as well as several
-          detector types. The glove box contains different flanges with feedtrough for signal and supply cables which have been connected outside the same way
-          as for the room temperature setup. The box can be pressurized over nominal room pressure with nitrogen to avoid oxidation and contamination with dust
-          etc where the pressure can be measured by two pressure gauges. The glove box contains a lock system which can be pressurized with nitrogen by gate
-          walve  to smoothly insert parts into the box from outside. The opening of the lock ends in a clean room tent where electronics, cables etc. can be
-          prepared before inserting  into the box. The system is outstanding for small, fast testing of different electronics in a highly adaptable system.
+          diaphragm forepump and a \ac{tmp}. The temperature of the setup was monitored using three temperature diodes (Lake Shore DT-670). During data taking,
+          the vacuum valve between the \ac{tmp} and the cryostat was closed and the pump switched off to avoid microphonic noise.
+    \item The third measurement was performed in a small custom-designed electronic and detector test stand with a \ac{ln2} dewar inside a glove box
+          which is shown in Figure \ref{fig:tum_teststand} (in the following referred to as \textbf{liquid nitrogen}). The opening of the dewar is $\SI{150}{\milli\meter}$ and has been designed to 
+          insert different types of electronics and detectors into the \ac{ln2} volume. The glove box contains different feedthrough flanges for signal and supply cables which have been connected outside the same way
+          as for the room temperature setup. The box is purged with boil-off nitrogen from the \ac{ln2} dewar and constantly held at an overpressure of $\SI{5}{\milli\bar}$
+          to prevent ingress of oxygen, humidty and dust. A residual oxygen concentration of as low as $\SI{100}{\ppm}$ can be achieved after $\sim \SI{1}{\day}$ of purging. Furthermore, it contains a lock system which can be pressurized with nitrogen by a gate
+          walve to smoothly insert parts into the box from outside. The opening of the lock ends in a clean room tent where electronics, cables etc. can be
+          prepared before inserting into the box. The system was designed and built for fast testing of different electronics such as the \ac{lbnl} \ac{asic} in a highly adaptable system.
 \end{enumerate}
 \subsection{First measurement results}
 Figure \ref{fig:warm_fullwvf} shows an example of the waveform data taken by the setup at room temperature for different pulser input voltages with
@@ -145,7 +145,7 @@ $V_{in}$ versus the output voltage of the chip which refers to the maximum signa
     \label{fig:warm_linearity}
 \end{figure}
 The system features a high linearity over the whole dynamic range tested in the warm measurement setup. At small input voltages, there is a small
-deviation from the linear behaviour which increases with decreasing input voltage.  To illustrate this, Figure \ref{fig:warm_linearity} a linear fit
+deviation from the linear behaviour which increases with decreasing input voltage. To illustrate this, Figure \ref{fig:warm_linearity} a linear fit
 for all data points without small input voltages was performed to present the amount of deviation in a graphical way.			    Since the
 input voltage refers to the energy which would be deposited in a \ac{hpge} readout system, the system would not feature linear
 behaviour at small energy windows which should be avoided for \ac{legend} because on the one hand peaks at lower energies exist which are
@@ -409,14 +409,14 @@ which goes above the saturation voltage so that both regions can be fitted. Beca
 used in a approximation for a similar kind of deconvolution, the pole-zero correction fails which is shown by the green curve which is the correction
 with the decay time extracted from the exponential tail at the end of the curve. On the other hand, the left shows a waveform which is only in the
 linear region below the saturation voltage. Here, a simple exponential fit was performed and the decay time was extracted which was then used to
-deconvolute the waveform with the samme \ac{iir} filter as in Figure \ref{fig:pole-zero_example}.  The deconvoluted waveform is shown as
+deconvolute the waveform with the samme \ac{iir} filter as in Figure \ref{fig:pole-zero_example}. The deconvoluted waveform is shown as
 orange curve. It can be seen already by eye that also for this region, the approximation of a clear exponential decay is not precise enough so that
 the  flat top is not flat at all and also the baseline features a slope after deconvolution. This comes from the fact that \ac{mosfet}s
 are no linear devices like resistors so that all the behaviour analyzed  before does not hold in the precision needed for
 \ac{legend}-1000. The \ac{mosfet} changes permanently its behaviour which makes it almost impossible to model a clear
 response function. For the experiment itself, this means that every energy event features a different shape which makes it extremely hard to find a
 suitable and reliable analysis rountine. Nevertheless, it should be mentioned that in principle  optimal filtering methods also exists for this kind
-of waveform shape so that an appropiate shaper could extract information like energy and current in a precise way \cite{Gatti2004DigitalPenalizedLms}.  However,
+of waveform shape so that an appropiate shaper could extract information like energy and current in a precise way \cite{Gatti2004DigitalPenalizedLms}. However,
 at higher rates and with pile-up events when a previous events is disturbing the waveform of the current event, the state of the circuit and the
 \ac{mosfet} can never be fully determined which makes it even harder since one cannot rely on a assumable baseline state of the system
 from which the non-linear behaviour starts as for the timely separated input waveform send by a pulser.
