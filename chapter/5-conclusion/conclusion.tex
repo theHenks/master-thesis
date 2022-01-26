@@ -8,9 +8,57 @@
     \end{acronym}
     \printbibliography
 }{}
-
-\section{Conclusion}
-
-\section{Outlook}
+The \acf{legend} will search for $\neutrinolessdoublebeta$ in the isotope $\geisotop$ with unprecedented
+sensitivity with a target half-life $T_{1/2}^{0\nu} > \SI{e28}{\year}$ which would fully cover  the inverted ordering of neutrinos. The
+observation of $\neutrinolessdoublebeta$ decay would shed light on the nature of neutrinos, whether they are their own antiparticle
+or not.  \Ac{legend} consists of two stages namely \ac{legend}-200 and \ac{legend}-1000 where
+the first stage has already started commissioning in the \acf{lngs}. \\  Regarding \ac{legend}-200, the
+thesis shows major contributions during the first phase of the integration and commissioning of signal readout electronics in the
+summer and autumn 2021. In a first measurement campaign,  integration testing of signal readout electronics was performed during
+a research stay at \ac{lngs} of the author. The thesis presented an optimization for the signal transfer line which
+improved the rise time and signal integrity of the readout electronics. Furthermore, several component tests were presented which
+could show the functionality of the \acf{csa} in the final setup. In a second campaign, the thesis contributed to
+the commissioning of the first detectors in \ac{legend}-200.  First, a detailed noise analysis of the readout chain
+with respect to the \acf{hv} system was presented which resulted in the identification and reduction of noise
+sources in the setup. Following, the thesis showed the results of the 4 detector test for the first calibration run with four
+\acf{hpge} detectors  in \ac{legend}-200. The results exhibited the functionality of the signal readout
+electronics and presented the analysis of the data. Here, the energy resolution was determined as parameter of interest which
+showed a slightly worse performance because of electronic noise. Summarizing, the contributions of the thesis gave a detailed
+analysis of the current performance status of  the signal readout electronics in \ac{legend}-200 which is an important
+milestone in the further success of the experiment. Future measurement campaigns can rely on the obtained results and further
+increase performance with respect to the current evaluation. \\ Regarding \ac{legend}-1000, the thesis presented the
+analysis and investigation of a novel \ac{csa} based on \acf{asic} technology developed by
+\acf{lbnl}. The chip integrates the two stages of the current \ac{legend}-200 \ac{csa}
+design targeting better noise performance. Three measurement campaigns with different setups were performed. The results showed
+that the chip could improve a number  of open issues from previous \ac{asic} based \ac{csa}
+implementations such as reduced number of supply lines, compatibility with higher detector capacitances and differential signal
+ouput with sufficient rise times. Furthermore, a detailed investigation of the feedback loop and the corresponding reset
+mechanism inside the chip demonstrated that the decay tail is not suitable for current analysis routines used in
+\ac{legend}. The \acf{mosfet} used in the feedback loop introduced non-linearities that disturb signal
+integrity and reliability. To account for this problem, the thesis introduced a possible solution where the circuit is extended
+with a second-stage to cancel out the non-linearities  resulting in output waveforms with clean exponential behavior at proper
+decay times $\order{\SI{100}{\micro\second}}$. A proof-of-concept study showed that the working principle of such a second-stage circuit is
+applicable to the \ac{lbnl} \ac{asic} by simulating the second-stage obtaining clean waveform outputs.
+\\ In the future, a more detailed testing of the performance of the \ac{lbnl} \ac{asic} is needed which
+needs to connect the chip to a \ac{hpge} detector. This tests are planned		       in the new cryostat test
+stand at \acf{tum} to fully verify obtained noise results with a \ac{bege} detector. \\ In addition, a
+new \ac{asic} based \ac{csa} called \ac{tum} \ac{asic} is currently under
+developement relying on the results obtained by this thesis. The main idea is to tackle two different approaches: on the one
+hand, a second-stage circuit approach as presented in this thesis is developed which would be the best possible solution since
+all advantages of having a full functioning  \ac{csa} in one single chip would remain. On the other, a second
+approach tries to implement a \ac{asic} based \ac{csa} with an external resistor consisting of
+\acf{age} such  as the one in the \acf{lmfe} of \ac{legend}-200. A preliminary design layout
+can be found in Figure \ref{fig:tum_asic} where the chip is connected to the \ac{age} resistor via two wire
+bonds.
+\begin{figure}
+    \centering
+    \includegraphics[width=0.3\textwidth]{5-conclusion/ASIC FE.png}
+    \caption{Alternative preliminary design layout of \ac{asic} \ac{csa} for \ac{legend}-1000 with an
+        external resistor made of \acf{age}. The resistor is connected to the chip via two wire bonds. Figure courtesy to M.
+        Willers.}
+    \label{fig:tum_asic}
+\end{figure}
+This approach would fulfill the radiopurity requirements while gaining the advantages of a \ac{asic} based
+\ac{csa} close to the detector without challenging the difficulties of an internal feedback loop inside the chip.
 
 \end{document}

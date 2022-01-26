@@ -9,9 +9,10 @@
     \end{acronym}
     \printbibliography
 }{}
-
-The Weizäcker mass formula describes the mass of nuclei with the same mass number $A$ and different
-nuclear charge $Z$ \cite{weizsaecker}:
+Because the only possible access in the laboratory to the properties of neutrinos, whether neutrinos are Majorana particles or
+not is the  $\neutrinolessdoublebeta$ decay, the following section gives an overview about the characteristics of
+$\neutrinolessdoublebeta$ decay and its connection to neutrinos. \\ The Weizäcker mass formula describes the mass of nuclei with the
+same mass number $A$ and different nuclear charge $Z$ \cite{weizsaecker}:
 \begin{align} \label{eq:weizsaecker}
     m(A, Z) & = \alpha \cdot A - \beta \cdot Z + \gamma \cdot Z^2 + \frac{\delta}{\sqrt{A}}\ \mathrm{with} \ \alpha, \beta, \gamma \ \mathrm{const} \\
 \end{align}
@@ -28,19 +29,19 @@ where $\delta$ represents the pairing energy:
 \begin{figure}
     \centering
     \includegraphics[width=0.8\textwidth]{2-neutrino_physics/Mass_parabolae}
-    \caption{Mass parabolas for even-even and odd-odd nuclei using the example of isobars with mass	number $A = 76$.
-        Isobars with even mass and atomic number lie on a lower parabola (straight line) compared to those with odd atomic number
-        (dotted line). Typically, transitions between the curves are realized via single beta decay. In some cases, however, the neighboring  isobar is energetically higher and single beta decay is forbidden, e.g. $^{76}\mathrm{Ge} \nrightarrow \,
-            ^{76}\mathrm{As}$. Then, two-neutrino double beta decay is the only allowed decay mode.}
+    \caption{Mass parabolas for even-even and odd-odd nuclei using the example of isobars with mass	number $A = 76$. Isobars
+        with even mass and atomic number lie on a lower parabola (straight line) compared to those with odd atomic number (dotted line).
+        Typically, transitions between the curves are realized via single beta decay. In some cases, however, the neighboring  isobar is energetically higher and single beta decay is forbidden, e.g. $^{76}\mathrm{Ge} \nrightarrow \,
+            ^{76}\mathrm{As}$. Then, two-neutrino double beta decay is the only allowed decay mode. Figure from \cite{frank_thesis}.}
     \label{fig:mass_parabolae}
 \end{figure}
 Figure \ref{fig:mass_parabolae} shows the isobars with mass number $A = 76$ as example for the Equation
-\ref{eq:weizsaecker} of the Weizsäcker mass formula. In a typical process, the isotopes can convert into more stable ones
-by single $\beta^-$-decay. However, looking at certain isotopes like $^{76}\mathrm{Ge}$, the single
+\ref{eq:weizsaecker} of the Weizsäcker mass formula. In a typical process, the isotopes can convert into more stable ones by
+single $\beta^-$-decay. However, looking at certain isotopes like $^{76}\mathrm{Ge}$, the single
 $beta^-$-decay is energetically forbidden if $m(A, Z) < m(A, Z + 1)$ so that the only allowed
-\ac{sm} mode is the so-called two neutrino double $\beta^-$ decay
-$\doublebeta$\footnote{The decay also occurs if the single $\beta^-$ decay is highly suppressed e.g. by a large angular momentum
-    difference between mother and daughter nuclei.}:
+\ac{sm} mode is the so-called two neutrino double $\beta^-$ decay ($\doublebeta$)
+\footnote{The decay also occurs if the single $\beta^-$ decay is highly suppressed e.g. by a large angular momentum difference
+    between mother and daughter nuclei.}:
 \begin{align}
     (A, Z) & \rightarrow (A, Z + 2) & + 2e^- + 2 \antinue \\
     2n     & \rightarrow 2p         & + 2e^- + 2 \antinue
@@ -61,71 +62,70 @@ $\doublebeta$\footnote{The decay also occurs if the single $\beta^-$ decay is hi
         \caption{Neutrinoless double beta decay ($\neutrinolessdoublebeta$ decay)}
         \label{fig:0nbb}
     \end{subfigure}
-    \caption{Feynman diagrams of $\doublebeta$ decay \ref{fig:2nbb} and $\neutrinolessdoublebeta$ decay
-        \ref{fig:0nbb} under the assumption of light neutrino exchange.}
+    \caption{Feynman diagrams of $\doublebeta$ decay \ref{fig:2nbb} and $\neutrinolessdoublebeta$ decay \ref{fig:0nbb}
+        under the assumption of light neutrino exchange.}
     \label{fig:feynman_double_beta}
 \end{figure}
 
-Figure \ref{fig:2nbb} shows the feynman diagram of the $\doublebeta$ decay which was first proposed in 1935
-by M. Groeppert Mayer \cite{GoeppertMayer_1935DoubleBetaDisintegration}. Among the isotopes in the \ac{pte}, there exist 35 candidate
-isotopes where so far 10 isotopes have been measured so far with half-lives between $10^{18} \mathrm{yr} < T^{2\nu}_{1/2} <
-    10^{24}\mathrm{yr}$
-\cite{TRETYAK2002TablesDoubleBeta}. The half-life of $\doublebeta$ decay can be calculated by \cite{Kotila2012PhaseSpaceFactors}:
+Figure \ref{fig:2nbb} shows the Feynman diagram of the $\doublebeta$ decay which was first proposed in 1935 by
+M. Groeppert Mayer \cite{GoeppertMayer_1935DoubleBetaDisintegration}. Among the isotopes in the \ac{pte}, there exist 35 candidate isotopes
+where 10 isotopes have been measured so far with half-lives between $10^{18} \mathrm{yr} < T^{2\nu}_{1/2} <
+    10^{24}\mathrm{yr}$ \cite{TRETYAK2002TablesDoubleBeta}. The half-life
+of $\doublebeta$ decay can be calculated by \cite{Kotila2012PhaseSpaceFactors}:
 \begin{align}
     T^{2\nu}_{1/2} = (G^{2\nu} \cdot g_A^4 \cdot \abs{m_e \cdot M^{2\nu}} )^{-1}
 \end{align}
-with $G^{2\nu}$ the phase space factor, $g_A$ the axial vector coupling and
-$M^{2\nu}$ the \ac{nme}. It should be mentioned here that the  axial vector coupling
-$g_A$ is considered to be an effective constant (quenching) due to limitations in the underlying model
-which was introduced  due to systematical differences between modelled and measured half lifes \cite{Barea2013NuclearMatrixElements}.
-However, novel ab-initio calculations seem to model these effects in the \ac{nme} already for single beta
-decay calculations \cite{Gysbers2019DiscrepancyBetweenExperimental} and expect to model these also for double beta decay. \\
+with $G^{2\nu}$ the phase space factor, $g_A$ the axial vector coupling and $M^{2\nu}$
+the \ac{nme}. It should be mentioned here that the  axial vector coupling $g_A$ is considered to
+be an effective constant (quenching) due to limitations in the underlying model which was introduced  due to systematical
+differences between modelled and measured half-lifes \cite{Barea2013NuclearMatrixElements}. However, novel ab-initio calculations seem to model
+these effects in the \ac{nme} already for single beta decay calculations \cite{Gysbers2019DiscrepancyBetweenExperimental} and expect to
+model these also for double beta decay. \\
 
-Since the energy of the process is shared between the two electrons and the two electron antineutrinos in the final state,
-the sum of the energy of the two electrons is a continuum from $\SI{0}{\kilo\eV}$ to the $Q_{\beta \beta}$-value of
-the decay like seen for the decay of  $\geisotop$ in Figure \ref{fig:0nbb_signature}. The energy spectrum is
-empirically modeled in the Primakoff-Rosen approximation for the non-relativistic Coulomb correction by
-\cite{Primakoff_1961, boehm_vogel_1992}:
+Since the energy of the process is shared between the two electrons and the two electron antineutrinos in the final state, the
+sum of the energy of the two electrons is a continuum from $\SI{0}{\kilo\eV}$ to the $Q_{\beta \beta}$-value of the
+decay like seen for the decay of  $\geisotop$ in Figure \ref{fig:0nbb_signature}. The energy spectrum is empirically
+modelled in the Primakoff-Rosen approximation for the non-relativistic Coulomb correction by \cite{Primakoff_1961, boehm_vogel_1992}:
 \begin{align}
     \frac{\d N}{\d E} \approx E \cdot (\qbb - E)^5 \cdot (E^4 + 10 \cdot E^3 + 40 \cdot E^2 + 60 \cdot E + 30)
 \end{align}
 
 \begin{figure}
     \centering
-    \includegraphics[width=0.8\textwidth]{2-neutrino_physics/0vbb_2vbb_spectra}
+    \includegraphics[width=\textwidth]{2-neutrino_physics/0vbb_2vbb_spectra}
     \caption{Energy histogram of the experimental signature for $\doublebeta$ and $\neutrinolessdoublebeta$-decay for
         $\geisotop$ with a $\qbb \approx \SI{2039}{\kev}$: while the $\doublebeta$  decay has a continuous
-        spectrum, the $\neutrinolessdoublebeta$ has a sharp peak at $\qbb$-value with width determined by the energy resolution.}
+        spectrum, the $\neutrinolessdoublebeta$ has a sharp peak at $\qbb$-value with width determined by the energy resolution.
+        Figure from \cite{frank_thesis} based on data by Y. Kermaidic.}
     \label{fig:0nbb_signature}
 \end{figure}
 Since two leptons with $L = +2$ and two antileptons with $L = -2$ are emitted, lepton number is
 conserved with $\Delta L = 0$. \\
 
-In contrast, the $\neutrinolessdoublebeta$-decay is a hypothetical predicted new decay mode which is lepton number violating
-with $\Delta L = +2$ and was  already predicted in 1938 by Furry \cite{Furry1939OnTransitionProbabilities} In the
-$\neutrinolessdoublebeta$, two neutrons from the parent nucleus are converted into two protons and two electrons in the
-daughter nucleus without the emission of electron anti-neutrinos
+In contrast, the $\neutrinolessdoublebeta$-decay is a hypothetical predicted new decay mode which is lepton number violating with
+$\Delta L = +2$ and was	  already predicted in 1938 by Furry \cite{Furry1939OnTransitionProbabilities}. In the $\neutrinolessdoublebeta$, two
+neutrons from the parent nucleus are converted into two protons and two electrons in the daughter nucleus without the emission of
+electron anti-neutrinos:
 \begin{align}
     (A, Z) & \rightarrow (A, Z + 2) & + 2e^- \\
     2n     & \rightarrow 2p         & + 2e^-
 \end{align}
-It is forbidden in the \ac{sm} and is therefore a \ac{bsm} process with a decay rate of
-$T^{0\nu}_{1/2} \propto Q^5$ where $Q$ symbolizes the nuclear transition energy.  This lepton number violation
-could be linked to Baryon number violation via standard model sphaleron processes which is together with the two other
-Skharov conditions a necessary criteria for the dynamic production of baryon asymetry in the early universe, the dominance
-of baryionic matter over antimatter in the early universe\footnote{Standard model sphaleron processes are i.e. non-perturbative solutions to the electroweak ﬁeld equations. The three Sakharov
-    conditions are baryon number violation, $C$ and $CP$ violation as well as interactions out of thermal equilibrium.} \cite{Fukugita1986BarygenesisWithoutGrand, Sakharov1991ViolationOfcpinVariancecasymmetry} In the standard
-interpretation,  the decay is mediated by light massive Majorana neutrinos: the feynman diagram in Figure
-\ref{fig:0nbb} where the virtual  neutrino emitted at the first vertex is absorbed as a virtual anti-neutrino at the
-second vertex. In general, this process could also be mediated by other mechanisms which violate lepton number by two units
-($\Delta L = +2$). Hence, a black box, a system with input and ouput without knowledge of the conversion mechanism is
-needed for the description of the neutrinoless double beta decay.  If then the process does not contain any virtual Majorana
-neutrinos in the black box like for the exchange of R-parity violating supersymetric particles, right handed-currrents or
-Higss triplets, the connection between the $\neutrinolessdoublebeta$-decay and the Majorana theory cannot be drawn that sinmple
-anymore \cite{RODEJOHANN2011NeutrinoLessDouble, DellOro_2016NeutrinolessDoubleBeta}.  The Schechter-Valle theorem states that independent of the underlying process any
-realization that allows $\neutrinolessdoublebeta$-decay contains non-zero effective Majorana mass term which corresponds to the
-Majorana nature of the electron neutrinos\footnote{The theorem works under the assumption of a descirption of the weak interaction by a local gauge theory.} \cite{Schechter1982NeutrinolessDoubleUpbetadecay}. This is shown in Figure
-\ref{fig:schechter-valle}.
+It is forbidden in the \ac{sm} and is, therefore, a \ac{bsm} process with a decay rate of
+$T^{0\nu}_{1/2} \propto Q^5$ where $Q$ symbolizes the nuclear transition energy. This lepton number violation could
+be linked to Baryon number violation via standard model sphaleron processes which are together with the two other Sakharov
+conditions a necessary criterion for the dynamic production of baryon asymmetry in the early universe, the dominance of baryonic
+matter over antimatter in the early universe \footnote{Standard model sphaleron processes are i.e. non-perturbative solutions to the electroweak ﬁeld equations. The three Sakharov
+    conditions are baryon number violation, $C$ and $CP$ violation as well as interactions out of thermal equilibrium.} \cite{Fukugita1986BarygenesisWithoutGrand, Sakharov1991ViolationOfcpinVariancecasymmetry}. In the standard interpretation, the
+decay is mediated by light massive Majorana neutrinos. It is visualized by the Feynman diagram in Figure \ref{fig:0nbb}
+where the virtual neutrino emitted at the first vertex is absorbed as a virtual anti-neutrino at the second vertex. In general,
+this process could also be mediated by other mechanisms which violate lepton number by two units ($\Delta L = +2$). Hence,
+a black box, a system with input and output without knowledge of the conversion mechanism, is needed for the description of the
+neutrinoless double beta decay.  If then the process does not contain any virtual Majorana neutrinos in the black box such as for
+the exchange of R-parity violating supersymmetric particles, right-handed-currrents or Higgs triplets, the connection between the
+$\neutrinolessdoublebeta$-decay and the Majorana theory cannot be drawn that simple anymore \cite{RODEJOHANN2011NeutrinoLessDouble, DellOro_2016NeutrinolessDoubleBeta}.  The
+Schechter-Valle theorem states that independent of the underlying process any realization that allows
+$\neutrinolessdoublebeta$-decay contains non-zero effective Majorana mass term which corresponds to the Majorana nature of the
+neutrinos \footnote{The theorem works under the assumption of a description of the weak interaction by a local gauge theory.} \cite{Schechter1982NeutrinolessDoubleUpbetadecay}. This is shown in Figure \ref{fig:schechter-valle}.
 \begin{figure}
     \centering
     \includegraphics[width=0.8\textwidth]{2-neutrino_physics/schechter_valle_resize}
@@ -133,33 +133,33 @@ Majorana nature of the electron neutrinos\footnote{The theorem works under the a
         independent of the underlying mechanism in the black box. Figure taken from \cite{Duerr2011OnQuantitativeImpact}}
     \label{fig:schechter-valle}
 \end{figure}
-As already mentioned, the final state of the neutrinoless double beta decay contains only two electrons and the daughter
-nucleus. Because the mass difference between the daughter nucleus and the two electrons  is huge (e.g.
+As already mentioned, the final state of the neutrinoless double beta decay contains only two electrons and the daughter nucleus.
+Because the mass difference between the daughter nucleus and the two electrons		    is huge (e.g.
 $2 m_{e} = 2 \cdot \SI{511}{\kilo\eV} \ll m_{\geisotop} \approx
     \SI{70.9}{\giga\eV}$), the nuclear recoil can be neglected so that the two emitted electrons share the total energy
-$\qbb$ released in the decay and the experimental signature is a mono-energetic peak centered at the
+$\qbb$ released in the decay, and the experimental signature is a mono-energetic peak centered at the
 $\qbb$ value with the peak width determined by the detector resolution as illustrated in Figure
 \ref{fig:0nbb_signature}.
 
 \subsection{Effective Majorana mass}
 If the $\neutrinolessdoublebeta$-decay is mediated by the exchange of light neutrinos (c.f. Figure \ref{fig:0nbb}), the
-mass observable is the effective neutrino mass $\effmbb$. According to Fermi's golden rule, the transition rate
-(or half life) can be derived as the product of the coupling strength between initial and final states for the respective
-transition operator  (i.e. the matrix element $\mathscr{M}_{i j}$) and the related final state density
-\cite{Cirigliano2018ANeutrinolessDouble}:
+mass observable is the effective neutrino mass $\effmbb$. According to Fermi's golden rule, the transition rate (or
+half life) can be derived as the product of the coupling strength between initial and final states for the respective transition
+operator  (i.e. the matrix element $\mathscr{M}_{i j}$) and the related final state density \cite{Cirigliano2018ANeutrinolessDouble}:
 \begin{align}
     \frac{1}{T^{2\nu}_{1/2}} = G^{0 \nu} \cdot g_A^4 \cdot \left( M^{0 \nu} + \frac{g_\nu^{N N} m_\pi^2}{g_A^2} M^{0 \nu}_{cont} \right)^2 \cdot \effmbb^2
 \end{align}
 Here, the phase space factor $G^{0 \nu}$ depends on $\qbb^5$ and the atomic number
 $Z$ and has a value of $G^{0 \nu} = \SI{2.363e-15}{\per\year}$ for $\geisotop$ \cite{Dolinski2019NeutrinolessDoubleBeta, Kotila2012PhaseSpaceFactors}. For the
-axial-vector coupling $g_A$, it is convention to use am unquenched value of $g_A \approx 1.27$ though
-it is not clear if the quenching in $\doublebeta$ and $\neutrinolessdoublebeta$ is the same as described above
-\cite{Engel2017StatusFutureNuclear}. In contrast, the \ac{nme} $M^{0 \nu}$ can indeed be calculated from nuclear theory, but this
-calculations have large uncertainties and differ for $\geisotop$ between $2.66 \leq \abs{M^{0 \nu}} \leq 6.04$\footnote{The four main models are the \ac{nsm}, the \ac{qrpa}, the \ac{ibm} and the \ac{edf}.}
-\cite{Song2017NuclearMatrixElement, Coraggio2020CalculationNeutrinolessDouble}. $M^{0 \nu}_{cont}$ is a recently introduced contact operator with its own hadronic coupling $g_\nu^{N N}$ normalized by the pion mass $m_\pi$ \cite{Cirigliano2018NewLeadingContribution}. \\
-The mass observable in the $\neutrinolessdoublebeta$-decay is the effective Majorana mass which is a
-coherent sum of the different neutrino mass eigenstates $m_i$ weigthed with the \ac{pnms}
-mixing matrix elements $\mathcal{U}_{i j}$:
+axial-vector coupling $g_A$, it is convention to use an unquenched value of $g_A \approx 1.27$ though it is
+not clear if the quenching in $\doublebeta$ and $\neutrinolessdoublebeta$ is the same as described above
+\cite{Engel2017StatusFutureNuclear}. In contrast, the \ac{nme} $M^{0 \nu}$ can indeed be calculated from nuclear
+theory, but this calculations have large uncertainties and differ for $\geisotop$ between $2.66 \leq \abs{M^{0 \nu}} \leq 6.04$
+\footnote{The four main models are the \ac{nsm}, the \ac{qrpa}, the \ac{ibm} and the \ac{edf}.} \cite{Song2017NuclearMatrixElement, Coraggio2020CalculationNeutrinolessDouble}. $M^{0 \nu}_{cont}$ is a recently introduced contact operator with its own
+hadronic coupling $g_\nu^{N N}$ normalized by the pion mass $m_\pi$ \cite{Cirigliano2018NewLeadingContribution}. \\ The
+mass observable in the $\neutrinolessdoublebeta$-decay is the effective Majorana mass which is a coherent sum of the different
+neutrino mass eigenstates $m_i$ weighted with the \ac{pnms} mixing matrix elements
+$\mathcal{U}_{i j}$:
 \begin{align}
     \effmbb & = \abs{\sum_{i} \mathcal{U}_{i j}^2 m_i }                                                                                                                          \\
             & = \abs{\cos^2 \theta_{12} \cos^2 \theta_{13} \, m_1 + e^{2 i \alpha} \, \sin^2 \theta_{12} \, \cos^2 \theta_{13} \, m_2 + e^{2 i \beta} \, \sin^2 \theta_{13} m_3}
@@ -169,62 +169,80 @@ Figure \ref{fig:mbb_vector_sum}.
 \begin{figure}
     \centering
     \includegraphics[width=0.8\textwidth]{2-neutrino_physics/mbb_vector_sum}
-    \caption{The effective Majorana mass $\effmbb$ can be interpreted as vector sum by splitting the three components into
-        real and imaginary parts where the $m_1$ component has no imaginary component/Majorana phase by choice in
-        the \ac{pnms} matrix}
+    \caption{The effective Majorana mass $\effmbb$ can be interpreted as vector sum by splitting the three components into real
+        and imaginary parts where the $m_1$ component has no imaginary component/Majorana phase by choice in the
+        \ac{pnms} matrix. Figure from \cite{frank_thesis}.}
     \label{fig:mbb_vector_sum}
 \end{figure}
-Following the approach for the ordering of the three mass eigenstates $m_i$, one can express the effective Majorana mass $\effmbb$ as a function of the lightest neutrino
-mass $m_{\mathrm{lightest}}$ as illustrated in Figure \ref{fig:mbb_lightest_areas} and distinguish three different regions:
+Following the approach for the ordering of the three mass eigenstates $m_i$, one can express the effective
+Majorana mass $\effmbb$ as a function of the lightest neutrino mass $m_{\mathrm{lightest}}$ as illustrated in
+Figure \ref{fig:mbb_lightest_areas} and distinguish three different regions:
 \begin{itemize}
-    \item In the \textbf{\acl{no}}, $m_1$ is the lightest neutrino $m_{\mathrm{lightest}}$ and by assuming the same approximations as above, $\effmbb$ can be expressed as $\effmbb \simeq \abs{\cos^2 \theta_{12} \, m_1 + e^{2 i \alpha} \sin^2 \theta_{12} \sqrt{m_1^2 + \Delta m_\odot^2}}$. This leads to a flat area for $m_{\mathrm{lightest}} \lesssim \SI{e-3}{\eV}$ whereas because $e^{i \alpha} = \pm 1$ for $\alpha = 0/\pi$, $\effmbb$ may vanish due to the Majorana phase in the range between $\SI{e-3}{\eV} \lesssim m_{\mathrm{lightest}} \lesssim \SI{e-2}{\eV}$ even though all $m_i$ are non-vanishing. 
-    \item In the \textbf{\acl{io}}, $m_3$ is the lightest neutrino mass $m_{\mathrm{lightest}}$ and $\effmbb$ can be approximated by $\effmbb \simeq \abs{\Delta m_{\mathrm{atm}}}\, \cos^2 \theta_{13} (\cos^2 \theta_{12} + e^{2 i \alpha} \sin^2 \theta_{12})$. This leads to a flat band over the whole area because it limits $\effmbb$ between $\abs{\Delta m_{\mathrm{atm}}}\, \cos^2 \theta_{13} \leq \effmbb \leq \abs{\Delta m_{\mathrm{atm}}}\, \cos^2 \theta_{13}\, \cos 2 \theta_{12}$. This band can be fully tested by future $\neutrinolessdoublebeta$-decay experiments as shown in the Figure \ref{fig:mbb_lightest_areas}
-    \item In the \textbf{quasi-degenerate} regime where the lightest neutrino mass $m_{\mathrm{lightest}}$ is large compared to the mass splitting ($m_{\mathrm{lightest}} \gg  \abs{\Delta m_{\mathrm{atm}}} \gg \abs{\Delta m_{\odot}}$), both scenarios behave similar and $\effmbb$ can be approximated by a common neutrino mass $m_0$ with $m_0 \, \cos^2 \theta_{12} \leq \effmbb \leq m_0$.
+    \item In the \textbf{\acl{no}}, $m_1$ is the lightest neutrino $m_{\mathrm{lightest}}$ and by assuming the same
+          approximations as above, $\effmbb$ can be expressed as $\effmbb \simeq \abs{\cos^2 \theta_{12} \, m_1 + e^{2 i \alpha} \sin^2 \theta_{12} \sqrt{m_1^2 + \Delta m_\odot^2}}$. This leads to a flat area for
+          $m_{\mathrm{lightest}} \lesssim \SI{e-3}{\eV}$ whereas because $e^{i \alpha} = \pm 1$ for $\alpha = 0/\pi$, $\effmbb$ may vanish due
+          to the Majorana phase in the range between $\SI{e-3}{\eV} \lesssim m_{\mathrm{lightest}} \lesssim \SI{e-2}{\eV}$ even though all $m_i$ are non-vanishing.
+    \item In the \textbf{\acl{io}}, $m_3$ is the lightest neutrino mass $m_{\mathrm{lightest}}$ and
+          $\effmbb$ can be approximated by $\effmbb \simeq \abs{\Delta m_{\mathrm{atm}}}\, \cos^2 \theta_{13} (\cos^2 \theta_{12} + e^{2 i \alpha} \sin^2 \theta_{12})$. This leads to a flat band over the whole area because it
+          limits $\effmbb$ between $\abs{\Delta m_{\mathrm{atm}}}\, \cos^2 \theta_{13} \leq \effmbb \leq \abs{\Delta m_{\mathrm{atm}}}\, \cos^2 \theta_{13}\,
+              \cos 2 \theta_{12}$. This band can be fully tested by future
+          $\neutrinolessdoublebeta$-decay experiments as shown in the Figure \ref{fig:mbb_lightest_areas}.
+    \item In the \textbf{quasi-degenerate} regime where the lightest neutrino mass $m_{\mathrm{lightest}}$ is large compared to the mass
+          splitting ($m_{\mathrm{lightest}} \gg  \abs{\Delta m_{\mathrm{atm}}} \gg \abs{\Delta m_{\odot}}$), both scenarios behave similar and $\effmbb$ can be approximated by a common
+          neutrino mass $m_0$ with $m_0 \, \cos^2 \theta_{12} \leq \effmbb \leq m_0$.
 \end{itemize}
 \begin{figure}
     \centering
-    \includegraphics[width=0.8\textwidth]{2-neutrino_physics/mbb_mlightest}
-    \caption{Effective Majorana mass $\effmbb$ as a function of the lightest neutrino mass $m_{\mathrm{lightest}}$ where the allowed bands correspond to the \acl{no} (blue) and \acl{io} (green) with the band widths corresponding to the best fit values of the neutrino parameters from \cite{Olive2016ReviewParticlePhysics} and the Majorana phases $\alpha$ and $\beta$ varied from $[0, 2\pi]$ Furhtermore, sensitivity lines for the GERDA, Majorana Denonstrator and LEGEND are shown, too.}
+    \includegraphics[width=0.8\textwidth]{2-neutrino_physics/mbb_mlightest.pdf}
+    \caption{Effective Majorana mass $\effmbb$ as a function of the lightest neutrino mass $m_{\mathrm{lightest}}$ where the
+        allowed bands correspond to the \acl{no} (blue) and \acl{io} (green) with the band widths corresponding to the best
+        fit values of the neutrino parameters from \cite{Olive2016ReviewParticlePhysics} and the Majorana phases $\alpha$ and
+        $\beta$ varied from $[0, 2\pi]$. Furhtermore, sensitivity lines for the GERDA, Majorana Denonstrator and LEGEND are shown, too. Figure from \cite{frank_thesis}.}
     \label{fig:mbb_lightest_areas}
 \end{figure}
 
-
 \subsection{Experimental sensitivity}
-To determine the performance of any experiment searching for neutrinoless double-beta decay, one has to define the experimental sensitivity as the ratio of the 
-number of expected signal events $N_S$ and the number of background events $N_B$. The number of signal events $N_S$ is described by
+To determine the performance of an experiment searching for neutrinoless double-beta decay, one can define the experimental
+sensitivity as the ratio of the  number of expected signal events $N_S$ and the number of background events
+$N_B$. The number of signal events $N_S$ is described by
 \begin{align}
     N_S = N_{\beta \beta} \cdot P(t) \cdot \epsilon_{\mathrm{det}}
 \end{align}
-with $N_{\beta \beta}$ the initial number of $\neutrinolessdoublebeta$-decaying isotopes, $\epsilon_{\mathrm{det}}$ the total detection effiency of the detector and $P(t)$ 
-the probability to decay after measuring time $t$ being 
+with $N_{\beta \beta}$ the initial number of $\neutrinolessdoublebeta$-decaying isotopes, $\epsilon_{\mathrm{det}}$ the total
+detection efficiency of the detector and $P(t)$	the probability to decay after measuring time
+$t$ being
 \begin{align}
-    P(t) = \frac{\log (2)}{T^{0 \nu}_{1/2}} \int_0^t \exp\left(- t'\, \frac{\log (2)}{T^{0 \nu}_{1/2}} \right) \overset{t \ll T^{0 \nu}_{1/2} / \log (2)}{\approx} t\, \frac{\log (2)}{T^{0 \nu}_{1/2}}  
+    P(t) = \frac{\log (2)}{T^{0 \nu}_{1/2}} \int_0^t \exp\left(- t'\, \frac{\log (2)}{T^{0 \nu}_{1/2}} \right) \overset{t \ll T^{0 \nu}_{1/2} / \log (2)}{\approx} t\, \frac{\log (2)}{T^{0 \nu}_{1/2}}
 \end{align}
-with $T^{0 \nu}_{1/2}$ the half-life of the decay. With the total mass $M$, the atomic mass $m_a$ and the enrichement factor $f_\mathrm{enr}$ of the initial isotope,
-the number of expected signal events can be expressed as
+with $T^{0 \nu}_{1/2}$ the half-life of the decay. With the total mass $M$, the atomic mass
+$m_a$ and the enrichment factor $f_\mathrm{enr}$ of the initial isotope, the number of expected signal
+events can be expressed as
 \begin{align}
-    N_S &= \frac{M \cdot f_\mathrm{enr}}{m_a} \cdot t\, \frac{\log (2)}{T^{0 \nu}_{1/2}} \cdot \epsilon_{\mathrm{det}} \\
-    &= \frac{\log (2)}{m_a} \cdot \frac{f_\mathrm{enr} \cdot \epsilon_{\mathrm{det}}}{T^{0 \nu}_{1/2}} \cdot M \cdot t
+    N_S & = \frac{M \cdot f_\mathrm{enr}}{m_a} \cdot t\, \frac{\log (2)}{T^{0 \nu}_{1/2}} \cdot \epsilon_{\mathrm{det}}     \\
+        & = \frac{\log (2)}{m_a} \cdot \frac{f_\mathrm{enr} \cdot \epsilon_{\mathrm{det}}}{T^{0 \nu}_{1/2}} \cdot M \cdot t
 \end{align}
-with $M \cdot t$ called the exposure \cite{Cremonesi2014ChallengesDoubleBeta}. \\
-The number of background events is calculated to be
+with $M \cdot t$ called the exposure \cite{Cremonesi2014ChallengesDoubleBeta}. \\ The number of background events is calculated to be
 \begin{align}
     N_B = BI \cdot \Delta E \cdot M \cdot t
 \end{align}
-with $BI$ the background index in the \ac{roi} expressed in $\mathrm{cts}/ (\mathrm{FWHM} \cdot \mathrm{t} \cdot \mathrm{yr})$ and $\Delta E$ the \ac{roi} energy window around
-the $\qbb$-value. For a signal discovery sensitivity of $3\sigma$ assuming Poissonian statistics, this leads to discovery half-life of
+with $BI$ the background index in the \ac{roi} expressed in $\mathrm{cts}/ (\mathrm{FWHM} \cdot \mathrm{t} \cdot \mathrm{yr})$ and
+$\Delta E$ the \ac{roi} energy window around the $\qbb$-value. For a signal
+discovery sensitivity of $3\sigma$ assuming Poissonian statistics, this leads to discovery half-life of
 \begin{align}
     T^{0 \nu}_{1/2} (3 \sigma \, \mathrm{DS} ) \propto \left\{ \begin{array}{lcl}
-        f_\mathrm{enr} \cdot \epsilon_{\mathrm{det}} \cdot \sqrt{\frac{M \cdot t}{BI \cdot \Delta E}} & \mathrm{with\ background} \\
-        f_\mathrm{enr} \cdot \epsilon_{\mathrm{det}} \cdot M \cdot t & \mathrm{background-free} 
-    \end{array}\right. 
+                                                                   f_\mathrm{enr} \cdot \epsilon_{\mathrm{det}} \cdot \sqrt{\frac{M \cdot t}{BI \cdot \Delta E}} & \mathrm{with\ background} \\
+                                                                   f_\mathrm{enr} \cdot \epsilon_{\mathrm{det}} \cdot M \cdot t                                  & \mathrm{background-free}
+                                                               \end{array}\right.
 \end{align}
-for the case with and without background. Figure \ref{fig:legend_sensitivity} illustrates this for $\geisotop$ where one can see that a low $BI$ togehter with high exposure meaning high mass $M$ measured for a long time $t$
-is crucial for any $\neutrinolessdoublebeta$-decay experiment to reach certain sensitivity goals.
+for the case with and without background. Figure \ref{fig:legend_sensitivity} illustrates this for $\geisotop$ where one
+can see that a low $BI$ togehter with high exposure meaning high mass $M$ measured for a
+long time $t$ is crucial for any $\neutrinolessdoublebeta$-decay experiment to reach certain sensitivity goals.
 \begin{figure}
     \centering
     \includegraphics[width=0.9\textwidth]{2-neutrino_physics/LEGEND_Sensitivity}
-    \caption{Experimental sensitivity in terms of half-life $T^{0 \nu}_{1/2}$ as a function of exposure $M \cdot t$ for $\geisotop$. While the blue band shows the allowed region for the \ac{io}, the solid blue line symbolizes the background-regime and the other dashed line the presence of backgrounds. Figure from \cite{Agostini2017DiscoveryProbabilityNext, legendcollaboration2021legend1000}}
+    \caption{Experimental sensitivity in terms of half-life $T^{0 \nu}_{1/2}$ as a function of exposure $M \cdot t$ for
+        $\geisotop$. While the blue band shows the allowed region for the \ac{io}, the solid blue line symbolizes the background-regime and the other dashed line the presence of backgrounds. Figure from
+        \cite{Agostini2017DiscoveryProbabilityNext, legendcollaboration2021legend1000}}
     \label{fig:legend_sensitivity}
 \end{figure}
 

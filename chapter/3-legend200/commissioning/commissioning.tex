@@ -15,16 +15,16 @@
     \newpage
 
 }{}
-The course of this thesis inlcuded a second research stay in October and November 2021 at \ac{lngs} in which the
+The course of this thesis included a second research stay in October and November 2021 at \ac{lngs} in which the
 commissioning of the first detectors in the \ac{legend}-200  cryostat was performed. To be able to deploy the
 detectors in the \ac{lar} cryostat, the \ac{hv} system was tested to check performance which is
-described in Section \ref{sec:hv_testing}. Following, the so-called four detector test is explained in Section
+described in Section \ref{sec:hv_testing}. Following, the so-called 4 detector test is explained in Section
 \ref{sec:four_detector_test} given an overview of the setup and the corresponding measurement together with the analysis of the full
 data set.
 
 \subsubsection{High voltage system testing} \label{sec:hv_testing}
 The \acf{hv} system of \ac{legend}-200 consists of a CAEN \ac{hv} system which can
-provide \ac{hv} in 120 individual channels. A picture of the  CAEN system is illustrated in Figure
+provide \ac{hv} in 120 individual channels each. A picture of the CAEN system is shown in Figure
 \ref{fig:caen_hv}.
 \begin{figure}
     \centering
@@ -43,19 +43,20 @@ provide \ac{hv} in 120 individual channels. A picture of the  CAEN system is ill
     \end{subfigure}
     \caption{The \ac{hv} system of \ac{legend}-200 consisting of a CAEN \ac{hv} system and a
         custom-designed filter card. The CAEN system is connected with special \ac{hv} cables to the filter card which is
-        mounted at the flange on top of the lock system. The \ac{hv} is the feed trough the cryostat with custom-designed
-        \ac{hv} cables which then connect to the detectors via wire bonding.}
+        mounted at the flange on top of the lock system. The \ac{hv} is the feed through the cryostat with
+        custom-designed \ac{hv} cables which then connect to the detectors via wire bonding.}
     \label{fig:hv_system}
 \end{figure}
-It is connected with special \ac{hv} cables to the filter card which is a custom-designed \ac{hv}
-filter system mounted at the cryostat flange on top of the lock to filter noise. The \ac{hv} is then feedtrough
-the cryostat with custom-designed clean \ac{hv} cables before they connect to each detector via wire bonding. To
-test its functionality, two \ac{hv} cables coming out of the lock next to the signal cables (c.f. Figure
-\ref{m-fig:open_lock}) have been connected over a capacity to the pulser lines of two \ac{dfe}s. Following,
-square wave pulses have been injected into the pulser input of the head electronics consisting of a single fanout board and a
-head card mounted at the flange (c.f. Section \ref{m-sec:integration}). The chain was closed by a CC4 connected with the
-\ac{dfe} hosting the \ac{hv} connection. The data was then taken with the \texttt{FlashCam}
-system for several runs. An example of a resulting waveform is shown in Figure \ref{fig:hv_testing_samplewvf}.
+It is connected with special \ac{hv} cables to the filter card, which is a custom-designed
+\ac{hv} filter system mounted at the cryostat flange on top of the lock to filter noise. The
+\ac{hv} is then feed through the cryostat with custom-designed clean \ac{hv} cables before they
+connect to each detector via wire bonding. To test its functionality, two \ac{hv} cables coming out of the lock
+next to the signal cables (c.f. Figure \ref{m-fig:open_lock}) have been connected through a capacitor to the pulser line of two
+\ac{dfe}s. Following, square wave pulses have been injected into the pulser input of the head electronics
+consisting of a single fanout board and a head card mounted at the flange (c.f. Section \ref{m-sec:integration}). The chain was
+closed by a CC4 connected with the \ac{dfe} hosting the \ac{hv} connection. The data was acquired
+with the \texttt{FlashCam} system for several runs. An example of a resulting waveform is shown in Figure
+\ref{fig:hv_testing_samplewvf}.
 \begin{figure}
     \centering
     \includegraphics[width=0.9\textwidth]{3-legend200/commissioning/hv/Only_WVF_CH1_HVConnectedJumper.pdf}
@@ -65,33 +66,34 @@ system for several runs. An example of a resulting waveform is shown in Figure \
     \label{fig:hv_testing_samplewvf}
 \end{figure}
 The waveform features high frequency all over its range which could lower resolution. To investigate its origin, different
-measurements were performed where each measurement consists of the simulteanous readout of two \ac{hv} connected
-and four \ac{hv} disconnected channels with a single CC4. After extraction the baseline of each aquired waveform,
-the \ac{posd} was calculated for each individual waveform by a periodogram with Hann window. Then, the individual
-\ac{posd} are averaged to make them comparable. In a first measurement round, the following measurements were
-performed:
+measurements were performed where each measurement consists of the simultaneous readout of two \ac{hv} connected
+and four \ac{hv} disconnected channels with a single CC4. After the extraction of the baseline of each aquired
+waveform, the \ac{posd} was calculated for each individual waveform by a periodogram with Hann window. The
+individual \ac{posd} are averaged to make them comparable. In a first measurement round, the following measurements
+were performed:
 \begin{itemize}
     \item \textit{HVGrounded\_CAENOff}: The \ac{hv} system was grounded at the
           flange, but the system itself switched off.
     \item \textit{HVNotconnected\_FilterGERDAmod}: The \ac{hv} system was turned on without
-          any voltage applied and the filter card was modified according to improvements found in \ac{gerda}.
+          any voltage applied, and the filter card was modified according to improvements found in \ac{gerda}.
     \item \textit{HVconnectedBut0V\_Jumper}: The \ac{hv} was turned on without any
-          voltage applied and the jumper on the CAEN system was plugged in.
+          voltage applied, and the jumper on the CAEN system was plugged in.
     \item \textit{HVconnectedBut0V\_NoJumper}: The \ac{hv} was turned on without any
-          voltage applied and the jumper on the CAEN system was not plugged in.
+          voltage applied, and the jumper on the CAEN system was not plugged in.
     \item \textit{HVconnected\_Jumper}: The \ac{hv} was turned on with
-          $\SI{5}{\volt}$ applied and the jumper on the CAEN system was plugged in.
+          $\SI{5}{\volt}$ applied, and the jumper on the CAEN system was plugged in.
     \item \textit{HVconnected\_NoJumper}: The \ac{hv} was turned on with
-          $\SI{5}{\volt}$ applied and the jumper on the CAEN system was not plugged
+          $\SI{5}{\volt}$ applied, and the jumper on the CAEN system was not plugged
           in.
 \end{itemize}
 The so generated \ac{posd} for all measurements can be found in the Appendix. To account for the amount of noise
-not originating from the \ac{hv} system, all \ac{posd} of the not connected channels have been
-averaged and subtracted from the connected one. Figure \ref{fig:hv_not_connected} shows the resulting \ac{posd} of the
-not connected channels. It features very low noise with a dominant peak at $\SI{25}{\kilo\hertz}$.
+not originating from the \ac{hv} system, all \ac{posd} of the channels not connected to
+\ac{hv} have been averaged and subtracted from the connected ones. Figure \ref{fig:hv_not_connected} shows the
+resulting \ac{posd} of the not connected channels. It features very low noise with a dominant peak at
+$\SI{25}{\kilo\hertz}$.
 \begin{figure}
     \centering
-    \includegraphics[width=0.9\textwidth]{3-legend200/commissioning/hv/Not_Connected_AVG_normalscale_withPeaks.pdf}
+    \includegraphics[width=\textwidth]{3-legend200/commissioning/hv/Not_Connected_AVG_normalscale_withPeaks.pdf}
     \caption{Averaged \ac{posd} of all not connected channels. Some dominant peaks are marked and labeled with their
         corresponding peak frequency.}
     \label{fig:hv_not_connected}
@@ -101,21 +103,22 @@ connected channels in the range between $\SI{0.1}{\mega\hertz}$ and $\SI{2}{\meg
 substracting the not connected one.
 \begin{figure}
     \centering
-    \includegraphics[width=0.9\textwidth]{3-legend200/commissioning/hv/AllTests_Subtracted_CH1CH3_0_2MHz_loglog.pdf}
+    \includegraphics[width=\textwidth]{3-legend200/commissioning/hv/AllTests_Subtracted_CH1CH3_0_2MHz_loglog.pdf}
     \caption{\Ac{posd} of the two connected channels in the range between
         $\SI{0.1}{\mega\hertz}$ and $\SI{2}{\mega\hertz}$ where the average
         \ac{posd} of the not connected channels has been substracted.
         Dominant peaks are marked and labeled with their corresponding peak frequency.}
     \label{fig:hv_connected}
 \end{figure}
-At first look, a much higher noise can be identified troughtout all measurements. However, the switching off of the CAEN system
-results in a  lower noise by several order of magnitudes as can be seen by the orange and blue curves. Furthermore, the
-modification of the filter card could further supress the noise while even supressing the dominant peak at $\SI{350}{\kilo\hertz}$
-down to a subdominant one. To better investigate the influence of a connected jumper, Figure \ref{fig:hv_percentage} shows the
-percentage difference between the \ac{posd} of the jumper connected and not connected measurements.
+At first look, a much higher noise can be identified throughout all measurements. However, the switching off of the CAEN system
+results in a lower noise by several order of magnitudes, as can be seen on the orange and blue curves. Furthermore, the
+modification of the filter card could further suppress the noise while even suppressing the dominant peak at
+$\SI{350}{\kilo\hertz}$ down to a subdominant one. To better investigate the influence of a connected jumper, Figure
+\ref{fig:hv_percentage} shows the percentage difference between the \ac{posd} of the jumper connected and not
+connected measurements.
 \begin{figure}
     \centering
-    \includegraphics[width=0.8\textwidth]{3-legend200/commissioning/hv/AllTests_SubtractedResidua_CH1CH3_to1MHz_percentage.pdf}
+    \includegraphics[width=\textwidth]{3-legend200/commissioning/hv/AllTests_SubtractedResidua_CH1CH3_to1MHz_percentage.pdf}
     \caption{Percentage difference between the \ac{posd} of the jumper connected and not connected measurements around the
         dominant peak at $\SI{350}{\kilo\hertz}$}
     \label{fig:hv_percentage}
@@ -124,7 +127,7 @@ The plot illustrates that a disconnected jumper has no big influence on the domi
 switching off the CAEN system. \\ During commissioning in preparation of the 4 detector test, a possible noise source was
 identified to be  a \ac{plc} which is operating next to the lock system in the controlling electronics. To verify
 this hypothesis, a second  \ac{hv} system test was performed which used the \ac{gerda} modifictaion
-of the filter card and the same measurement setup as described	above
+of the filter card and the same measurement setup as described above:
 \begin{itemize}
     \item \textbf{Test 1}: \ac{hv} disconnected and \ac{plc} switched off.
     \item \textbf{Test 2}: \ac{hv} disconnected and \ac{plc} switched on.
@@ -132,27 +135,28 @@ of the filter card and the same measurement setup as described	above
     \item \textbf{Test 4}: \ac{hv} connected and \ac{plc} switched on.
 \end{itemize}
 Instead of full waveforms with pulser events, only baseline data was stored and \ac{posd}s have been generated
-according to the already described procedure (c.f. Appendix). Following, Figure  shows the \ac{posd} for the tests
-with \ac{plc} switched on subtracted from the tests with \ac{plc} switched off for the cases with
-and withput applied voltage to the \ac{hv} system.
+according to the described procedure (c.f. Appendix). Following, Figure \ref{fig:test2_residua} shows the \ac{posd}
+for the tests with \ac{plc} switched on subtracted from the tests with \ac{plc} switched off for
+the cases with and withput applied voltage to the \ac{hv} system.
 \begin{figure}
     \centering
-    \includegraphics[width=0.5\textwidth]{3-legend200/commissioning/hv/2_Residua.pdf}
-    \caption{caption}
-    \label{fig:sample}
+    \includegraphics[width=\textwidth]{3-legend200/commissioning/hv/2_Residua.pdf}
+    \caption{\Ac{posd} of the tests \ac{plc} switched on subtracted from the tests with \ac{plc}
+        switched off for the cases with and withput applied voltage to the \ac{hv} system. The residua in perecentage are
+        plotted versus the frequency with the upper plot in log scale on both axes.}
+    \label{fig:test2_residua}
 \end{figure}
 The effect of switching off the \ac{plc} is clearly visible in the resulting \ac{posd}. As a
-switching device, the \ac{plc} seems to be the major source for	$\SI{350}{\kilo\hertz}$ noise dominant in all
-previous measurements. However, it is unknown where the $\SI{60}{\kilo\hertz}$ and $\SI{1.2}{\mega\hertz}$ noise as well as the
-high frequency noise is arising from. Therefore, the 4 detector is perfect for the determination of noise in a detector setup in
-the \ac{lar} to characterize the real influences on the detector performance and the energy resolution.
-\clearpage
+switching device, the \ac{plc} seems to be the major source for $\SI{350}{\kilo\hertz}$ noise dominant in all
+previous measurements. It is unknown where the $\SI{60}{\kilo\hertz}$ and $\SI{1.2}{\mega\hertz}$ noise as well as the
+high-frequency noise is arising from. Therefore, the 4 detector is perfect for the determination of noise in a detector setup in
+the \ac{lar} to characterize the real influences on the detector performance and the energy resolution. \clearpage
 
 \subsubsection{The 4 detector test} \label{sec:four_detector_test}
-During beginning of November 2021, the first installation of \ac{hpge} detectors in the \ac{lar}
-cryostat could be performed to further test the electronic performance of the system. Two strings could be deployed with string 1
-containing two \ac{ppc} and string 2 containing two \ac{bege} detectors. The remaining CC4 channels
-have been filled with additional clean \ac{dfe}.
+At the beginning of November 2021, the first 4 detectors operated in \ac{legend}-200 could be installed in the
+\ac{lar} cryostat to perform further test the electronic performance of the full detector system. Two strings are
+installed with string 1 containing two \ac{ppc} and string 2 containing two \ac{bege} detectors. The
+remaining CC4 channels have been equipped with clean \ac{dfe}.
 \begin{table}
     \addtolength{\leftskip} {-0.5cm} % increase (absolute) value if needed
     % \addtolength{\rightskip}{-1cm}
@@ -170,9 +174,9 @@ have been filled with additional clean \ac{dfe}.
     \label{tab:four_det_layout}
 \end{table}
 Table \ref{tab:four_det_layout} shows an overview of the detectors and their properties. Due to high leakage current, one
-\ac{ppc} detector could not depleted at all and one featured a lowered bias voltage. The disconnected detector
-stayed in the cryostat so that its \ac{lmfe} could be used for pulser testing. A picture of the detectors in the
-lock before lowering to the cryostat can be found in Figure \ref{fig:overview_detectors}.
+\ac{ppc} detector could not be depleted at all and one featured a reduced bias voltage. The disconnected detector
+remained in the cryostat so that its \ac{lmfe} could be used for pulser testing. A picture of the detectors in the
+lock before lowering into the \ac{lar} cryostat can be found in Figure \ref{fig:overview_detectors}.
 \begin{figure}
     \centering
     \includegraphics[width=0.6\textwidth]{3-legend200/commissioning/4detector/four_detector.jpg}
@@ -181,13 +185,12 @@ lock before lowering to the cryostat can be found in Figure \ref{fig:overview_de
         the detector while having additional channels filled up with \ac{dfe}s. Image courtesy of M. Willers.}
     \label{fig:overview_detectors}
 \end{figure}
-After the detector have been installed in this final configuration, the two strings have been lowered down the cryostat until
-they were fully covered by the \ac{lar}. With the help of the \ac{sis}, a $\thisotop$
-source was lowered into the \ac{lar} close to the detector so that a calibration measurement for
-$\sim \SI{3}{\hour}$ could be performed while a waveform generator pulsed differential signals in the range
-$\sim \SI{5}{\mega\eV}$ with a fequency of $\SI{0.2}{\hertz}$. \\ $\thisotop$ is a radioactive isotope with
-half-life of $T_{1/2} = \SI{1.9}{\year}$ which decays via several alpha and beta decays to the stable nucleus $\chem{208}{Pb}$.
-The decay scheme is illustrated in Figure \ref{fig:th_decay_scheme}.
+After the detectors have been installed in this final configuration, the two strings have been lowered down the cryostat. Using
+the \ac{sis}, a $\thisotop$ source was lowered into the \ac{lar} close to the detector
+so that a calibration measurement for $\sim \SI{3}{\hour}$ could be performed while a waveform generator pulsed differential
+signals in the range $\sim \SI{5}{\mega\eV}$ with a fequency of $\SI{0.2}{\hertz}$. \\ $\thisotop$ is a radioactive
+isotope with half-life of $T_{1/2} = \SI{1.9}{\year}$ which decays via several alpha and beta decays to the stable nucleus
+$\chem{208}{Pb}$. The decay scheme is illustrated in Figure \ref{fig:th_decay_scheme}.
 \begin{figure}
     \centering
     \includegraphics[width=0.7\textwidth]{3-legend200/commissioning/4detector/th_decayScheme.pdf}
@@ -219,21 +222,20 @@ precise energy calibration can be produced. Furthermore, the high statistics \ac
         are given in brackets. Data from \cite{Nudat21}}
     \label{tab:th_gammas}
 \end{table}
-The data analysis procedures strictly follows the approach from Edzards developed for the Post-GERDA test
-\cite{frank_thesis}. It is based on a hierarchical structure shown in Figure \ref{fig:analysis_procedures} consisting of three
-\texttt{Tier} stages comparable to those in \ac{gerda} \cite{Agostini2011GelatioGeneralFramework}. The procedure was based on
-a highly customized \textsc{python} code developed by Edzards \cite{frank_thesis}. The code was then extended based
-on the use of customized \textsc{Juptyter} notebooks and global configuration files to meet the requirements of the 4
-detector test.
+The data analysis procedure strictly follows the approach from Edzards developed for the Post-GERDA test \cite{frank_thesis}.
+It is based on a hierarchical structure shown in Figure \ref{fig:analysis_procedures} consisting of three \texttt{Tier}
+stages comparable to those in \ac{gerda} \cite{Agostini2011GelatioGeneralFramework}. The procedure was based on a highly customized
+\textsc{python} code developed. The code enables the use of customized \textsc{Jupyter} notebooks and global
+configuration files to meet the requirements of the 4 detector test.
 \begin{figure}
     \centering
-    \includegraphics[width=0.9\textwidth]{3-legend200/commissioning/4detector/analysis_routines.pdf}
+    \includegraphics[width=\textwidth]{3-legend200/commissioning/4detector/analysis_routines.pdf}
     \caption{Overview of the analysis chain used for processing the data taken with the 4 detector test. The outputs of the
         \texttt{Tier2} level are indicated by the grey colored boxes. Figure and caption from \cite{frank_thesis} where also
         a detailed description of the procedures is presented.}
     \label{fig:analysis_procedures}
 \end{figure}
-The raw waveforms, timestamps and baselines aquired with \texttt{FlashCam} are initially converted to the
+The raw waveforms, timestamps and baselines acquired with \texttt{FlashCam} are initially converted to the
 \textsc{hdf5} format in the \texttt{Tier1} stage. The waveform data has a length of 15000 samples resulting in
 a total trace length of $\SI{240}{\micro\second}$ per event (sample time for \texttt{FlashCam} $\SI{16}{\nano\second}$). In the
 \texttt{Tier2} stage, several waveform computations are performed resulting in several waveform quality parameters as
@@ -242,40 +244,39 @@ well as event information parameters such as energy, current or rise time.
     \centering
     \includegraphics[width=0.6\textwidth]{3-legend200/commissioning/4detector/dataCheck_WVF_single.pdf}
     \caption{Waveform example of an event in the detector 3 (\ac{bege}). The blue curve is the unprocessed
-        data, the green one the baseline substracted wher the baseline is calculated by averaging over the first 500 samples. The red fit curve
-        shows an exponential fit in the range from 3000 to 13000 from which the pole-zero corrected waveform (orange) can be calcualted
-        by a \ac{iir} filter. The energy can then be extracted with a trapezoidal shaper (grey) with varying rise and flat
-        top time where the energy corresponds to the maximum height of the resulting trapezoidal curve.}
+        data, the green one the baseline subtracted where the baseline is calculated by averaging over the first 500 samples. The red fit curve
+        shows an exponential fit in the range from 3000 to 13000, from which the pole-zero corrected waveform (orange) can be calculated by a \ac{iir} filter. The energy can then
+        be extracted with a trapezoidal shaper (grey) with varying rise and flat top time where the energy corresponds to the maximum
+        height of the resulting trapezoidal curve.}
     \label{fig:wvf_example}
 \end{figure}
 Figure \ref{fig:wvf_example} shows an example for a typical event in the the detector 3 (\ac{bege}). After the
-baseline (averaging over first 500 samples) is subtracted (green curve) from the raw waveform data (blue curve), a exponential
-fit (red curve) is performed in the range from 3000 to 13000 samples in the decay tail. In a next step, all decay times are
-hisogrammed and the resulting disbtribution is fitted in approximation with a Lorentzian function to extract the peak position
-$\tau_0$ \cite{frank_thesis}. The resulting disbtributions with the corresponding fits can be found in the
-Appendix.  Following, the waveform can be pole-zero corrected (orange curve) which is basically the correction of the
-exponentially decaying tail with the help of a \ac{iir} filter and the decay time $\tau_0$ of each
+baseline (averaging over the first 500 samples) is subtracted (green curve) from the raw waveform data (blue curve), an
+exponential fit (red curve) is performed in the range from 3000 to 13000 samples in the decay tail. In a next step, all decay
+times are programmed and the resulting distribution is fitted with a Lorentzian function to extract the peak position
+$\tau_0$ \cite{frank_thesis}. The resulting distributions with the corresponding fits can be found in the
+Appendix.  Following, the waveform can be pole-zero corrected (orange curve), which is essentially the correction of the
+exponentially decaying tail with the help of a \ac{iir} filter, and the decay time $\tau_0$ of each
 channel \cite{Fdisch_2016DigitalHighPass}. Detailed information about pole-zero correction can be found in Section \ref{m-sec:pole_zero}.
-The energy is then extracted with a symmetrical trapezoidal filter with varying rise and flat top time where the best energy
-resolution was by simple analysis found to be at a filter rist time of $\SI{4}{\micro\second}$ and a flat top time of
-$\SI{3}{\micro\second}$. The specific filter parameters need to ensure a sufficient long flat top time for complete charge
-integration and sufficient long rise time to integrate away high frequency noise. The filter time plays an important role  in the
-underlying electronic noise. More details about electronic noise and the underlying processes can be found in Section
-\ref{m-sec:electronic_noise}. Finally, the energy is extracted using a \ac{ftp} which is a fixed time point relative to
-the onset of the charge collection $t_0$, e.g. at the center or maximum of the flat top region. \\ Furhtermore,
-to ensure sufficient data quality, several quality are extracted from the waveforms and used for quality cuts. The baseline mean
-and \ac{rms} are calculated by averaging over the first 500 samples of the waveforms and claculating the standard
-deviation while the baseline slope is generated by a linear fit in the range.				       Cuts set on the
-resulting baseline mean and \ac{rms} disbtributions enable sufficient data quality since these two qunatities are
-estimators for the stability of the detector leakage current and the electronic noise. Respectively, the baseline slope is a
-proxy for pre-trace pile-up where a cut on the slope distribution is able to reject such events by setting a threshold on the
-sloope parameters. The resulting disbtributions togehter with their cut windows can be found in the Appendix. In-trace pile-up
-was rejected by a method from Edzards where the number of energy depositions in a event is counted with a trapezoidal filter with
-rise time of $\SI{200}{\nano\second}$ and flat top time of $\SI{2}{\micro\second}$ where the number of depositions is calculated by
-the number of times the resulting trapeziodal filter curve exceeds a specific threshold \cite{frank_thesis}. The resulting
-number distributions can also be found in the Appendix. In addition, several quality cuts are set on the rise rime, drift time,
-decay time and energy being greater than zero. The resulting surrival probabilites are summarized in Table
-\ref{tab:surrival_prob}. \\
+The energy is then extracted with asymmetrical trapezoidal filter with a varying rise and flat top time where the best energy
+resolution was found to be at a filter rise time of $\SI{4}{\micro\second}$ and a flat top time of $\SI{3}{\micro\second}$. The
+specific filter parameters need to ensure a sufficiently long flat top time for complete charge integration and sufficient long
+rise time to integrate away high-frequency noise. The filter time plays an important role in the underlying electronic noise.
+More details about electronic noise and the underlying processes can be found in Section \ref{m-sec:electronic_noise}. Finally, the
+energy is extracted using a \ac{ftp} which is a fixed time point relative to the onset of the charge collection
+$t_0$, e.g., at the center or maximum of the flat top region. \\ Furthermore, to ensure sufficient data quality,
+several quality parameters are extracted from the waveforms and used for quality cuts. The baseline mean and
+\ac{rms} is calculated by averaging over the first 500 samples of the waveforms and calculating the standard
+deviation while the baseline slope is generated by a linear fit in the range. Cuts set on the resulting baseline mean and
+\ac{rms} distributions enable sufficient data quality since these two quantities are estimators for the stability
+of the detector leakage current and the electronic noise. Respectively, the baseline slope is a proxy for pre-trace pile-up where
+a cut on the slope distribution is able to reject such events by setting a threshold on the slope parameters. The resulting
+distributions together with their cut windows can be found in the Appendix. In-trace pile-up was rejected by a method from
+\cite{frank_thesis} where the number of energy depositions in an event is counted with a trapezoidal filter with rise time of
+$\SI{200}{\nano\second}$ and flat top time of $\SI{2}{\micro\second}$ where the number of depositions is calculated by the number of
+times the resulting trapezoidal filter curve exceeds a specific threshold \cite{frank_thesis}. In addition, several quality
+cuts are set on the rise rime, drift time, decay time and energy greater than zero. The resulting survival probabilities are
+summarized in Table \ref{tab:surrival_prob}. \\
 \begin{table}
     % \addtolength{\leftskip} {-0.5cm} % increase (absolute) value if needed
     % \addtolength{\rightskip}{-1cm}
@@ -292,16 +293,26 @@ decay time and energy being greater than zero. The resulting surrival probabilit
     \caption{Surrival probabilites after cuts for all channels of the 4 detector test.}
     \label{tab:surrival_prob}
 \end{table}
-The generated uncalibrated spectra are now calibrated by a simple energy calibration by identifying the most prominent peak and
-its peak center $\mu_{\mathrm{FEP}}$ in the spectrum with the  \ac{fep} at $\SI{2614.511}{\kilo\eV}$ and
-calibrating the spectrum then according to the formula
+The so-generated spectra are now energy calibrated by identifying the most prominent peak and its peak center
+$\mu_{\mathrm{FEP}}$ in the spectrum with the \ac{fep} at $\SI{2614.511}{\kilo\eV}$ and calibrating the spectrum
+according to the formula
 \begin{align} \label{eq:simple_calib}
     E[\si{\kilo\eV}] = E[\si{\adc}] \cdot \frac{\SI{2614.511}{\kilo\eV}}{\mu_{\mathrm{FEP}}}
 \end{align}
 The resulting spectra for the three detector channel are illustrated in Figure
 \begin{figure}
     \centering
-    \includegraphics[width=\textwidth]{3-legend200/commissioning/4detector/simpleCalibration.pdf}
+    \begin{subfigure}[b]{\textwidth}
+        \centering
+        \includegraphics[width=1.0\textwidth]{3-legend200/commissioning/4detector/simpleCalibration_noGrid Kopie.pdf}
+        \caption{CH0 and CH2}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.5\textwidth}
+        \centering
+        \includegraphics[width=1.0\textwidth]{3-legend200/commissioning/4detector/simpleCalibration_noGrid Kopie 2.pdf}
+        \caption{CH3}
+    \end{subfigure}
     \caption{Energy spectrum of the three connected detectors in the 4 detector after simple calibration according to Equation
         \ref{eq:simple_calib}. The most prominent peak and its peak center $\mu_{\mathrm{FEP}}$ in the spectrum was identifyied with
         the \ac{fep} at $\SI{2614.511}{\kilo\eV}$.}
@@ -316,14 +327,14 @@ in this spectrum which could be fitted with a fit function of the form \cite{ben
 where $A$, $B$, $C$, $D$ and $F$
 are normalization factors, $\mu$ the peak position, $\sigma$ the standard deviation of the
 Gaussian distribution and $\delta$ the decay constant of an exponential. The formula consists of a Gaussian
-function with a backrgound modeled by a low-energy step with a linear background and a low-energy tail. The low-energy tail
+function with a background modelled by a low-energy step with a linear background and a low-energy tail. The low-energy tail
 corresponds to the peak shape distortion due to incomplete  charge collection or pile-up events in the energy spectrum
-\cite{benato2015data}. An arbitray peak searching algorhithm was now implemented which searches for significant peaks in the
+\cite{benato2015data}. An arbitray peak searching algorithm was now implemented which searches for significant peaks in the
 simple calibrated spectrum of Figure \ref{fig:simple_calibration} in a appropiate window around the peaks and accepts peaks as found
 if the found peak center is less than $\SI{5}{\kilo\eV}$ away from the expected peak center according to the simple
 calibration in Equation \ref{eq:simple_calib} and the values from Table \ref{tab:th_gammas}. Afterwards, the identified
 peaks are fitted with Equation \ref{eq:complicated_fit}. However, because the statistical limitations in the energy spectrum are
-too high, only the \ac{fep} was fitted with Equation \ref{eq:complicated_fit} while the fits for the other peaks
+too large, only the \ac{fep} was fitted with Equation \ref{eq:complicated_fit} while the fits for the other peaks
 used a simpler function of the form
 \begin{align} \label{eq:simpler_fit}
     f(E) & = \underbrace{A \cdot  \exp\left(-\frac{(E -\mu)^2}{2\sigma^2}\right)}_\text{Gaussian} + \underbrace{C + D \cdot ( E - \mu)}_\text{Linear background} \\
@@ -338,23 +349,33 @@ where $a$ and $b$ denote the fit parameters. The resulting calibration curve is 
 Figure \ref{fig:e_calibration}.
 \begin{figure}
     \centering
-    \includegraphics[width=\textwidth]{3-legend200/commissioning/4detector/CalibrationCurve_ALLCH.pdf}
-    \caption{Energy calibration curves for all three connected detector in the 4 detector test. The data points are marked with their size
-        corresponding to the uncertainties. The linear fit is shwon as red curve with the corresponding fit parameters given in the
-        legend. The lower plot illustrates the residua. Since the \ac{ppc} detector in channel 1 was highly limited by
-        statistics only the \ac{fep} is shwon with the hughe uncertainty coming from the limited fit.}
+    \begin{subfigure}[b]{0.7\textwidth}
+        \centering
+        \includegraphics[width=1.0\textwidth]{3-legend200/commissioning/4detector/CalibrationCurve_ALLCH_noGrid Kopie.pdf}
+        \caption{BEGe B00035B}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.7\textwidth}
+        \centering
+        \includegraphics[width=1.0\textwidth]{3-legend200/commissioning/4detector/CalibrationCurve_ALLCH_noGrid Kopie 2.pdf}
+        \caption{BEGe B00079B}
+    \end{subfigure}
+    \caption{Energy calibration curves for the two \ac{bege} detectors in the 4 detector test. The data points are marked with
+        their size corresponding to the uncertainties. The linear fit is shown as red curve with the corresponding fit parameters given
+        in the legend. The lower plot illustrates the residuals. Since the \ac{ppc} detector in channel 1 was highly
+        limited by statistics only a simple calibration was performed.}
     \label{fig:e_calibration}
 \end{figure}
-The detectors and the corresponding electronics show high linear behaviour over the full energy range with only tiny deviations
-all coming from the statistical limitations of the fits. It can be seen that detector 2 (\ac{bege})  perfomed best
-since here, the algorhithm could identified much more clean peaks than for the two others. In addition as already seen in the
-spectrum in Figure \ref{fig:simple_calibration},  the \ac{ppc} detector was not performing well so that only a simple
-calibration was possible here since no peaks above backrground could be identified. This could be due to the limited statistics,
-the exact position of the calibration source (which could not be determined exactly) or due to the reduced bias voltage and
-therefore the high leakage current. The bad performance of the \ac{ppc} detectors in the setup will be
-investigated in future detector performance tests.\\ To determine the energy resolution, the \ac{fwhm} of each
-identified energy peak was extracted. Because of the statistics, the peak function from Equation \ref{m-eq:fwhm_enc_resolution} was
-reduced to a simplified function of
+The detectors and the corresponding electronics show high linear behavior over the full energy range, with only tiny deviations,
+all originating from the statistical limitations of the fits. It can be seen that detector 2 (\ac{bege}) performed
+best since here, the algorithm could identify much more clean peaks than for the two others. In addition as already seen in the
+spectrum in Figure \ref{fig:simple_calibration},  the \ac{ppc} detector was not performing well, so only a simple
+calibration was possible here since no peaks above background could be identified. Reasons could be the limiting statistics, the
+exact position of the calibration source (which could not be determined exactly), or the reduced bias voltage and , therefore,
+the high leakage current. The bad performance of the \ac{ppc} detectors in the setup will be investigated in
+future detector performance tests.\\ To determine the energy resolution, the \ac{fwhm} of each identified energy
+peak was extracted. Because of the statistics, the peak function from Equation \ref{m-eq:fwhm_enc_resolution} was reduced to a
+simplified function of
 \begin{align} \label{eq:simple_fwhm_fit}
     f(E) = \sqrt{a \cdot E + b}
 \end{align}
@@ -362,15 +383,25 @@ with $a$ and $b$ being fit parameters. The resulting energy resolution with the
 corresponding fit can be found in Figure \ref{fig:fwhm_final} (the \ac{ppc} detector is not included since no peaks have been identified)
 \begin{figure}
     \centering
-    \includegraphics[width=\textwidth]{3-legend200/commissioning/4detector/fwhm.pdf}
-    \caption{Resulting energy resolution in terms of \ac{fwhm} versus energy of the 4 detector test for the two
-        \ac{bege} detectors. The data points are fitted with the fit function from Equation \ref{simple_fwhm_fit} while
-        the resulting parameters are given in the title of each plot. The lower plot shows the residua.}
+    \begin{subfigure}[b]{0.7\textwidth}
+        \centering
+        \includegraphics[width=1.0\textwidth]{3-legend200/commissioning/4detector/fwhm_noGrid Kopie.pdf}
+        \caption{BEGe B00035B}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.7\textwidth}
+        \centering
+        \includegraphics[width=1.0\textwidth]{3-legend200/commissioning/4detector/fwhm_noGrid Kopie 2.pdf}
+        \caption{BEGe B00079B}
+    \end{subfigure}
+    \caption{Resulting energy resolution in terms of \ac{fwhm} versus the energy of the 4 detector test for the two
+        \ac{bege} detectors. The data points are fitted with the fit function from Equation \ref{eq:simple_fwhm_fit} while
+        the resulting parameters are given in the title of each plot. The lower plot shows the residuals.}
     \label{fig:fwhm_final}
 \end{figure}
 With the fitting parameter, the energy resolution at $\qbb$-value at $\SI{2039.06}{\kilo\eV}$ can be calculated
 resulting in values listed in Table \ref{tab:fwhm_final} together with the measured resolutions for the same detectors in the
-post gerda test before the \ac{legend}-200 setup \cite{frank_thesis}.
+post \ac{gerda} test before the \ac{legend}-200 setup \cite{frank_thesis}.
 \begin{table}
     % \addtolength{\leftskip} {-0.5cm} % increase (absolute) value if needed
     % \addtolength{\rightskip}{-1cm}
@@ -387,23 +418,23 @@ post gerda test before the \ac{legend}-200 setup \cite{frank_thesis}.
     \label{tab:fwhm_final}
 \end{table}
 The values clearly show a much worse performance with a factor of $\sim 2 - 3$ worse in the resolution at the
-$\qbb$ value. The bad performance is probably arising from the high electronic noise which is disturbing the
+$\qbb$ value. The performance is very likely to originate from the high electronic noise which is disturbing the
 waveforms as seen in Figure \ref{fig:wvf_example}. To reinforce this, Figure \ref{fig:posd_fourdetector} shows the
 \ac{posd} of all channels (c.f. Section \ref{sec:hv_testing}).
 
 \begin{figure}
     \centering
-    \includegraphics[width=0.9\textwidth]{3-legend200/commissioning/4detector/psd_allCH.pdf}
+    \includegraphics[width=\textwidth]{3-legend200/commissioning/4detector/psd_allCH.pdf}
     \caption{\Ac{posd} of all connected channels of the 4 detector test in the
         range between $\SI{0.1}{\mega\hertz}$ and $\SI{35}{\mega\hertz}$ where the \ac{posd} wa s generated as explained in
         detail in Section \ref{sec:hv_testing}. Dominant peaks are marked and labeled with their corresponding peak frequency.}
     \label{fig:posd_fourdetector}
 \end{figure}
-It indicates high freqency noise around $\SI{2}{\mega\hertz}$ being one of the main noise sources disturbing the signals and
+It indicates high frequency noise around $\SI{2}{\mega\hertz}$ being one of the main noise sources disturbing the signals and
 leading to the poor energy resolution. Because the two \ac{dfe} channels show no big noise arising in this range
 in contrast to all other channels, it hints that the noise is somehow disturbing into the \ac{hv} cable line
 since only the detector channels and the \ac{lmfe} of the second \ac{ppc} which had no
 \ac{hv} applied show this type of distortion in their \ac{posd}s. This has to be investigated in
-future electronic campaigns to clearly determine the origin of the noise. \\ To furhter check, several stability scatter plots
-for baseline, energy etc. have been generated which are illustrated in the Appendix for completeness.
+future electronic campaigns to clearly determine the origin of the noise. \\ To further check, several stability plots for
+baseline, energy, etc. have been generated, which are illustrated in the Appendix for completeness.
 \end{document}

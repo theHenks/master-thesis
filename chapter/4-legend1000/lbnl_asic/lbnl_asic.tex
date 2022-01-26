@@ -14,30 +14,33 @@
 }{}
 
 \subsection{Overview}
-The \ac{lbnl} \ac{legend}-1000 \ac{asic} is a single-channel low-noise \ac{csa} based on
-$\SI{180}{\nano\meter}$ \ac{cmos} technology. The chip is	      currently developed at \ac{lbnl} where chiplet 5 was
-avalibale at TUM for extensive testing during the summer 2021. Chiplet 5 was produced as $\SI{1}{\milli\meter} \times \SI{1}{\milli\meter} \times \SI{8}{\micro\meter}$ die together with a testing
-\ac{pcb}. Figure \ref{fig:lbnlasic_closeup} shows a close-up of the chip and the \ac{pcb}.
+The \ac{lbnl} \ac{legend}-1000 \ac{asic} is a single-channel low-noise
+\ac{csa} based on $\SI{180}{\nano\meter}$ \ac{cmos} technology. The chip is        currently
+developed at \ac{lbnl} where chiplet 5 was avalibale at TUM for extensive testing during the summer 2021. Chiplet 5
+was produced as $\SI{1}{\milli\meter} \times \SI{1}{\milli\meter} \times \SI{8}{\micro\meter}$ die together with a testing \ac{pcb}. Figure \ref{fig:lbnlasic_closeup} shows
+a close-up of the chip and the \ac{pcb}.
 \begin{figure}
     \centering
     \includegraphics[width=0.95\textwidth]{4-legend1000/lbnl_asic/close_up_lbnl.pdf}
-    \caption{Close-up of the \ac{lbnl} \ac{asic} prototype chiplet 5 for \ac{legend}-1000. The chip (right) is connected to the
-        traces on a testing board (middle) via special wire bonds. The board contains the bypass       capacitor for the main supply voltage and several SMA
-        connectors for signal outputs, pulser input and power supply.}
+    \caption{Close-up of the \ac{lbnl} \ac{asic} prototype chiplet 5 for \ac{legend}-1000. The chip (right)
+        is connected to the traces on a testing board (middle) via special wire bonds. The board contains the bypass   capacitor for the
+        main supply voltage and several SMA connectors for signal outputs, pulser input and power supply.}
     \label{fig:lbnlasic_closeup}
 \end{figure}
-The chip was designed to achieve baseline noise levels of $\sim \SI{20}{\eminus}$ RMS and a threshold of $<\SI{1}{\kilo\eV}$ with a dynamic range
-up to $\sim \SI{10}{\mega\eV}$ and contains a feedback capacitance of $C_f \approx \SI{500}{\femto\farad}$. Signal rise times of $\order{\SI{10}{\nano\second}}$ are the
-design goal resulting in a bandwidth of $20 - \SI{50}{\mega\hertz}$ It is optimized for detector capacities of $1.0 \leq C_D \leq \SI{5}{\pico\farad}$ and it can drive
-signals differntially over cables with $\order{\SI{10}{\meter}}$ with characteristic impedance of $\SI{50}{\ohm}$. In the final design, it should
-contain a \ac{ldo} regulator providing a single $\SI{1.9}{\volt}$ supply voltage. However, the chiplet 5 still needs bypass
-capacitors on the test board to generate stable power supply while it already needs only one power input signal of $V_{DD} = \SI{1.9}{\volt}$ and a
-ground connection $V_{SSA} = \SI{0}{\volt}$. A common mode voltage of $V_{CM} = \frac{V_{DD}}{2}$ is generated together with all bias currents needed for the
-device: The input stage of the \ac{csa} needs a current of $I_{INP} = \SI{8}{\milli\ampere}$, the casode stage (second \ac{csa})
-which controlls linearity and dynmaic range needs $I_{CAS} = \SI{0.5}{\milli\ampere}$ while the feedback stage which discharges the feedback capacity
-$C_f$ requires a bias current of $I_{FB} = \SI{100}{\pico\ampere}$. The buffer stage controls the single-to-differential input, DC-level gain
-and bandwidth and needs a bias current of $I_{BUF} = \SI{1}{\milli\ampere}$ with a bias current of $I_{S2D} = \SI{30}{\micro\ampere}$ of the differential driver at the end
-of the circuit. The board contains a pulser capacity made from a stray capacitance between the traces on the board of $C_P \approx \SI{22}{\pico\farad}$ to test
+The chip was designed to achieve baseline noise levels of $\sim \SI{20}{\eminus}$ RMS and a threshold of $<\SI{1}{\kilo\eV}$
+with a dynamic range up to $\sim \SI{10}{\mega\eV}$ and contains a feedback capacitance of $C_f \approx \SI{500}{\femto\farad}$. Signal rise
+times of $\order{\SI{10}{\nano\second}}$ are the design goal resulting in a bandwidth of $20 - \SI{50}{\mega\hertz}$. It is optimized for
+detector capacities of $1.0 \leq C_D \leq \SI{5}{\pico\farad}$ and it can drive signals differentially over cables with $\order{\SI{10}{\meter}}$
+with characteristic impedance of $\SI{50}{\ohm}$. In the final design, it should contain a \ac{ldo}
+regulator providing a single $\SI{1.9}{\volt}$ supply voltage. However, the chiplet 5 still needs bypass capacitors on the
+test board to generate stable power supply while it already needs only one power input signal of $V_{DD} = \SI{1.9}{\volt}$ and a
+ground connection $V_{SSA} = \SI{0}{\volt}$. A common mode voltage of $V_{CM} = \frac{V_{DD}}{2}$ is generated together with all bias
+currents needed for the device: The input stage of the \ac{csa} needs a current of $I_{INP} = \SI{8}{\milli\ampere}$, the
+casode stage (second \ac{csa}) which controlls linearity and dynmaic range needs $I_{CAS} = \SI{0.5}{\milli\ampere}$ while the
+feedback stage which discharges the feedback capacity $C_f$ requires a bias current of $I_{FB} = \SI{100}{\pico\ampere}$.
+The buffer stage controls the single-to-differential input, DC-level gain and bandwidth and needs a bias current of
+$I_{BUF} = \SI{1}{\milli\ampere}$ with a bias current of $I_{S2D} = \SI{30}{\micro\ampere}$ of the differential driver at the end of the circuit. The
+board contains a pulser capacity made from a stray capacitance between the traces on the board of $C_P \approx \SI{22}{\pico\farad}$ to test
 the chip with pulser input signals.
 
 \subsection{Measurement setup}
@@ -45,9 +48,9 @@ The chip was extensively tested during summer 2021 in three different measuremen
 \begin{figure}
     \centering
     \includegraphics[width=0.95\textwidth]{4-legend1000/lbnl_asic/setup_warm.pdf}
-    \caption{Overview of the measurement setup at room temperature. The \ac{lbnl} \ac{asic} on the testing board is contained in
-        aluminium box (left) while pulsed with the pulser with arbirtray square waves. The power supply generates the $\SI{1.9}{\volt}$ supply voltage
-        for the board while data is taken with the oscilloscope which stores the data on a notebook.}
+    \caption{Overview of the measurement setup at room temperature. The \ac{lbnl} \ac{asic} on the testing board is
+        contained in aluminium box (left) while pulsed with the pulser with arbirtray square waves. The power supply generates the
+        $\SI{1.9}{\volt}$ supply voltage for the board while data is taken with the oscilloscope which stores the data on a notebook.}
     \label{fig:roomT_setup}
 \end{figure}
 \begin{figure}
@@ -65,57 +68,64 @@ The chip was extensively tested during summer 2021 in three different measuremen
         \caption{\ac{lbnl} \ac{asic} in the CUBE$^3$ cryostat.}
         \label{fig:cube_withasic}
     \end{subfigure}
-    \caption{Simplified sectional view (left) of the CUBE$^3$ cryostat together with the measurement setup for the \ac{lbnl}
-        \ac{asic} (left). Since no detector was installed, the \ac{pcb} hosting the chip was mounted into a copper box to allow thermal coupling and then placed inside the cryostat. All cables
-        have been feed trough the signal feedthrough on the right with ribbon cables. Simpliffied sectional view from \cite{frank_thesis}.}
+    \caption{Simplified sectional view (left) of the CUBE$^3$ cryostat together with the measurement setup for the
+        \ac{lbnl} \ac{asic} (left). Since no detector was installed, the \ac{pcb} hosting the chip was mounted into a copper box to allow thermal coupling and then placed inside the
+        cryostat. All cables have been feed through the signal feedthrough on the right with ribbon cables. Simplified sectional view
+        from \cite{frank_thesis}.}
     \label{fig:cube_measurement}
 \end{figure}
 \begin{figure}
     \centering
     \includegraphics[width=0.8\textwidth]{4-legend1000/lbnl_asic/TUM_testStand.pdf}
     \caption{The TUM electronics and detector test stand: the glove box contains a cryostat which can be filled with \ac{ln2} or
-        \ac{lar} from the outside and several flanges as feedthrough to connect signal and supply cables the same way as for the warm setup.
-        The glove box itself is pressurized with nitrogen and contains a lock to bring parts in after pressurizing. The lock opening goes into a clean room
-        tent where the preassembly of the electronics can be done.}
+        \ac{lar} from the outside and several flanges as feedthrough to connect signal and supply cables the same way as
+        for the warm setup. The glove box itself is pressurized with nitrogen and contains a lock to bring parts in after pressurizing.
+        The lock opening goes into a cleanroom tent where the preassembly of the electronics can be done.}
     \label{fig:tum_teststand}
 \end{figure}
 
 \begin{enumerate}
-    \item The first measurement have been performed at room temperature where the testing board were installed in an aluminium box to reduce the electronic
-          noise (in the following referred to as \textbf{room temperature}). An arbitrary waveform generator (Keysight 33522B Series) was used for the generation
-          of input signals in the form of square waves with different rising edges of $\order{\SI{10}{\nano\second}}$, pulse width of $\SI{10}{\milli\second}$, frequency of
-          $\SI{50}{\hertz}$ and an input termination of $\SI{50}{\ohm}$ while the power was supplied by a standard power supply (Keithley 2230-30-1
-          DC) at $\SI{1.9}{\volt}$. The output signals of the positive and negative output have then been acquired with an oscilloscope (Tektronix MSO4 4
-          Series) which stores the raw waveform data of the positive and negative outputs (CH1 + CH2) of the differential signal in a CSV format on disk while
-          providing DC coupling with $\SI{1}{\mega\ohm}$ termination. The scope was set to sample at $\SI{62.5}{\mega\samples\per\second}$ with 12-bit vertical resolution
-          and the full bandwidth of $\SI{350}{\mega\hertz}$ while triggering on the clock signal provided by the waveform generator. The analysis was performed
-          offline using \textsc{python}. Figure \ref{fig:roomT_setup} shows a image of the setup.
-    \item A second measurement was performed in a vacuum cryostat with residual pressure of $p = \SI{2.3e-6}{\milli\bar}$ and residual temperature of
-          $\sim \SI{84}{\kelvin}$ (in the following referred to as \textbf{vacuum and cold}). The CUBE$^3$ setup was built at TUM during the
-          measurement campaign for the CUBE \ac{asic} and is shown in Figure \ref{fig:cube_measurement} \cite{Edzards2020InvestigationAsicBased}. The
-          \ac{asic} is mounted in a copper box with signal and supply cables going through a hole in the copper box. The
-          CUBE$^3$ cryostat is made from stainless steel with a quick lock door for easy access (c.f. Figure \ref{fig:cube_withasic}) with
-          additional feedthrough flanges at the outsides. The cables are fed trough the signal flange on the right outside of the cryostat, where they connect
-          to scope, supply and pulser in the same way as for the setup at room temperature. The copper box is thermally coupled to a cold finger which is
-          inserted into a \ac{ln2} dewar. The cryostat is evacuated with a pumping unit (Pfeiffer HiCUBE 80) consisting of a diaphragm forepump
-          and a \ac{tmp}. The temperature of the setup was monitored using three temperature diodes (Lake Shore DT-670). During data taking, the
-          vacuum valve between the \ac{tmp} and the cryostat was closed and the pump switched off to avoid microphonic noise.
-    \item The third measurement was performed in a small custom-designed electronic and detector test stand with a \ac{ln2} dewar inside a glove
-          box which is shown in Figure \ref{fig:tum_teststand} (in the following referred to as \textbf{liquid nitrogen}). The opening of the dewar is $\SI{150}{\milli\meter}$ and has been designed to  insert different
-          types of electronics and detectors into the \ac{ln2} volume. The glove box contains different feedthrough flanges for signal and supply
-          cables which have been connected outside the same way as for the room temperature setup. The box is purged with boil-off nitrogen from the
-          \ac{ln2} dewar and constantly held at an overpressure of $\SI{5}{\milli\bar}$ to prevent ingress of oxygen, humidty and dust. A
-          residual oxygen concentration of as low as $\SI{100}{\ppm}$ can be achieved after $\sim \SI{1}{\day}$ of purging. Furthermore, it contains a
-          lock system which can be pressurized with nitrogen by a gate walve to smoothly insert parts into the box from outside. The opening of the lock ends
-          in a clean room tent where electronics, cables etc. can be prepared before inserting into the box. The system was designed and built for fast testing
-          of different electronics such as the \ac{lbnl} \ac{asic} in a highly adaptable system.
+    \item The first measurement has been performed at room temperature where the testing board was installed in an aluminum box to reduce
+          the electronic noise (in the following referred to as \textbf{room temperature}). An arbitrary waveform generator (Keysight 33522B
+          Series) was used for the generation of input signals in the form of square waves with different rising edges of
+          $\order{\SI{10}{\nano\second}}$, pulse width of $\SI{10}{\milli\second}$, frequency of $\SI{50}{\hertz}$ and an input termination of
+          $\SI{50}{\ohm}$ while the power was supplied by a standard power supply (Keithley 2230-30-1 DC) at $\SI{1.9}{\volt}$.
+          The output signals of the positive and negative output have then been acquired with an oscilloscope (Tektronix MSO4 4 Series)
+          which stores the raw waveform data of the positive and negative outputs (CH1 + CH2) of the differential signal in a CSV format on
+          disk while providing DC coupling with $\SI{1}{\mega\ohm}$ termination. The scope was set to sample at $\SI{62.5}{\mega\samples\per\second}$
+          with 12-bit vertical resolution and the full bandwidth of $\SI{350}{\mega\hertz}$ while triggering on the clock signal provided by
+          the waveform generator. The analysis was performed offline using \textsc{python}. Figure \ref{fig:roomT_setup} shows a
+          image of the setup.
+    \item A second measurement was performed in a vacuum cryostat with residual pressure of $p = \SI{2.3e-6}{\milli\bar}$ and residual temperature
+          of $\sim \SI{84}{\kelvin}$ (in the following referred to as \textbf{vacuum and cold}). The CUBE$^3$ setup was
+          built at TUM during the measurement campaign for the CUBE \ac{asic} and is shown in Figure \ref{fig:cube_measurement}
+          \cite{Edzards2020InvestigationAsicBased}. The \ac{asic} is mounted in a copper box with signal and supply cables going through a hole
+          in the copper box. The CUBE$^3$ cryostat is made from stainless steel with a quick lock door for easy access
+          (c.f. Figure \ref{fig:cube_withasic}) with additional feedthrough flanges at the outsides. The cables are fed through the signal
+          flange on the right outside of the cryostat, where they connect to scope, supply and pulser in the same way as for the setup at
+          room temperature. The copper box is thermally coupled to a cold finger which is inserted into a \ac{ln2} dewar. The
+          cryostat is evacuated with a pumping unit (Pfeiffer HiCUBE 80) consisting of a diaphragm forepump and a \ac{tmp}.
+          The temperature of the setup was monitored using three temperature diodes (Lake Shore DT-670). During data taking, the vacuum
+          valve between the \ac{tmp} and the cryostat was closed, and the pump switched off to avoid microphonic noise.
+    \item The third measurement was performed in a small custom-designed electronic and detector test stand with a \ac{ln2}
+          dewar inside a glove box which is shown in Figure \ref{fig:tum_teststand} (in the following referred to as \textbf{liquid nitrogen}). The opening of the dewar is $\SI{150}{\milli\meter}$ and
+          has been designed to insert different types of electronics and detectors into the \ac{ln2} volume. The glove box
+          contains different feedthrough flanges for signal and supply cables which have been connected outside the same way as for the
+          room temperature setup. The box is purged with boil-off nitrogen from the \ac{ln2} dewar and constantly held at an
+          overpressure of $\SI{5}{\milli\bar}$ to prevent ingress of oxygen, humidty and dust. A residual oxygen concentration of as low
+          as $\SI{100}{\ppm}$ can be achieved after $\sim \SI{1}{\day}$ of purging. Furthermore, it contains a lock system which
+          can be pressurized with nitrogen by a gate walve to smoothly insert parts into the box from outside. The opening of the lock ends
+          in a clean room tent where electronics, cables etc. can be prepared before inserting into the box. The system was designed and
+          built for fast testing of different electronics such as the \ac{lbnl} \ac{asic} in a highly adaptable
+          system.
 \end{enumerate}
 \subsection{First measurement results}
-Figure \ref{fig:warm_fullwvf} shows an example of the waveform data taken by the setup at room temperature for different pulser input voltages with
-a pulser rising edge of $\SI{10}{\nano\second}$.  At a first look, the waveform data shows clean shapes with equal intervals for each input interval
-step and decaying tail of $\sim\SI{10}{\micro\second}$. The rising edge shows a fast rise with small disturbacnes due to relfections in the system.
-However, in contrast to the \ac{legend}-200 waveforms, the waveforms feature a linearly decaying tail that levels off exponentially. The
-properties of this special decaying tail is explained in detail in Secion \ref{sec:pole_zero}.
+Figure \ref{fig:warm_fullwvf} shows an example of the waveform data taken by the setup at room temperature for different pulser
+input voltages with a pulser rising edge of $\SI{10}{\nano\second}$.  At a first look, the waveform data shows clean shapes with
+equal intervals for each input interval step and decaying tail of $\sim\SI{10}{\micro\second}$. The rising edge shows a fast rise with
+small disturbances due to relfections in the system. However, in contrast to the \ac{legend}-200 waveforms, the
+waveforms feature a linearly decaying tail that levels off exponentially. The properties of this special decaying tail is
+explained in detail in Section \ref{sec:pole_zero}.
 \begin{figure}
     \centering
     \begin{subfigure}[b]{0.95\textwidth}
@@ -131,44 +141,47 @@ properties of this special decaying tail is explained in detail in Secion \ref{s
         \caption{Rising Edge}
         \label{fig:warm_risingEdge_solo}
     \end{subfigure}
-    \caption{Waveform examples obtained with the \ac{lbnl} \ac{asic} at room temperature for different pulser input voltages with a
-        rising edge of $\SI{10}{\nano\second}$. The differential signal is generated by substracting the signals from the positive and negative output (CH1 +
-        CH2) to get an overall positive signal. The right plot shows a zoom on the leading edge which features a fast rise time.}
+    \caption{Waveform examples obtained with the \ac{lbnl} \ac{asic} at room temperature for different pulser
+        input voltages with a rising edge of $\SI{10}{\nano\second}$. The differential signal is generated by substracting the signals
+        from the positive and negative output (CH1 + CH2) to get an overall positive signal. The right plot shows a zoom on the leading
+        edge which features a fast rise time.}
     \label{fig:warm_fullwvf}
 \end{figure}
-To further test the linearity of the \ac{asic}, Figure \ref{fig:warm_linearity} shows the input voltages of the pulser
-$V_{in}$ versus the output voltage of the chip which refers to the maximum signal amplitude $V_{out}$.
+To further test the linearity of the \ac{asic}, Figure \ref{fig:warm_linearity} shows the input voltages of the
+pulser $V_{in}$ versus the output voltage of the chip which refers to the maximum signal amplitude
+$V_{out}$.
 \begin{figure}
     \centering
     \includegraphics[width=\textwidth]{4-legend1000/firstmeasurements/warm/warm_allWVF_Linearity.pdf}
     \caption{Waveforms obtained with the \ac{lbnl} \ac{asic} for varying input voltages (left) with a rising edge of
-        $\SI{10}{\nano\second}$ at room temperature. The system linearity (right) is determined by plotting the different input voltages of the pulser
-        $V_{in}$ versus the output voltage of the chip which refers to the maximum signal amplitude $V_{out}$.
-        Then, a linear fit for these data points is performed wihle the data points at small input voltages are excluded. }
+        $\SI{10}{\nano\second}$ at room temperature. The system linearity (right) is determined by plotting the different input voltages
+        of the pulser $V_{in}$ versus the output voltage of the chip, which refers to the maximum signal amplitude $V_{out}$. Then, a linear fit for these data points is performed while the data points at small input voltages are excluded.}
     \label{fig:warm_linearity}
 \end{figure}
-The system features a high linearity over the whole dynamic range tested in the warm measurement setup. At small input voltages, there is a small
-deviation from the linear behaviour which increases with decreasing input voltage. To illustrate this, Figure \ref{fig:warm_linearity} a linear fit
-for all data points without small input voltages was performed to present the amount of deviation in a graphical way.			       Since
-the input voltage refers to the energy which would be deposited in a \ac{hpge} readout system, the system would not feature linear
-behaviour at small energy windows which should be avoided for \ac{legend} because on the one hand peaks at lower energies exist which are
-needed for calibration measurements and on the other hand probably other searches for \ac{bsm} physics could be performed at these low
-energies with the \ac{legend}-1000 detector array \cite{legendcollaboration2021legend1000}. It should be mentioned that these non-linearities could maybe
-eliminated by adjusting the bias currents of the \ac{asic} which would need a furhter iterations and simulations of the chip design
-\cite{frank_thesis}. \\
+The system features high linearity over the whole dynamic range tested in the warm measurement setup. At small input voltages,
+there is a small deviation from the linear behavior, which increases with decreasing input voltage. To illustrate in Figure
+\ref{fig:warm_linearity}, a linear fit for all data points without small input voltages was performed to present the amount of
+deviation in a graphical way. Since the input voltage refers to the energy which would be deposited in a \ac{hpge}
+readout system, the system would not feature linear behavior at small energy windows, which should be avoided for
+\ac{legend} because, on the one hand, peaks at lower energies exist, which are needed for calibration measurements
+and on the other hand, probably other searches for \ac{bsm} physics could be performed at these low energies with
+the \ac{legend}-1000 detector array \cite{legendcollaboration2021legend1000}. It should be mentioned that these non-linearities could
+maybe be eliminated by adjusting the bias currents of the \ac{asic} which would need further iterations and
+simulations of the chip design \cite{frank_thesis}. \\
 
-Another important key feature of \ac{csa} designs are fast rise times. To measure this, rise time measurements for different input
-voltages have been performed where the rise time was determined at each voltage step for 100 waveforms and then averaged to account for possible
-disturbacnes due to reflections. An example for rise time extration of single waveforms at three different voltage steps is shown in Figure
-\ref{fig:warm_rt90} where the full example of all voltage steps can be found in the Appendix.
+Another important key feature of \ac{csa} designs is the need for fast signal rise times. To measure this, rise
+time measurements for different input voltages have been performed where the rise time was determined at each voltage step for
+one hundred waveforms and then averaged to account for possible disturbances due to reflections. An example for rise time
+extraction of single waveforms at three different voltage steps are shown in Figure \ref{fig:warm_rt90} where the full
+example of all voltage steps can be found in the Appendix.
 \begin{figure}
     \centering
     \includegraphics[width=\textwidth]{4-legend1000/firstmeasurements/warm/warm_ThreeVoltages_riseTimes.pdf}
-    \caption{Example of rise time extraction of single waveforms at three different input voltages with rising edge $\SI{40}{\nano\second}$ at room temperature.
-        The risetime is measured as the time the waveforms needs to rise from 10\% to 90\% maximum height (read area).}
+    \caption{Example of rise time extraction of single waveforms at three different input voltages with rising edge $\SI{40}{\nano\second}$ at
+        room temperature. The rise time is measured as the time the waveforms take to rise from 10\% to 90\% maximum height (red area).}
     \label{fig:warm_rt90}
 \end{figure}
-Here, the rise time is always measured as the time it takes for the waveform to rise from 10\% to 90\% maximum height.
+Here, the rise time is always determined by the time it takes for the waveform to rise from 10\% to 90\% maximum amplitude.
 \begin{figure}
     \centering
 
@@ -188,52 +201,56 @@ Here, the rise time is always measured as the time it takes for the waveform to 
         \caption{Vacuum and cold (pulser rising edge $\SI{45}{\nano\second}$)}
         \label{fig:vacuum_rt90_fit}
     \end{subfigure}
-    \caption{Rise time versus input voltage for different pulser input voltages for the room temperature and vacuum and cold setup. To present the linear
-        dependency, a linear fit of the form $f(x) = m\cdot x + n$ was performed for all data points where the fitting results are shown in the legend.}
+    \caption{Rise time versus input voltage for different pulser input voltages for the room temperature and vacuum and cold setup. To present
+        the linear dependency, a linear fit of the form $f(x) = m\cdot x + n$ was performed for all data points where the fitting results are shown in the
+        legend.}
     \label{fig:rt90_fits}
 \end{figure}
 
-Figure \ref{fig:warm_rt90_fit} shows the so extracted rise times ploted versus the corresponding input voltage. The \ac{lbnl}
-\ac{asic} features a fast rise time from 10\% to 90\% maximum signal of $< \SI{40}{\nano\second}$ for all input voltages. In general, the
-rise time for pulser measurements is limited by the rising edge of the pulser itself which was set manually to $\SI{40}{\nano\second}$. As seen in the
-Figure, the rise time depends linearly on the input voltage with a slope of $-\SI{2.96}{\nano\second\per\kilo\volt}$. Since the rsiing edge of the pulser was fixed to
-$\SI{40}{\nano\second}$ for all input voltages independently of the input voltage, this is a real feature of the \ac{asic} itself. In
-\ac{legend}-1000, the baseline design proposes the solely use of the larger \ac{icpc} detectors. In \ac{icpc}
-detectors drift path-dependent \ac{ct} can worsen the energy resolution considerably. As shown recent analysis studies, the charge
-trapping can  be identified by the correlation of the drift time and the energy with drift time being the time from the start of the waveform edge to
-90\% maximum height \cite{radford_ct}. If the rise time (and therefore drift time) now depends on the energy not only because of the
-\ac{ct}, but also because of non-linearities introduced by the \ac{csa}, this would much worsen the application of
-this analysis procedure. Furthermore, also other analysis routines which deal with the rise time as input variable would be disturbed. It should be
-mentioned that in principle a correction of a clear linear dependency would be possible, but would at least worsen the results compared to
+Figure \ref{fig:warm_rt90_fit} shows the so extracted rise times plotted versus the corresponding input voltage. The
+\ac{lbnl} \ac{asic} features a fast rise time from 10\% to 90\% maximum signal of
+$< \SI{40}{\nano\second}$ for all input voltages. In general, the rise time for pulser measurements is limited by the rising edge of
+the pulser itself, which was set manually to $\SI{40}{\nano\second}$. As seen in Figure \ref{fig:rt90_fits}, the rise time
+depends linearly on the input voltage with a slope of $-\SI{2.96}{\nano\second\per\kilo\volt}$. Since the rising edge of the pulser was fixed to
+$\SI{40}{\nano\second}$ for all input voltages independently of the input voltage, this is a real feature of the
+\ac{asic} itself. In \ac{legend}-1000, the baseline design proposes the sole use of the larger
+\ac{icpc} detectors. In \ac{icpc} detectors drift path-dependent \ac{ct} can worsen
+the energy resolution considerably. As shown in recent analysis studies, the charge trapping can be identified by the correlation
+of the drift time and the energy, with drift time being the time from the start of the waveform edge to 90\% maximum amplitude
+\cite{radford_ct}. If the rise time (and therefore drift time) now depends on the energy, this would make the application
+of this analysis procedure much worse also because of non-linearities introduced by the \ac{csa}. Furthermore,
+other analysis routines that deal with the rise time as input variable would be disturbed. It should be mentioned that, in
+principle, a correction of a clear linear dependency would be possible but would at least impair the results compared to
 non-dependent rise times from other \ac{csa}s. \\
 
-To compare with the room temperature measurements, Figure \ref{fig:vacuum_linearity} shows an example of the waveforms obtained with the vacuum and cold
-measurement setup. In this setup, the rising edge of the pulser has been slightly increased to $\SI{45}{\nano\second}$ since this lead to  minimum of
-disturbant oscilations on top of the waveforms. Since the CUBE$^3$ setup has flange with a transition from the cryostat to the
-laboratory, relections at this flange can lead to disturbances on the waveforms which depend of the frequency of the input signal and therefore the
-rising edge.	At a first look, the waveforms show a much longer deacy tail with the some features as for the room temperature measurement which is
-expected since the values of resistors, capacitors etc. change with temperature. In addition, the waveforms show a small undershoot and overshoot at
-the leading edge (c.f. detailed plot in Appendix). In terms of linearity, the behaviour is unchanged as Figure \ref{fig:vacuum_linearity} illustrated.
-The linearity shows small deviations at lower input voltages. In addition, the data points have small deviations from the linear fit with some
-regions being tiny below the line and other being     tiny above the fit line.
+To compare with the room temperature measurements, Figure \ref{fig:vacuum_linearity} shows an example of the waveforms obtained with
+the vacuum and cold measurement setup. In this setup, the rising edge of the pulser has been slightly increased to
+$\SI{45}{\nano\second}$ since this leads to a minimum of disturbing oscillations on top of the waveforms. Since the
+CUBE$^3$ setup has a flange with a transition from the cryostat to the laboratory; reflections at this flange
+can lead to distortions on the waveforms, which depend on the frequency of the input signal and, therefore, the rising edge. At a
+first look, the waveforms show a much longer decay tail with the same features as for the room temperature measurement, which is
+expected since the values of resistors, capacitors, etc. change with temperature. In addition, the waveforms show a small
+undershoot and overshoot at the leading edge (c.f. Figure \ref{fig:channels} for the individual channels). In terms of
+linearity, the behavior is unchanged as Figure \ref{fig:vacuum_linearity} illustrated. The linearity shows small deviations at lower
+input voltages. In addition, the data points have small deviations from the linear fit, with some regions being tiny below the
+line and others being tiny above the fit line.
 \begin{figure}
     \centering
     \includegraphics[width=\textwidth]{4-legend1000/firstmeasurements/vacuumCold/vacuumCold_AllWVF_Linearity.pdf}
     \caption{Waveforms obtained with the \ac{lbnl} \ac{asic} for varying input voltages (left) with a rising edge of
-        $\SI{40}{\nano\second}$ for the vacuum and cold measurement. The system linearity (right) is determined by plotting the different input voltages of
-        the pulser $V_{in}$ versus the output voltage of the chip which refers to the maximum signal amplitude $V_{out}$.
-        Then, a linear fit for these data points is performed wihle the data points at small input voltages are excluded.}
+        $\SI{40}{\nano\second}$ for the vacuum and cold measurement. The system linearity (right) is determined by plotting the different
+        input voltages of the pulser $V_{in}$ versus the output voltage of the chip, which refers to the maximum signal amplitude $V_{out}$. Then, a linear fit for these data points is performed while the data points at small input voltages are excluded.}
     \label{fig:vacuum_linearity}
 \end{figure}
-Concering rise times, Figure \ref{fig:vacuum_rt90_fit} shows the rise times versus input voltage which have been aquired the same way as for
-measurement at room temperature. Compared to room temperature measurements (c.f. Figure \ref{fig:warm_rt90_fit}), the rise times are overall much
-longer since the cables for the vacuum and cold setup have been much longer containing also the transisition at the flange from the cryostat to the
-laboratory. This attenuation of the signal leads to rise times from 10\% to 90\% maximum signal of $< \SI{105}{\nano\second}$ which is in the expected
-range for the setup. In addition, the same linear dependency of the rise time from the input voltage can be found with a slightly higher slope of
-$-\SI{4.58}{\nano\second\per\kilo\volt}$. \\
+Concerning rise times, Figure \ref{fig:vacuum_rt90_fit} shows the rise times versus input voltage which have been acquired the same
+way as for the measurement performed at room temperature. Compared to room temperature measurements (c.f. Figure
+\ref{fig:warm_rt90_fit}), the rise times are overall much longer. The longer signal rise times are very likely related to the
+lower temperature. The resulting of the signal leads to rise times from 10\% to 90\% maximum signal of $< \SI{105}{\nano\second}$
+which is in still in the desired  range of $\order{\SI{100}{\ns}}$. In addition, the same linear dependency of the rise time from
+the input voltage can be found with a slightly higher slope of $-\SI{4.58}{\nano\second\per\kilo\volt}$. \\
 
-Concering the channel inegrity for the positive and negative output of the differential signal, Figure \ref{fig:channels} shows the output of
-the single positive and negative channels for different input voltages of the warm and vacuum and cold setup.
+Concering the channel integrity for the positive and negative output of the differential signal, Figure \ref{fig:channels}
+shows the output of the single positive and negative channels for different input voltages of the warm and vacuum and cold setup.
 \begin{figure}
     \centering
     \begin{subfigure}[b]{\textwidth}
@@ -249,226 +266,252 @@ the single positive and negative channels for different input voltages of the wa
         \caption{Vacuum and cold (pulser rising edge $\SI{45}{\nano\second}$)}
         \label{fig:channels_vacuum}
     \end{subfigure}
-    \caption{Waveforms of the single positive and negative output channel of the \ac{lbnl} \ac{asic}at different input volages for the
-        room temperature and vacuum and cold setup. The negative output channel CH2 has been inverted for better illustration.}
+    \caption{Waveforms of the single positive and negative output channel of the \ac{lbnl} \ac{asic} at different
+        input volages for the room temperature and vacuum and cold setup. The negative output channel CH2 has been inverted for better
+        illustration.}
     \label{fig:channels}
 \end{figure}
-As Figure \ref{fig:channels_warm} shows for the data at room temperature, both channels feature the same leading edge shape without any over- and
-undershoot. In contrast,  Figure \ref{fig:channels_vacuum} illustrates a differnt behaviour for the vacuum and cold setup where both channels show a
-overshoot at the end of the leading edge, but only the negative ouput CH2 features a clear and huge undershoot. The ringing and the disturbant
-oscillations on the waveforms are the same while only the positive channel shows ringing in the leading edge. The ringing in the leading edge of the
-negative channel seems to be coincident with the undershoot.
+As Figure \ref{fig:channels_warm} shows for the data at room temperature, both channels feature the same leading-edge shape
+without any over- and undershoot. In contrast,				Figure \ref{fig:channels_vacuum} illustrates a different
+behavior for the vacuum and cold setup where both channels show overshoot at the end of the leading edge, but only the negative
+output CH2 features a clear and huge undershoot. The ringing and the disturbing oscillations on the waveforms are the same, while
+only the positive channel shows ringing in the leading edge. The ringing in the leading edge of the negative channel seems to be
+coincident with the undershoot.
 
 \subsection{Pole-zero correction} \label{sec:pole_zero}
-As already mentioned and shown in the previous section, the decay tail of the \ac{lbnl} \ac{asic} has a quite different
-behaviour compared to normal \ac{csa}s like in \ac{legend}-200. To understand the origin of this particular shape, Figure
-\ref{fig:lbnl_circuit_simple} illustrates a simplified layout of the \ac{asic} circuit.
+As already mentioned and shown in the previous section, the decay tail of the \ac{lbnl} \ac{asic} has
+a quite different behaviour compared to normal \ac{csa}s such as in \ac{legend}-200. To understand the
+origin of this particular shape, Figure \ref{fig:lbnl_circuit_simple} illustrates a simplified layout of the \ac{asic}
+circuit.
 \begin{figure}
     \centering
     \includegraphics[width=0.6\textwidth]{4-legend1000/pole-zero/lbnl_schematic_simple.pdf}
-    \caption{Simplified effective circuit layout of the \ac{lbnl} \ac{asic}. Instead of a feedback loop with a feedback resistor
-        $R_f$ and a feedback capacitor $C_f$ in parallel, the \ac{asic} design consists of a feedback capaciy $C_f$ and a n\ac{mosfet} in parallel}
+    \caption{Simplified effective circuit layout of the \ac{lbnl} \ac{asic}. Instead of a feedback loop with a
+        feedback resistor $R_f$ and a feedback capacitor $C_f$ in parallel, the \ac{asic} design consists of a feedback capaciy $C_f$ and a n\ac{mosfet} in
+        parallel}
     \label{fig:lbnl_circuit_simple}
 \end{figure}
-Instead of using the traditional layout with a feedback resistor $R_f$ and a feedback capacitor $C_f$ in parallel,
-the feedback loop consists of a feedback capaciy $C_f$ and a n\ac{mosfet} in parallel since the use of high ohmic
-resistors in a \ac{asic} design layout is not simple. A n\ac{mosfet} is a special type of transistor which features in
-principle three types of operation which can are represented by the voltage between gate and source $V_{GS}$, the voltage between drain
-and source $V_{DS}$ and the threshold voltage $V_{th}$:
+Instead of using the traditional layout with a feedback resistor $R_f$ and a feedback capacitor
+$C_f$ in parallel, the feedback loop consists of a feedback capacitor $C_f$ and a
+n\ac{mosfet} in parallel since the use of high ohmic resistors in a \ac{asic} design layout is not
+simply possible. The n\ac{mosfet} is a special type of transistor that features, in principle, three types of
+operation, which can are represented by the voltage between gate and source $V_{GS}$, the voltage between drain and
+source $V_{DS}$ and the threshold voltage $V_{th}$:
 \begin{figure}
     \centering
     \includegraphics[width=0.6\textwidth]{4-legend1000/pole-zero/mosfet_grundmann.pdf}
-    \caption{Operation principle of a n\ac{mosfet} in: triode or linear (ohmic) mode (a), saturated or active mode at the onset of pinch-off (b) and saturated or active mode beyond pinch-off (c). Figure from \cite{Grundmann2016ThePhysicsSemiconductors}.}
+    \caption{Operation principle of a n\ac{mosfet} in: triode or linear (ohmic) mode (a), saturated or active mode at the onset of pinch-off (b) and saturated or active mode beyond pinch-off (c). Figure from
+        \cite{Grundmann2016ThePhysicsSemiconductors}.}
     \label{fig:mosfet_operation}
 \end{figure}
 \begin{itemize}
-    \item In the cutoff or subthreshold region where the gate-source voltage is below the threshold voltage $V_{GS} < V_{th}$, the transistor is
-          turned-off and no conduction between drain source exists despite from small subthreshold currents due to thermal energy of the electrons.
-    \item In the triode or linear mode where $V_{GS} > V_{th}$ and $V_{DS} < V_{GS} - V_{th}$, an inversion channel is created from source to drain (c.f.
-          Figure \ref{fig:mosfet_operation} (a)) so that a small current $I_{DS}$ flows from the drain to the source. This current can be modeled as
-          \cite{Sze2006PhysicsSemiconductorDevices}
+    \item In the cutoff or subthreshold region where the gate-source voltage is below the threshold voltage $V_{GS} < V_{th}$, the
+          transistor is turned-off and no conduction between drain source exists despite from small subthreshold currents due to thermal
+          energy of the electrons.
+    \item In the triode or linear mode where $V_{GS} > V_{th}$ and $V_{DS} < V_{GS} - V_{th}$, an inversion channel is created from source
+          to drain (c.f. Figure \ref{fig:mosfet_operation} (a)) so that a small current $I_{DS}$ flows from the drain to the source.
+          This current can be modelled as \cite{Sze2006PhysicsSemiconductorDevices}
           \begin{align}
-              I_{DS} & = \mu_n C_{ox} \frac{W}{L} \left[(V_{GS} - V{th}) \cdot V_{DS} -  \frac{{V_{DS}}^2}{2})\right] (1 + \lambda \cdot V_{DS})        \notag                     \\
-                     & \overset{\lambda \cdot V_{DS} \ll 1}{\approx}\mu_n C_{ox} \frac{W}{L} \left[(V_{GS} - V{th}) \cdot V_{DS} -  \frac{{V_{DS}}^2}{2})\right] \label{eq:linear}
+              I_{DS}  =                                     & \mu_n C_{ox} \frac{W}{L} \left[(V_{GS} - V{th}) \cdot V_{DS} -
+              \frac{{V_{DS}}^2}{2})\right] (1 + \lambda \cdot V_{DS})        \notag                                          \\
+              \overset{\lambda \cdot V_{DS} \ll 1}{\approx} & \mu_n C_{ox} \frac{W}{L} \left[(V_{GS} - V{th}) \cdot V_{DS} -
+                  \frac{{V_{DS}}^2}{2})\right] \label{eq:linear}
           \end{align}
-          with $\mu_n$ the charge-carrier mobility, $W$ and $L$ the gate width and length,
-          $C_{ox}$ the gate oxide capacitance per unit area and $\lambda$ the channel length modulation parameter.  Because in a
-          first approximation the drain source current is proportional to the drain source voltage, the \ac{mosfet} acts as a resistor.
-    \item If the drain source voltage further increases, the transistor reaches the saturated region where $V_{GS} > V_{th}$ and $V_{DS} \geq V_{GS} - V_{th}$.
-          At the so-called pinch-off (c.f. Figure \ref{fig:mosfet_operation} (b)), the inversion channel length becomes zero and furhter shortened by increasing drain
-          source voltage.  The current is therefore maxed out which can be modeled by \cite{Sze2006PhysicsSemiconductorDevices}
+          with $\mu_n$ the charge-carrier mobility, $W$ and $L$ the gate width and
+          length, $C_{ox}$ the gate oxide capacitance per unit area and $\lambda$ the channel length modulation
+          parameter.  Because in a first approximation the drain source current is proportional to the drain source voltage, the
+          \ac{mosfet} acts as a resistor.
+    \item If the drain source voltage further increases, the transistor reaches the saturated region where $V_{GS} > V_{th}$ and
+          $V_{DS} \geq V_{GS} - V_{th}$. At the so-called pinch-off (c.f. Figure \ref{fig:mosfet_operation} (b)), the inversion channel length becomes
+          zero and furhter shortened by increasing drain source voltage.					   The current is therefore maxed
+          out which can be modelled by \cite{Sze2006PhysicsSemiconductorDevices}
           \begin{align}
               I_{DS} & = \frac{\mu_n C_{ox}}{2} \frac{W}{L} [V_{GS} - V{th}]^2 [1 + \lambda \cdot (V_{DS} - V_{DSat})]     \notag  \\
                      & \overset{\lambda \ll 1}{\approx} \frac{\mu_n C_{ox}}{2} \frac{W}{L} [V_{GS} - V{th}]^2 \label{eq:saturated}
           \end{align}
           with $V_{DSat}$ being the drain source voltage at the pinch-off.
 \end{itemize}
-Graphically, this behaviour leads to a special characteristic curve for the dependency of the drain source current $I_{DS}$ from the
-drain source voltage $V_{DS}$ which is illustrated in Figure \ref{fig:mosfet_behaviour}.
+Graphically, this behaviour leads to a special characteristic curve for the dependency of the drain source current
+$I_{DS}$ from the drain source voltage $V_{DS}$ which is illustrated in Figure
+\ref{fig:mosfet_behaviour}.
 \begin{figure}
     \centering
     \includegraphics[width=0.8\textwidth]{4-legend1000/pole-zero/mosfet_characterisitcs.png}
-    \caption{Drain source current $I_{DS}$ versus drain source voltage $V_{DS}$ for a n\ac{mosfet}. The gate source
-        voltage sets the pinch-off voltage at which the transition between the linear region to the saturated region takes place and the drain source current
-        $I_{DS}$ is maxed out. Figure from \cite{quintas2005dispositivos}}
+    \caption{Drain source current $I_{DS}$ versus drain source voltage $V_{DS}$ for a n\ac{mosfet}.
+        The gate-source voltage sets the pinch-off voltage at which the transition between the linear region to the saturated region
+        takes place and the drain-source current $I_{DS}$ is maxed out. Figure from \cite{quintas2005dispositivos}}
     \label{fig:mosfet_behaviour}
 \end{figure}
-The figure shows already by eye that the regions and therefore the Equations \ref{eq:saturated} and \ref{eq:linear} are only
-approximations without concerning the transition areas between the different regions where this approximations no longer hold.Coming back to
-\ac{lbnl} \ac{asic}, if now a voltage pulse enters the circuit, the \ac{mosfet} reacts according to the
-behaviour from Figure \ref{fig:mosfet_behaviour} in the RC-circuit configuration shown in Figure \ref{fig:lbnl_circuit_simple} with the saturation voltage set
-by the gate source voltage $V_{GS}$. If the input voltage is higher then the saturation voltage $V_{DSat}$, the
-\ac{mosfet} is in the saturated region and the current $I_{DS}$ is maxed out so one can calculate the response of the
-RC-circuit to
+The Figure shows already by eye that the regions and therefore the Equations \ref{eq:saturated} and \ref{eq:linear}
+are only approximations without concerning the transition areas between the different regions where this approximation no longer
+holds. Coming back to \ac{lbnl} \ac{asic}, if now a voltage pulse enters the circuit, the
+\ac{mosfet} reacts according to the behaviour from Figure \ref{fig:mosfet_behaviour} in the RC-circuit configuration
+shown in Figure \ref{fig:lbnl_circuit_simple} with the saturation voltage set by the gate-source voltage $V_{GS}$. If
+the input voltage is higher than the saturation voltage $V_{DSat}$, the \ac{mosfet} is in the saturated
+region and the current $I_{DS}$ is maxed out so one can calculate the response of the RC-circuit to
 \begin{align}
     I_{DS}                & = -\frac{\d Q_{DS}}{\d t} = -C_f \frac{\d V_{DS}}{\d t} \quad \mathrm{with} \  Q = C_f \cdot V_{DS} \label{eq:rc_discharge} \\
     \Rightarrow V_{DS}(t) & = -\frac{1}{C_f I_{DS} } \cdot t + V_{DS,0} \notag                                                                          \\
                           & = k \cdot t  + V_{DS,0} \quad \quad \text{using Eq. \ref{eq:saturated}} \label{eq:saturated_behaviour}                      \\
                           & \mathrm{with}\ k = \frac{2 C_f}{\mu_n C_{ox}} \frac{L}{W} \frac{W}{L} [V_{GS} - V{th}]^{-2} \notag
 \end{align}
-with $ V_{DS,0}$ being a integration constant. Following this, the circuit response of the \ac{asic} in the saturated
-region is a linear function of the time.  On the other hand, if the voltage is below the saturation voltage $V_{DSat}$, the
-\ac{mosfet} is in the linear region and acts as a resistor with resistance $R_{DS}$ which can calculated with Equation
-\ref{eq:linear} to
+with $ V_{DS,0}$ being a integration constant. Following this, the circuit response of the \ac{asic} in
+the saturated region is a linear function of the time.						  On the other hand, if the
+voltage is below the saturation voltage $V_{DSat}$, the \ac{mosfet} is in the linear region and acts as
+a resistor with resistance $R_{DS}$ which can calculated with Equation \ref{eq:linear} to
 \begin{align}
     R_{DS} = \frac{V_{DS}}{I_{DS}} =  \beta \cdot \frac{1}{V_{GS} - V_{th} - V_{DS}/2} \quad \mathrm{with} \ \beta = \frac{1}{\mu_n C_{ox}} \frac{L}{W}
 \end{align}
-With this effective resistance $R_{DS}$, the response of the RC-circuit can be calculated by using the same RC-circuit discharge
-formula from Equation \ref{eq:rc_discharge}
+With this effective resistance $R_{DS}$, the response of the RC-circuit can be calculated by using the same
+RC-circuit discharge formula from Equation \ref{eq:rc_discharge}
 \begin{align}
-    \frac{\d V_{DS}}{\d t} & = -\frac{I_{DS}}{C_f}  = -\frac{1}{\beta C_f} \left[(V_{GS} - V{th}) \cdot V_{DS} -  \frac{{V_{DS}}^2}{2})\right]                            \\
+    \frac{\d V_{DS}}{\d t} & = -\frac{I_{DS}}{C_f}  = -\frac{1}{\beta C_f} \left[(V_{GS} - V{th}) \cdot V_{DS} -
+    \frac{{V_{DS}}^2}{2})\right]                                                                                                                                          \\
     \Rightarrow V_{DS}(t)  & = - 2 (V_{GS} - V_{th}) \left[ 1 - \exp\left( \frac{V_{GS} - V_{th}}{\beta C_f}t - V_{DS,0}'\right) \right]^{-1} \label{eq:linear_behaviour}
 \end{align}
-with $ V_{DS,0}'$ being a integration constant. Following this, the circuit response of the the \ac{asic} in the linear
-region is a exponential decay. \\ Figure \ref{fig:warm_asic_regions} illustrates this behaviour for an example of three different input voltages. If the
-whole waveform stays below the saturation voltage (left plot) which is shown as green dashed line and equal for all waveforms, the
-\ac{mosfet} only operates in the linear region (pink area) and reacts according to Equation \ref{eq:linear_behaviour} with a exponential
-deacy which can be fitted with a simple exponential function in approximation. If the waveform rises above the saturation voltage (middle and right
-plot), the behaviour changes:  as long as $V_{DS}$ and therefore the voltage in the circuit is above the saturation voltage, the
-current in the \ac{mosfet} is maxed out and the circuit reacts in the saturated region with a linear function according to Equation
-\ref{eq:saturated_behaviour} which is fitted with a linear function in the purple area. As soon as the waveform crosses the saturation voltage, the
-behaviour changes again back to the exponential decay since the \ac{mosfet} then goes back into the linear region. From a analysis point
-of view, the saturation voltage in Figure \ref{fig:warm_asic_regions} could be generated by setting a simple cut as soon as the slope of the first part
-of the deacy changes by applying this method to many waveforms. Then, regions are generated by splitting the two regions of the decay tail according
-to the saturation voltage with a 10\% puffer area around the saturation voltage and  the highest point of the leading edge to avoid the special
-\ac{mosfet} behaviour at very high voltages where the approximation of $\lambda \cdot V_{DS} \ll 1$ no longer holds and the transisition
-region between saturated and linear region where the behaviour cannot straightforward be calculated with the methods explained above. \\
+with $ V_{DS,0}'$ being a integration constant. Following this, the circuit response of the the
+\ac{asic} in the linear region is a exponential decay. \\ Figure \ref{fig:warm_asic_regions} illustrates this behaviour
+for an example of three different input voltages. If the whole waveform stays below the saturation voltage (left plot) which is
+shown as green dashed line and equal for all waveforms, the \ac{mosfet} only operates in the linear region (pink
+area) and reacts according to Equation \ref{eq:linear_behaviour} with a exponential decay which can be fitted with a simple
+exponential function in approximation. If the waveform rises above the saturation voltage (middle and right plot), the behaviour
+changes:  as long as $V_{DS}$ and therefore the voltage in the circuit is above the saturation voltage, the
+current in the \ac{mosfet} is maxed out and the circuit reacts in the saturated region with a linear function
+according to Equation \ref{eq:saturated_behaviour} which is fitted with a linear function in the purple area. As soon as the waveform
+crosses the saturation voltage, the behaviour changes again back to the exponential decay since the \ac{mosfet} then
+goes back into the linear region. From a analysis point of view, the saturation voltage in Figure \ref{fig:warm_asic_regions} could
+be generated by setting a cut as soon as the slope of the first part of the decay changes by applying this method to many
+waveforms. Then, two regions are generated by splitting the decay tail according to the saturation voltage with a 10\% puffer
+area around the saturation voltage and the highest point of the leading edge to avoid the special \ac{mosfet}
+behaviour at very high voltages where the approximation of $\lambda \cdot V_{DS} \ll 1$ no longer holds and the transisition region
+between saturated and linear region where the behaviour cannot straightforward be calculated with the methods explained above. \\
 \begin{figure}
     \centering
     \includegraphics[width=1.0\textwidth]{4-legend1000/pole-zero/warm_ThreeVoltages_fitRegions.pdf}
-    \caption{Waveforms of the \ac{lbnl} \ac{asic} at room temeperature for three different input voltages with the corresponding
-        linear and exponential decay regions. The regions are divided by the saturation voltage of the \ac{mosfet} (green dashed line). Above the saturation voltage
-        the tail behaves linear, below exponential. The fitting parameters of a simple linear and exponential fit in the corresponding region are shown in the legend.}
+    \caption{Waveforms of the \ac{lbnl} \ac{asic} at room temperature for three different input voltages with the
+        corresponding linear and exponential decay regions. The regions are divided by the saturation voltage of the
+        \ac{mosfet} (green dashed line). Above the saturation voltage, the tail behaves linear, below exponential. The fitting parameters of a simple linear and exponential fit in the corresponding region are shown in the
+        legend.}
     \label{fig:warm_asic_regions}
 \end{figure}
-Because this behaviour and its corresponding decay tail is a non-linear behaviour since the shape of the decay tail changes with the height of the
-input pulse, this causes trouble in the analysis routine which will be explained in the following. In the \ac{legend} analysis, the first
-step after baseline substraction is the so-called pole-zero correction of the waveform. In terms of electronics, the \ac{csa} acts as
-\ac{lti} system which is a system that produce output signals $y(t)$ always by a convolution of the input signal
-$x(t)$ with the impulse response of the system $h(t)$
+Because this behavior and its corresponding decay tail is a non-linear behavior (the shape of the decay tail changes with the
+amplitude of the input pulse), it causes problems in the analysis routine, which will be explained in the following. In the
+\ac{legend} analysis, the first step after baseline subtraction is the so-called pole-zero correction of the
+waveform. In terms of electronics, the \ac{csa} acts as \ac{lti} system, which is a system that
+produce output signals $y(t)$ always by a convolution of the input signal $x(t)$ with the
+impulse response of the system $h(t)$
 \begin{align}
     y(t) = x(t) \circledast h(t)
 \end{align}
-Because \ac{csa}s normally feature a clear exponential decay which has a constant deacy time for all waveforms, the impulse response
-of the RC-circuit is known and can be  used to deconvolute the actual signal of the corresponding event out of the output signal of the
-\ac{csa} which contains the convolution with the RC-feedback loop impulse response. This can be perfomed by using a
-\ac{mwd} which results in the recursive formula \cite{Fdisch_2016DigitalHighPass}
+Because \ac{csa}s normally feature a clear exponential decay which has a constant decay time for all waveforms,
+the impulse response of the RC-circuit is known and can be used to deconvolute the actual signal of the corresponding event out
+of the output signal of the \ac{csa} which contains the convolution with the RC-feedback loop impulse response.
+This can be performed by using a \ac{mwd} which results in the recursive formula \cite{Fdisch_2016DigitalHighPass}
 \begin{align}
     y[n] = y[n-1] + x[n] - e^{-\frac{T}{\tau}} x[n-1] \label{eq:deconvolution}
 \end{align}
-with $y[n]$ the deconvoluted signal in discrete samples, $x[n]$ the original signal, $T$ the
-sampling time and $\tau = \frac{1}{R_f C_f}$ the decay time constant. Equation \ref{eq:deconvolution} can be transfered into an \ac{iir}
-filter which can be applied to the waveforms by fitting a exponential function to the decay tail and extracting the decay time after which one
-applies the filter. This  is shown for a typical \ac{legend}-200 waveform with normal RC-feedback loop in Figure \ref{fig:pole-zero_example}.
+with $y[n]$ the deconvoluted signal in discrete samples, $x[n]$ the original signal,
+$T$ the sampling time and $\tau = \frac{1}{R_f C_f}$ the decay time constant. Equation \ref{eq:deconvolution}
+can be transferred into an \ac{iir} filter, which can be applied to the waveforms by fitting an exponential
+function to the decay tail and extracting the decay time after which the filter is applied. This is shown for a typical
+\ac{legend}-200 waveform with normal RC-feedback loop in Figure \ref{fig:pole-zero_example}.
 \begin{figure}
     \centering
     \includegraphics[width=0.5\textwidth]{4-legend1000/pole-zero/Wvf_PZ_cor.pdf}
-    \caption{Pole-zero corrected waveform for an example waveform of \ac{legend}-200: An exponential function is fitted to the decay tail after which
-        the recursive function from Equation \ref{eq:deconvolution} is applied to achieve the deconvolution with the help of an \ac{iir}
-        filter. Figure from \cite{frank_thesis}}
+    \caption{Pole-zero corrected waveform for an example waveform of \ac{legend}-200: An exponential function is fitted to the
+        decay tail after which the recursive function from Equation \ref{eq:deconvolution} is applied to achieve the deconvolution with
+        the help of an \ac{iir} filter. Figure from \cite{frank_thesis}}
     \label{fig:pole-zero_example}
 \end{figure}
-This method is also called pole-zero correction since it corrects for the pole introduced by the exponential decay coming from the RC-feedback loop
-in the transfer function of the \ac{csa}. The deconvolution is a crucial processing part since the deconvoluted waveforms are input to
-all further analysis routines in the current analysis procedure like for example the trapezoidal shaping for energy and current extraction as well as
-several analysis cuts for delayed charge recovery or the charge trapping correction already mentioned since they use differences in the slope of the
-flat top after pole-zero correction or need the flat top for integration of the tail for parameter extraction \cite{frank_thesis}. \\ Coming back
-to \ac{lbnl} \ac{asic}, an analytical impulse response function $h(t)$ is almost impossible to find. As
-eplained above, \ac{mosfet} behaviour can be modeled in the linear and saturated region in approximation, but a impulse response function
-would require accurate and detailed knowledge of the exact behaviour also in the transition regions around the saturation voltage as well as for very
-high voltages		    \footnote{It should be mentioned that such response function could in principle be generated by using exact \ac{mosfet} models like in
-    \cite{Moon1991AnalyticalModelFor}. However, they contain a huge number of free parameters which would need to be fitted accurately for every waveform and have model problems at cryogenic
-    temperature.}.
+This method is called pole-zero correction since it corrects for the pole introduced by the exponential decay coming from the
+RC-feedback loop in the transfer function of the \ac{csa}. The deconvolution is a crucial part of the processing
+since the deconvoluted waveforms are input to all further analysis routines in the current analysis procedure, such as for
+example the the trapezoidal shaping for energy and current extraction as well as several analysis cuts for delayed charge
+recovery or the charge trapping correction already mentioned. Most of these routines use differences in the slope of the flat top
+after pole-zero correction or need the flat top for integration of the tail for parameter extraction \cite{frank_thesis}. \\
+Coming back to \ac{lbnl} \ac{asic}, an analytical impulse response function $h(t)$
+is almost impossible to find. As explained above, \ac{mosfet} behavior can be modelled in the linear and saturated
+region in approximation, but an impulse response function would require accurate and detailed knowledge of the exact behavior
+also in the transition regions around the saturation voltage as well as for very high voltages \footnote{It should be mentioned that such response function could in principle be generated by using exact \ac{mosfet} models
+    like in \cite{Moon1991AnalyticalModelFor}. However, they contain a huge number of free parameters which would need to be fitted accurately for every waveform and have model problems
+    at cryogenic temperature.}.
 \begin{figure}
     \centering
     \includegraphics[width=\textwidth]{4-legend1000/pole-zero/warm_Pole_Zero_Test_TwoVoltages.pdf}
-    \caption{Pole-zero correction for two waveform of the \ac{lbnl} \ac{asic} at room temperature. The green dashed line indicates the
-        saturation voltage while the pink area refers to the linear region and the purple area to the saturated one. The deconvoluted waveforms are shown as
+    \caption{Pole-zero correction for two waveform of the \ac{lbnl} \ac{asic} at room temperature. The green
+        dashed line indicates the saturation voltage, while the pink area refers to the linear region and the purple area to the saturated one. The deconvoluted waveforms are shown as
         orange (left plot) and green (right plot) curves.}
     \label{fig:asic_polezero}
 \end{figure}
-Figure \ref{fig:asic_polezero} shows an example of a pole-zero correction for two waveforms at room temperature. The right plot shows a waveform
-which goes above the saturation voltage so that both regions can be fitted. Because no full analytical $h(t)$ exists which could be
-used in a approximation for a similar kind of deconvolution, the pole-zero correction fails which is shown by the green curve which is the correction
-with the decay time extracted from the exponential tail at the end of the curve. On the other hand, the left shows a waveform which is only in the
-linear region below the saturation voltage. Here, a simple exponential fit was performed and the decay time was extracted which was then used to
-deconvolute the waveform with the samme \ac{iir} filter as in Figure \ref{fig:pole-zero_example}. The deconvoluted waveform is shown as
-orange curve. It can be seen already by eye that also for this region, the approximation of a clear exponential decay is not precise enough so that
-the  flat top is not flat at all and also the baseline features a slope after deconvolution. This comes from the fact that \ac{mosfet}s
-are no linear devices like resistors so that all the behaviour analyzed  before does not hold in the precision needed for
-\ac{legend}-1000. The \ac{mosfet} changes permanently its behaviour which makes it almost impossible to model a clear
-response function. For the experiment itself, this means that every energy event features a different shape which makes it extremely hard to find a
-suitable and reliable analysis rountine. Nevertheless, it should be mentioned that in principle  optimal filtering methods also exists for this kind
-of waveform shape so that an appropiate shaper could extract information like energy and current in a precise way \cite{Gatti2004DigitalPenalizedLms}. However,
-at higher rates and with pile-up events when a previous events is disturbing the waveform of the current event, the state of the circuit and the
-\ac{mosfet} can never be fully determined which makes it even harder since one cannot rely on a assumable baseline state of the system
-from which the non-linear behaviour starts as for the timely separated input waveform send by a pulser.
+Figure \ref{fig:asic_polezero} shows an example of a pole-zero correction for two waveforms at room temperature. The right plot
+shows a waveform that exceeds the saturation voltage to fit both regions. Because no full analytical $h(t)$
+exists, which could be used in an approximation for a similar kind of deconvolution, the pole-zero correction fails, which is
+shown by the green curve, which is the correction with the decay time extracted from the exponential tail at the end of the
+curve. On the other hand, the left plot shows a waveform that is only acting in the linear region below the saturation voltage.
+Here, a simple exponential fit was performed and the decay time was extracted, which was then used to deconvolute the waveform
+with the same \ac{iir} filter as in Figure \ref{fig:pole-zero_example}. The deconvoluted waveform is shown as the
+orange curve. It can be seen already that also for this region, the approximation of exponential decay (and therefore the
+\ac{mosfet} operating in perfectly in the linear region) is not precise enough so that the flat top is not flat at
+all and also the baseline features a slope after deconvolution. This comes from the fact that \ac{mosfet}s are no
+linear devices like resistors so that all the behavior analyzed before does not hold in the precision needed for
+\ac{legend}-1000. The \ac{mosfet} changes its behavior permanently, which makes it almost impossible to
+model a clear response function. For the experiment itself, this means that every energy event features a different shape which
+makes it extremely hard to find a suitable and reliable analysis routine. Nevertheless, it should be mentioned that in principle,
+optimal filtering methods exist for this kind of waveform shape so that an appropriate shaper could extract information like
+energy and current in a precise way \cite{Gatti2004DigitalPenalizedLms}. However, at higher rates and with pile-up events when a previous
+event is disturbing the waveform of the current event, the state of the circuit and the \ac{mosfet} can never be
+fully determined, which makes it even harder since one cannot rely on an assumable baseline state of the system from which the
+non-linear behavior starts in contrast to the timely separated input waveform send by a pulser.
 
 \subsection{Noise measurement results}
-To determine the electronic noise performance of the \ac{lbnl} \ac{asic}, a noise measurement campaign was fulfilled in
-the vacuum and cold setup. Therefore, 10000 waveforms with a pulser input voltage of $\SI{1}{\volt}$ have been aquired. Instead of using a
-\ac{mca}, the electronic noise extraction was performed offline using two different methods. At first, the waveforms have been
-pole-zero corrected with the  help of a simple exponential fit and the method explained in the previous section by ignoring the unprecise result.
-After that, the waveforms have been shaped with a symetrical trapezoidal filter  with a flixed flat top time of $\SI{2}{\micro\second}$ and varying
-filter rise times $\SI{0.5}{\micro\second} \leq rt \leq \SI{7.5}{\micro\second}$ for all aquired waveforms. Following this, the baseline value  at a fixed time point (ftp) have been
-extracted and plotted versus the corresponding filter rise time. The resulting distributions shwo a Gaussian shape from which the
-\ac{fwhm} was extracted by fitting a  Gaussian function to the data points. Finally, this \ac{fwhm} is extracted and
-illustrated in Figure \ref{fig:baseline_noise} versus the filter rise time in semi-logarhymical plot.
+To determine the electronic noise performance of the \ac{lbnl} \ac{asic}, a noise measurement
+campaign was performed in the vacuum and cold setup. Therefore, 10000 waveforms with a pulser input voltage of
+$\SI{1}{\volt}$ have been acquired. Instead of using a \ac{mca}, the electronic noise extraction was
+performed offline using two different methods. At first, the waveforms have been pole-zero corrected with the help of a simple
+exponential fit, and the method explained in the previous section by ignoring the unprecise result. After that, the waveforms
+have been shaped with a symmetrical trapezoidal filter with a fixed flat top time of $\SI{2}{\micro\second}$ and varying filter
+rise times $\SI{0.5}{\micro\second} \leq rt \leq \SI{7.5}{\micro\second}$ for all acquired waveforms. Following this, the baseline values at a fixed time point (ftp)
+have been extracted and plotted versus the corresponding filter rise time. The resulting distributions show a Gaussian shape from
+which the \ac{fwhm} was extracted by fitting a  Gaussian function to the data points. Finally, this
+\ac{fwhm} is extracted and illustrated in Figure \ref{fig:baseline_noise} versus the filter rise time in semi-log
+plot.
 \begin{figure}
     \centering
     \includegraphics[width=\textwidth]{4-legend1000/noise/vacuumCold_noise.pdf}
-    \caption{Preliminary noise performance of the \ac{lbnl} \ac{asic} in terms of baseline \ac{fwhm} for
-        $\SI{1}{\volt}$ input voltage at $\SI{45}{\nano\second}$ pulser rising edge in the vacuum and cold setup. The right plot shows the baseline
-        \ac{fwhm} in keV for a simple energy calibration assuming a feedback capacity of $C_f = \SI{400}{\femto\farad}$.}
+    \caption{Preliminary noise performance of the \ac{lbnl} \ac{asic} in terms of baseline \ac{fwhm}
+        for $\SI{1}{\volt}$ input voltage at $\SI{45}{\nano\second}$ pulser rising edge in the vacuum and cold setup. The right
+        plot shows the baseline \ac{fwhm} in keV for a simple energy calibration assuming a feedback capacity of
+        $C_f = \SI{400}{\femto\farad}$.}
     \label{fig:baseline_noise}
 \end{figure}
-The Figure states a minimum baseline noise of $\SI{0.176}{\milli\volt}$ at a filter rise time of $\SI{3}{\micro\second}$ \footnote{It has to be metioned that the applied shaping filter is far from optimal and the hole method is limited by the unprecise pole-zero correction before
-    shaping.}. As
-explained in Section \ref{m-sec:electronic_noise}, the noise curve features the series noise as linear curve with negative slope in the limit of infinite
-small filter rise times, the 1/f noise as filter rise time independent shift and the parallel noise as linear curve with positive slope in the limit
-of infinite high filter rise times.  As deduced in Section \ref{m-sec:csa} by assuming a sufficient high gain of the \ac{asic},
-it produces a output voltage $V_O$ which is proportional to the signal charge $Q_S$ and inverse proportional to
-the feedback capacity $C_f$ in a sufficient approximation.  Under the assumption of a feedback capacity of $\SI{500}{\femto\farad}$,
-this can be used to get a simple energy calibration
+The figure states a minimum baseline noise of $\SI{0.176}{\milli\volt}$ at a filter rise time of $\SI{3}{\micro\second}$
+\footnote{It has to be mentioned that the applied shaping filter is far from optimal, and the unprecise pole-zero correction limits the hole method before shaping.}. As explained in Section \ref{m-sec:electronic_noise}, the noise curve features the series noise as a linear
+curve with a negative slope in the limit of infinite small filter rise times, the 1/f noise as a vertical shift independent of
+the rise time, and the parallel noise as a linear curve with a positive slope in the limit of infinite high filter rise times. As
+deduced in Section \ref{m-sec:csa_explanation} by assuming a sufficiently high gain of the \ac{asic}, it produces a
+output voltage $V_O$ which is proportional to the signal charge $Q_S$ and inverse
+proportional to the feedback capacity $C_f$ in a sufficient approximation. Under the assumption of a feedback
+capacity of $\SI{500}{\femto\farad}$, this can be used to get a simple energy calibration
 \begin{align}
     V_O = \frac{Q_S}{C_f} = \frac{\SI{55}{\femto\coulomb\per\mega\eV}}{\SI{500}{\femto\farad}} = \SI[per-mode=fraction]{110}{\milli\volt\per\mega\eV}
 \end{align}
-with the value of $Q_S$ being typical for germanium. The right plot in Figure \ref{fig:baseline_noise} shows this calibration for
-the noise curve. Following this,  an upper limit of $\SI{1.6}{\kilo\eV}$ baseline \ac{fwhm} is found at a filter rise time of
-$\SI{3}{\micro\second}$. Asa already mentioned, only an upper limit can be extracted because neither the shaping techniques nor the setup and
-measurement procedure is optimal. For a more realistic noise curve, the chip has to be plugged to a real \ac{hpge} detector  to get
-real calibration and data together with a noise curve by using appropiate shaping filter. \\ To better understand the noise performance of the
-\ac{asic} and therefore also the setup, a power spectrum consisting of the power spectral density verrsus frequency plot has been
-generated. Herefore,  the baseline of each waveform has been extracted in the length of $\SI{40}{\micro\second}$. After that, the power spectrum for
-each single waveform was generated with a Hann window and the individual power spectra are averaged to get the final power spectrum which is shown in
-Figure \ref{fig:lbnl_powerspectrum} \cite{Blackman1958TheMeasurementPower}.
+with the value of $Q_S$ being typical for germanium. The right plot in Figure \ref{fig:baseline_noise} shows
+this calibration for the noise curve. Following this, an upper limit of $\SI{1.6}{\kilo\eV}$ baseline \ac{fwhm}
+is found at a filter rise time of $\SI{3}{\micro\second}$. As already mentioned, only an upper limit can be extracted because
+neither the shaping techniques nor the setup and measurement procedure is optimal. For a more realistic noise curve, the chip has
+to be connected to a \ac{hpge} detector to get calibration data together with a noise curve by using appropiate
+shaping filter. \\ To better understand the noise performance of the \ac{asic} and therefore also the setup, a
+power spectrum consisting of the power spectral density versus frequency plot has been generated. Herefore,  the baseline of each
+waveform has been extracted in the length of $\SI{40}{\micro\second}$. After that, the power spectrum for each single waveform was
+generated with a periodogram using a Hann window and the individual power spectra are averaged to get the final power spectrum
+which is shown in Figure \ref{fig:lbnl_powerspectrum} \cite{Blackman1958TheMeasurementPower}.
 \begin{figure}
     \centering
     \includegraphics[width=0.8\textwidth]{4-legend1000/noise/vacuumCold_powerspectra.pdf}
-    \caption{Power spectra of the baseline coming from 10000 waveforms obtained with the \ac{lbnl} \ac{asic} at $\SI{1}{\volt}$
-        pulser input voltage with $\SI{45}{\nano\second}$ rising edge in the vacuum and cold setup.}
+    \caption{Power spectra of the baseline obtained from 10000 waveforms obtained with the \ac{lbnl} \ac{asic} at
+        $\SI{1}{\volt}$ pulser input voltage with $\SI{45}{\nano\second}$ rising edge in the vacuum and cold setup.}
     \label{fig:lbnl_powerspectrum}
 \end{figure}
-As the figure illustrates, the baseline noise is dominated by high frequency noise $> \SI{10}{\mega\hertz}$. The 1/f noise at lower frequencies is
-subdominant.
+As the figure illustrates, the baseline noise is dominated by high frequency noise $> \SI{10}{\mega\hertz}$. The 1/f noise at
+lower frequencies is subdominant.
 \end{document}

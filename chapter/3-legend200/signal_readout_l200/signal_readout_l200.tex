@@ -11,28 +11,32 @@
     \tableofcontents
     \newpage
 }{}
-In \ac{legend}-200, a fully new developed readout system is used based on experience from \ac{mjd} and
-\ac{gerda} which is shown in Figure .
+In \ac{legend}-200, a novel readout system based on previous implementations by \ac{gerda} and
+\ac{mjd} is used which is shown in Figure \ref{fig:l200_readout_scheme}.
 \begin{figure}
     \centering
     \includegraphics[width=0.6\textwidth]{3-legend200/l200_architecture/L200_Readout_Scheme.pdf}
-    \caption{Readout scheme of \ac{legend}-200: while the \ac{hpge} detector and the \ac{csa} consisting of the
-        \ac{lmfe} and the CC4 are operated in the \ac{lar}, the signal are received at the cryostat flange by the \ac{he} which transmits them via the fanout board to the \texttt{FlashCam}
-        \ac{daq} system. The \ac{hv} system consists of a filter card also located at cryostat flange connected with the
-        \ac{hv} crate outside. Figure idea from \cite{frank_thesis}.}
+    \caption{Readout scheme of \ac{legend}-200: while the \ac{hpge} detector and the \ac{csa}
+        consisting of the \ac{lmfe} and the CC4 are operated in the \ac{lar}, the signals are received at the cryostat flange by the \ac{he} which transmits them via the fanout board to the
+        \texttt{FlashCam} \ac{daq} system. The \ac{hv} system consists of a filter card also
+        located at cryostat flange connected with the \ac{hv} crate outside. Figure idea from
+        \cite{frank_thesis}.}
     \label{fig:l200_readout_scheme}
 \end{figure}
 
-Here, the \ac{csa} consists of two stages called \ac{lmfe} and CC4. The latter drives the signal over differential lines
-outside the cryostat to the so-called \ac{he}s which are located at the flange of the cryostat lock to the clean room above. There,
-the signal is transported to the \ac{daq} system called \texttt{FlashCam}. The \ac{hv} system consists of a filter
-card also mounted at cryostat flange connected with the \ac{hv} crate outside. In addition, a pulser line can pass differential pulses
-directly to the \ac{lmfe}. In the following sections, a detailed prescription of the functionalities are given.
+Here, the \ac{csa} consists of two stages called \ac{lmfe} and CC4. The latter drives the
+signal over differential lines outside the cryostat to the so-called \ac{he}s, which are located at the flange
+of the cryostat lock to the cleanroom above. There, the signal is transported to the \ac{daq} system called
+\texttt{FlashCam}. The \ac{hv} system consists of a filter card also mounted at cryostat flange
+connected with the \ac{hv} crate outside. In addition, a pulser line can pass differential pulses directly to
+the CC4, which transfers them single-ended to the \ac{lmfe}. In the following sections, a more detailed
+prescription of the functionalities is given.
 
 \subsection{\acs{legend}-200 \acf{csa}} \label{sec:l200-csa}
-The \ac{csa} in \ac{legend}-200 consists of two stages where the very front end called \ac{lmfe} contains the
-\ac{jfet}, the feedback resistor $R_f$ and feedback capacity $C_f$ and a additional pulser line with
-pulser capacity $C_P$ as shown in Figure \ref{fig:lmfe}.
+The \ac{csa} in \ac{legend}-200 consists of two stages where the very front end called
+\ac{lmfe} contains the \ac{jfet}, the feedback resistor $R_f$ and feedback
+capacity $C_f$ and a additional pulser line with pulser capacity $C_P$ as shown in Figure
+\ref{fig:lmfe}.
 \begin{figure}
     \centering
     \begin{subfigure}[b]{0.45\textwidth}
@@ -48,47 +52,56 @@ pulser capacity $C_P$ as shown in Figure \ref{fig:lmfe}.
         \caption{Layout of a mounted \ac{lmfe} on a \ac{legend}-200 \ac{hpge} detector.}
         \label{fig:lmfe_mounting}
     \end{subfigure}
-    \caption{Layout (left) and mounting (right) of a \ac{lmfe} in \ac{legend}-200. It consists of of an MX11 JFET, a feedback resistor $R_f$ , feedback capacitance $C_f$ and a pulser capacitance $C_P $ hosted on a Suprasil substrate which is mounted in a
-        low-mass \ac{pei} frame. Figure from \cite{frank_thesis}. The right plot shows a \ac{lmfe} mounted on the bottom of the
-        detector with a wire bond conection from the $Q_{in}$ gate pad to the $p^+$ readout contact of the detector. The
-        detector is hold by a \ac{pen} plate supported by ultra-pure copper support rods. Rendering provided by M. Busch.}
+    \caption{Layout (left) and mounting (right) of a \ac{lmfe} in \ac{legend}-200. It consists of of an MX11
+        JFET, a feedback resistor $R_f$ , feedback capacitance $C_f$ and a pulser capacitance $C_P $ hosted on a Suprasil substrate
+        which is mounted in a low-mass \ac{pei} frame. Figure from \cite{frank_thesis}. The right plot shows a
+        \ac{lmfe} mounted on the bottom of the detector with a wire bond conection from the $Q_{in}$
+        gate pad to the $p^+$ readout contact of the detector. The detector is hold by a \ac{pen}
+        plate supported by ultra-pure copper support rods. Rendering provided by M. Busch.}
     \label{fig:lmfe}
 \end{figure}
 
-The \ac{jfet} is realized by a commercially available in-die three-terminal MOXTEK MX11 n-channel ultra-low noise \ac{jfet}
-with low input capacitance $C_GS = \SI{2.6}{\pico\farad}$ and a high transconductance $g_m = \SI{10}{\milli\sievert}$ at $\SI{110}{\kelvin}$ \cite{Lund1996LowNoiseJfets}.
-The high transconductance and low  input capacitance make it perfect suitable for low-noise detector applications since they reduce electronic noise
-(c.f. Equation \ref{m-eq:enc_noise}).  The whole \ac{lmfe} is made on a Suprasil substrate with sputtered traces patterned via
-photolithography and chemical wet etching while the pulser capacity $C_f \approx \SI{400}{\femto\farad}$ and the pulser capacity $C_P \approx \SI{100}{\femto\farad}$ are
-realized by stray capacitances between the traces. The feedback resistor is sputtered to a thin film of \ac{age} with a resistance of
-$R_f \approx \SI{1}{\giga\ohm}$ at \ac{lar} temperature and $R_f \approx \SI{1}{\mega\ohm}$ at room temperature.  All pads are connected by Al(1\%Si)
-wire bonds and the whole \ac{lmfe} is mounted in a low-mass frame made from \ac{pei}. \\ Following, the
-\ac{lmfe} is connected to the second stage called CC4 via Axon pico-coaxial signal cables with length of $\sim \SI{1}{\meter} - \SI{1.5}{\meter}$.
-				A photograph of the CC4 is shown in Figure
+The \ac{jfet} is realized by a commercially available in-die three-terminal MOXTEK MX11 n-channel ultra-low
+noise \ac{jfet} with low input capacitance $C_{GS} = \SI{2.6}{\pico\farad}$ and a transconductance
+$g_m = \SI{10}{\milli\sievert}$ at $\SI{110}{\kelvin}$ \cite{Lund1996LowNoiseJfets}. The high transconductance and low input
+capacitance make it perfect suitable for low-noise detector applications since they reduce electronic noise (c.f. Equation
+\ref{m-eq:enc_noise}).  The whole \ac{lmfe} is made on a Suprasil substrate with sputtered traces
+patterned via photolithography and chemical wet etching while the pulser capacity $C_f \approx \SI{400}{\femto\farad}$ and the pulser
+capacity $C_P \approx \SI{100}{\femto\farad}$ are realized by stray capacitances between the traces. The feedback resistor is sputtered to
+a thin film of \ac{age} with a resistance of $R_f \approx \SI{1}{\giga\ohm}$ at \ac{lar}
+temperature and $R_f \approx \SI{600}{\kilo\ohm}$ at room temperature.  All pads are connected by Al(1\%Si) wire bonds and the whole
+\ac{lmfe} is mounted in a low-mass frame made from \ac{pei}. \\ Following, the
+\ac{lmfe} is connected to the second stage called CC4 via Axon pico-coaxial signal cables with length of
+$\sim \SI{1}{\meter} - \SI{1.5}{\meter}$. A photograph of the CC4 is shown in Figure \ref{fig:cc4}
 \begin{figure}
     \centering
     \includegraphics[width=0.5\textwidth]{3-legend200/l200_architecture/CC4-new.png}
-    \caption{Photograph of the CC4 preampliﬁer consisting of seven identical channels. Image courtesy of M. Willers.}
+    \caption{Photograph of the CC4 preampliﬁer consisting of seven identical channels. Detailed information about the CC4 can be found in
+        \cite{antonio_thesis}. Image courtesy of M. Willers.}
     \label{fig:cc4}
 \end{figure}
 
-The second stage contains the \ac{opamp} (LMH6654) produced by small-footprint \ac{smd} parts on a low-mass Kapton board. The
-separation of the two stages enables the possibility to use less radiopure commercial \ac{opamp} at at position with less stringent
-radiopure requirements while further on contain  very good noise performance. To reduce the amount of material at the location of the CC4, seven
-channels are each summearized in one single CC4 circuit board. At the end of the CC4, a differential driver drives the signal via a
-$\SI{10}{\meter}$ long Kapton flat band out to the flange at the top of the lock to the flange going out of the cryostat (c.f. Figure
-\ref{l200_readout_scheme}). The use of differential drivers reduces the common noise which is electronic noise with the same polarity on both
-differential lines. The signal with offsets of $\pm\SI{2.7}{\volt}$ is then received outside the cryostat at the flange from the
-\ac{he} which receives the signals and provides a buffer termination as compensation for the offsets coming from the MX11
-\ac{jfet}s (c.f. Figure \ref{fig:headcard}). The \ac{he} is then capable of sending the signal further to the
-fanout board	by providing the common mode of $\SI{0.9}{\volt}$ needed for the \texttt{FlashCam} \ac{daq} system (c.f.
-Figure \ref{fig:flashcam}). The \texttt{FlashCam} system is a modular \ac{daq} system consisting of four
-$\SI{250}{\mega\hertz}$ \ac{fadc}s  which can provide 16-bit effective waveforms sampled at $\SI{62.5}{\mega\hertz}$ by combining the four
-\ac{fadc}s and downsampling \cite{Werner2017PerformanceVerificationFlashcam}. Since \texttt{FlashCam} contains four \ac{fadc}s each
-processing each signal, the fanout board is needed which can divide the input signal into four identical signals in terms of height and shape (c.f.
-Figure \ref{fig:fanout}).  The \texttt{FlashCam} readout software finally stores the raw waveform data on disk in a propiertary data
-format while gaining some additional information like e.g. baseline values by sampling longer baseline values before the trigger event. Furhtermore,
-\texttt{FlashCam} provides the trigger information as well as coincidence  and timing information among all 160 channels.
+The second stage contains the \ac{opamp} (LMH6654) produced by small-footprint \ac{smd} parts on a
+low-mass Kapton board. The separation of the two stages enables the possibility to use less radiopure commercial
+\ac{opamp} at a position with less stringent radiopure requirements containing very good noise performance. To
+reduce the amount of material at the location of the CC4, seven channels are each summarized in one single CC4 circuit board. At
+the end of the CC4, signals are driven differentially via a $\SI{10}{\meter}$ long Kapton flat band out to the flange at
+the top of the lock to the flange going out of the cryostat (c.f. Figure \ref{fig:l200_readout_scheme}). The use of differential
+drivers reduces the common noise, which is electronic noise with the same polarity on both differential lines. The signal with
+offsets of $\pm\SI{2.7}{\volt}$ is then received outside the cryostat at the flange from the \ac{he}
+which receives the signals and provides a buffer termination as compensation for the offsets coming from the MX11
+\ac{jfet}s (c.f. Figure \ref{fig:headcard}). The \ac{he} is then capable of
+sending the signal further to the fanout board		       by providing the common mode of $\SI{0.9}{\volt}$ needed
+for the \texttt{FlashCam} \ac{daq} system (c.f. Figure \ref{fig:flashcam}). The
+\texttt{FlashCam} system is a modular \ac{daq} system consisting of four $\SI{250}{\mega\hertz}$
+\ac{fadc}s  which can provide 16-bit effective waveforms sampled at $\SI{62.5}{\mega\hertz}$ by combining the
+four \ac{fadc}s and downsampling \cite{Werner2017PerformanceVerificationFlashcam}. Since \texttt{FlashCam} contains four
+\ac{fadc}s each processing each signal, the fanout board is needed which can divide the input signal into four
+identical signals in terms of height and shape (c.f. Figure \ref{fig:fanout}).  The \texttt{FlashCam}
+readout software finally stores the raw waveform data on disk in a propiertary data format while gaining some additional
+information such as e.g. baseline values by sampling longer baseline values before the trigger event. Furhtermore,
+\texttt{FlashCam} provides the trigger information as well as coincidence  and timing information among all 160
+channels.
 \begin{figure}
     \centering
     \begin{subfigure}[b]{0.3\textwidth}
@@ -111,11 +124,11 @@ format while gaining some additional information like e.g. baseline values by sa
         \caption{ \texttt{FlashCam} \ac{daq} system}
         \label{fig:flashcam}
     \end{subfigure}
-    \caption{\Acl{he} (left), fanout board (middle) and \texttt{FlashCam} system (right) in the \ac{legend}-200 clean room above the cryostat at
-        \ac{lngs} during commissioning. The \ac{he} is mounted at the cryostat flange containing the buffer boards (white small
-        boards) for all seven channels coming from the CC4. The signals are further transmitted by the grey thick cable to the fanout board which divide the
-        input signal into four identical signals in terms of height and shape to be readable by the four \ac{fadc}s of \texttt{FlashCam}.
-        Figures provided by M. Willers.}
+    \caption{\Acf{he} (left), fanout board (middle) and \texttt{FlashCam} system (right) in the \ac{legend}-200 clean room above the
+        cryostat at \ac{lngs} during commissioning. The \ac{he} is mounted at the cryostat flange
+        containing the buffer boards (small white boards) for all seven channels coming from the CC4. The signals are further transmitted
+        by the grey cable to the fanout board, which splits the input signal into four identical signals in terms of height and shape to be readable by the four
+        \ac{fadc}s of \texttt{FlashCam}. Pictures provided by M. Willers.}
     \label{fig:readout_outside}
 \end{figure}
 \end{document}
