@@ -1,6 +1,78 @@
 \documentclass[../../main/main.tex]{subfiles}
-\graphicspath{{\subfix{./figures/}}}
-\begin{document}
-And now \ac{sm}
+\graphicspath{{\subfix{../../figures/}}, {\subfix{../figures/}}}
 
+\begin{document}
+\ifSubfilesClassLoaded{
+    \selectlanguage{british}
+    \begin{acronym}
+        \input{../../main/acro.tex}
+    \end{acronym}
+    \printbibliography
+    \tableofcontents
+    \newpage
+}{}
+One of the fundamental open questions of modern physics is understanding the baryon asymmetry in the early universe, the origin
+of our matter-dominated universe, which we live in today. A tiny imbalance favored matter over antimatter at some point in time
+close to the big bang enabling the possibility of clustering and star formation. A necessary criterion for baryon asymmetry is
+lepton number violation in a rare process. The neutrinoless double beta ($\neutrinolessdoublebeta$) decay is one of these proposed
+processes, and its discovery would violate the lepton number by two units. Neutrinos are the only particle in the
+\ac{sm} of particle physics which could be their own antiparticle, a so-called Majorana particle which is a
+property connected to the origin of its mass. Neutrinos have been at the forefront of discovery in particle physics for a long
+time, and the study of their properties was a primary driver for the conception of the weak interaction and modern quantum field
+theories. Since the discovery of the neutrino in 1956, our understanding of neutrinos has constantly increased, resulting in the
+more recent observations of neutrino oscillations which state that the neutrinos have mass \cite{Reines1953DetectionFreeNeutrino, Cowan1956DetectionFreeNeutrino, Reines1960DetectionFreeAntineutrino, Fukuda1998EvidenceForOscillation, Ahmad2002DirectEvidenceFor}. \\ The
+$\neutrinolessdoublebeta$ decay is the only way to search for a lepton number violation process in the laboratory and therefore to
+determine if the neutrino is a Majorana particle or not, together with information on the absolute mass scale of the neutrino. In
+general, every element which can perform a double beta ($\doublebeta$) decay could also perform a $\neutrinolessdoublebeta$
+decay in which two neutrons in a nucleus convert into two protons and two electrons without the emission of neutrinos. Moreover,
+the process can shed light on the mass ordering of neutrinos, namely the normal or inverted ordering. In principle, the
+$\neutrinolessdoublebeta$ decay can happen in several isotopes, including $\geisotop$ for which it is possible to build
+large \acf{hpge} detector arrays. In recent years, two major experiments could set new limits on the half-life
+$T_{1/2}^{0\nu}$ for $\neutrinolessdoublebeta$ decay in $\geisotop$ which is the parameter of interest: \\ the
+\acf{gerda} experiment was a $\geisotop$ based $\neutrinolessdoublebeta$ low-background experiment using
+\ac{hpge} detectors located at the \ac{lngs} where the Gran Sasso massif of $\SI{3500}{\meter}$
+water equivalent (m.w.e.) reduced hadronic particles of cosmic ray showers and the muon flux at the experiment site by about six
+orders of magnitude to $\Phi_\mu \approx \SI{1.25}{\muons\per\square\meter\per\hour}$ \cite{Agostini2013ResultsNeutrinolessDouble, 2017BackgroundFreeSearch, Ackermann2013TheGerdaExperiment, Agostini2018UpgradeForPhaseii}. The bare \ac{hpge} detectors were operated in
+\ac{lar} in a $\SI{64}{\cubic\meter}$ large cryostat surrounded by a water vessel containing \ac{pmt}
+as muon veto. The scintillationn light arising from the \ac{lar} was measured by a veto system to reject background
+events \cite{Agostini2018UpgradeForPhaseii}. The final result after Phase II claimed a lower limit on the half-life of $T_{1/2}^{0\nu} > \SI{1.8e26}{\year}\,(90\%\, \mathrm{CL})$
+and a upper limit on the effective neutrino mass of $\effmbb < 79 - \SI{180}{\milli\eV}$ for a total exposure of $\SI{127.2}{\tonne\year}$ at a
+background index of $\mathrm{BI} = 5.2^{+1.6}_{-1.3}\si{\cts\per\kilo\eV\per\kg\per\year}$ being the best background index achieved so far among all $\neutrinolessdoublebeta$ decay
+experiments \cite{Agostini2020FinalResultsGerda}.  \\ The \acf{mjd} experiment was a US-based experiment located at
+\ac{surf} in Lead, South Dakota. It hosted the \ac{hpge} detectors in a vacuum cryostat surrounded by a
+multi-layer shielding structure to reduce backgrounds. The latest result claimed a lower limit on the half-life of
+$T_{1/2}^{0\nu} > \SI{2.7e25}{\year}\,(90\%\, \mathrm{CL})$ and a upper limit on the effective neutrino mass of $\effmbb < 200 - \SI{433}{\milli\eV}$ for a total exposure of
+$\SI{21.3}{\tonne\year}$ at a background index of $\mathrm{BI} = \SI[separate-uncertainty=true]{4.7+-0.8e-3}{\cts\per\kilo\eV\per\kg\per\year}$ \cite{Alvis2019SearchForNeutrinoless}. The \ac{mjd}
+experiment could achieve a final energy resolution of $\SI[separate-uncertainty=true]{2.53+-0.08}{\keV}$ FWHM being the best energy resolution among all
+$\neutrinolessdoublebeta$ decay experiments \cite{Alvis2019SearchForNeutrinoless}. \\ The \acf{legend} combines the best out of
+\ac{mjd} and \ac{gerda} in a new tonne-scale experiment targeting a half-life greater than
+$T_{1/2}^{0\nu} > \SI{e28}{\year}$ which would scan the hole inverted ordering of the neutrinos. \Ac{legend} consists of two
+phases: \ac{legend}-200 is currently built at the \ac{lngs} laboratory using \ac{hpge}
+detectors with total mass up to $\SI{200}{\kg}$ while \ac{legend}-1000 will use up to $\SI{1000}{\kg}$ of
+$\geisotop$ to target a total exposure    of $\SI{10}{\tonne\year}$. This thesis contains several contributions to the
+characterization and testing of readout electronics in \ac{legend}-200 based on two research stays at
+\ac{lngs} during July and October 2021, as well as to the development of novel readout electronics based on
+\acs{asic} technology performed at \ac{tum} and \ac{lbnl}. \\ Apart from this
+introduction, it is structured into four parts:
+\begin{enumerate}
+    \item Chapter \ref{m-cha:neutrino} gives a general overview about neutrino physics in Section \ref{m-sec:neutrino} followed by a
+          detailed discussion of the properties of $\neutrinolessdoublebeta$ decay in Section \ref{m-sec:double_beta}. Afterwards, Section
+          \ref{m-sec:semiconductor_detectors} explains the details of semiconductor detector physics before Section \ref{m-sec:legend_experiment} summarizes the
+          detailed properties and functionalities of \ac{legend} itself.
+    \item Chapter \ref{m-cha:l200} elaborates the characterization measurements for \ac{legend}-200 performed during two
+          research stays at \ac{lngs} in summer and autumn 2021. After a general introduction to signal readout electronics in
+          Section \ref{m-sec:signal_readout_hpge}, the properties of electronic noise in such circuits is discussed in Section
+          \ref{m-sec:electronic_noise}. Following, the signal readout architecture in \ac{legend}-200 is presented and main components
+          are explained in Section \ref{m-sec:signal_readout_l200}.  Section \ref{m-sec:full_chain_tests} then describes the detailed results of the
+          integration tests and the commissioning of the electronics at \ac{lngs}.
+    \item Chapter \ref{m-cha:l1000} presents the development and characterization of a novel \acs{asic} based
+          \ac{csa} recently developed by \acs{lbnl}. Section \ref{m-sec:csa-l1000} gives an introduction to the
+          signal redaout electronics for \ac{legend}-1000 and their goals. Following, Section \ref{m-sec:lbnl-asic} presents
+          the main results of the characterization measurements of the chip. Since the unique properties of the output signals of the chip
+          can cause problems in the \ac{legend} abnalysis routines, Section \ref{m-sec:second-stage} presents a possible solution
+          for an extension of the layout by a second stage circuit on chip by a proof-of-concept study to encompass signal integrity
+    \item Chapter \ref{m-cha:conclusion} closes the thesis with a conclusion and a outlook to the obtained results.
+\end{enumerate}
+In addition, a bibliography of all cited references ordered after their time of appearance is shown in the Appendix
+\ref{m-app:bib} together with additional figures in Appendix \ref{m-app:fig}.
 \end{document}

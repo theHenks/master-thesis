@@ -9,10 +9,11 @@
 \NeedsTeXFormat{LaTeX2e}[1995/12/01]
 \ProvidesClass{tumphthesis}[2018/08/24 LaTeX2e TUM PH Thesis layout]
 % Basisklasse: KOMA-Buch (scrbook)
-\PassOptionsToPackage{headinclude=true,footinclude=false}{typearea}
+% \PassOptionsToPackage{headinclude=true,footinclude=false}{typearea}
 \LoadClass[version=last,%
 	headinclude=true%
 	,footinclude=false%
+	% ,footinclude=true%
 	,fontsize=12pt%
 	,twocolumn=false%
 	,twoside=false%
@@ -232,9 +233,11 @@ labelformat=brace, position=bottom]{subcaption}
 % Mit dem Paket siunitx lassen sich einheitenbehaftete Größen auf einfache Weise 
 % korrekt setzen.
 \if@loadsiunitx
-	\PassOptionsToPackage{locale=DE,per-mode=symbol-or-fraction,load-configurations={binary,abbreviations}}{siunitx}
+	\PassOptionsToPackage{locale=US,per-mode=symbol-or-fraction,load-configurations={binary,abbreviations}}{siunitx}
 	\RequirePackage{siunitx}[2010/07/09]
+	% \RequirePackage{siunitx}
 	% \sisetup{math-micro=\text{µ},text-micro=µ}
+	\DeclareSIPrefix\micro{\text{\textmu}}{-3}
 	\DeclareSIUnit\eVperc{\eV\per\square\c}
 	\DeclareSIUnit\c{\text{\ensuremath{c}}}
 	\DeclareSIUnit\kev{\kilo\eV}
@@ -245,6 +248,7 @@ labelformat=brace, position=bottom]{subcaption}
 	\DeclareSIUnit\muons{muons}
 	\DeclareSIUnit\cts{cts}
 	\DeclareSIUnit\fwhm{FWHM}
+	\DeclareSIUnit\adc{ADC}
 	\DeclareSIUnit\ppm{ppm}
 	\DeclareSIUnit\samples{S}
 	\DeclareSIUnit\eminus{\text{\ensuremath{e^-}}}
@@ -337,6 +341,8 @@ labelformat=brace, position=bottom]{subcaption}
 \if@noloadhyperref
 	\RequirePackage{url}
 \else
+	\usepackage{fnpct}
+	\PassOptionsToPackage{hyperfootnotes=false}{hyperref}
 	\RequirePackage{hyperref}
 \fi
 \g@addto@macro\UrlBreaks{

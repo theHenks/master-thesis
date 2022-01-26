@@ -29,6 +29,9 @@
 
 % emergency stretch warnings
 \emergencystretch=1em
+\deffootnote[1em]{1em}{1em}{%
+   \textsuperscript{\thefootnotemark}%
+}
 
 
 % Die Metadaten der Abschlussarbeit (Bachelor oder Master) werden auf dem 
@@ -39,7 +42,7 @@
 \author{Florian Henkes}
 \date{1st December 2021}
 \cooperators{Max Planck Institute for Physics}
-\dedication{Missing}
+% \dedication{Missing}
 
 
 % Auf der Rückseite des Deckblatts können Themensteller, Zweitgutachter 
@@ -64,7 +67,7 @@
 \selectlanguage{british}
 \frontmatter
 \maketitle
-\makestatement
+% \makestatement
 \tableofcontents
 \listoffigures
 \listoftables
@@ -75,19 +78,19 @@
 
 \mainmatter
 
-\chapter{Introduction}
+\chapter{Introduction} \label{cha:introduction}
 \subfile{../chapter/1-introduction/introduction}
 
-\chapter{Neutrino Physics}
+\chapter{Preface} \label{cha:neutrino}
 \subfile{../chapter/2-neutrino_physics/neutrino}
 
-\chapter{Characterization of Signal Readout Electronics for LEGEND-200}
+\chapter{Characterization of Signal Readout Electronics for LEGEND-200} \label{cha:l200}
 \subfile{../chapter/3-legend200/legend200}
 
-\chapter{Development of Signal Readout Electronics for LEGEND-1000}
+\chapter{Development of Signal Readout Electronics for LEGEND-1000} \label{cha:l1000}
 \subfile{../chapter/4-legend1000/legend1000}
 
-\chapter{Conclusion and Outlook}
+\chapter{Conclusion and Outlook} \label{cha:conclusion}
 \subfile{../chapter/5-conclusion/conclusion}
 
 \begin{appendices}
@@ -97,9 +100,10 @@
     %\addcontentsline{toc}{chapter}{Appendix}
 
     \printbibliography
+    \label{m-app:bib}
 
     \cleardoublepage
-    \chapter{Figures}
+    \chapter{Figures} \label{m-app:fig}
     \begin{figure}
         \centering
         \includegraphics[width=\textwidth]{PH.pdf}

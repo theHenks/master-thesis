@@ -5,12 +5,89 @@
 
 \begin{document}
 \ifSubfilesClassLoaded{
+    \selectlanguage{british}
     \begin{acronym}
         \input{../../main/acro.tex}
     \end{acronym}
     \printbibliography
+    \tableofcontents
+    \newpage
 }{}
-\textbf{Hello world!}
-This is the abstract. Why not test \ac{sm} \cite{pdg}
+The \acf{legend} is a tonne-scale experimental program to search for
+neutrinoless double beta ($\neutrinolessdoublebeta$) decay in the isotope
+$\geisotop$ with \ac{hpge} detectors operated in
+\ac{lar}. The experiment aims to reach signal discovery potential
+at half lifes greater than $T_{1/2}^{0\nu} > \SI{e28}{\year}$ which corresponds to effective
+neutrino masses of $< \SI{20}{\milli\eV}$ and would fully cover the inverted
+ordering of neutrinos. The experiment employs a two-staged approach with
+\ac{legend}-200 being the first phase located at the
+\ac{lngs} with up to $\SI{200}{\kg}$ of $\geisotop$
+and \ac{legend}-1000 the second phase with up to
+$\SI{1000}{\kg}$ and targeted total exposure of $\SI{10}{\tonne\year}$. \\
+One of the major challenges for low-background experiments with
+\ac{hpge} detectors is sensitive and reliable readout electronics
+which encompasses a compromise between low electronic noise for best energy
+resolution and low background contribution. \\ Regarding
+\ac{legend}-200, the signal readout electronics has been
+investigated in two research stays at the \ac{lngs} during summer
+and autumn of 2021.   The measurements % Concerning \ac{legend}-200, several measurement campaigns for
+performed in this thesis demonstrate the % summer and autumn 2021. % component testing of th readout electronic have been performed during the
+functionality of key components such as the \ac{csa} and present
+optimizations of the signal readout chain with respect to signal  integrity and
+pulse shape as well as electronic noise present in the setup. In addition, the
+first detectors operated in \ac{legend}-200 have been commissioned
+and their data analyzed with particular focus on the electronic performance. \\
+ For \ac{legend}-1000, the readout electronic baseline design aims
+for a newly developed \ac{csa} based on \acs{cmos}
+technology. In this thesis,  the performance of a new \acs{asic}
+chip developed by \ac{lbnl} is investigated. The chip integrates
+the two stages of current \ac{legend} \ac{csa} designs
+into a single low-mass chip to achieve excellent noise performance. The
+\acs{asic} improves a number of open issues from previous
+\acs{asic} implementations such as reduced number of supply lines,
+compatibility with higher detector capacities and differential signal ouput. A
+main result of this thesis is a detailed understanding of the waveform output
+which shows improper behavior in the decay tail leading to non-linearities in
+the output performance. A detailed analysis of these output waveforms
+demonstrates that the decay tail is not suitable for the applications of
+standard analysis routines used in \ac{legend} and that changes in
+the \acs{asic} design are likely required. To this end, a possible
+extension of the current chip design is suggested and examined in a
+proof-of-concept study via simulations where the results show that a second
+stage in the circuit can potentially remove the non-linearities resulting in
+clean and reliable output waveforms.
+
+% During the integration and commissioning of \ac{legend}-200
+% currently undergoing in a laboratory at \ac{lngs}, a constant
+% evaluation of the electronic performance in the final setup is important why
+% the thesis presents several measurement campaigns for different component tests
+% during the summer and autumn 2021. Here, the functionality of key components
+% such as the \ac{csa} which operate for the first time in the
+% final configuration is presented by stability measurements. Furthermore, an
+% optimization for the readout electronics to enable higher signal integrity was
+% found and electronic noise measurement could show up noise sources and their
+% reduction. Finally, a detailed analysis of the first detector test in
+% \ac{legend}-200  which consisted of a $\SI{3}{\hour}$
+% calibration measurement in the cryostat was performed, which resulted in the
+% first performance characterization of the newly developed setup. \\ The
+% baseline design of \ac{legend}-1000 aims for a newly developed
+% \ac{csa} based on \acs{cmos} technology. By
+% integrating the two stages of current \ac{csa} designs into a
+% single low-mass chip, it would be possible to achieve ultimate noise
+% performances. Here, the thesis presents the detailed analysis of a new
+% \ac{legend}-1000 \ac{csa} \acs{asic} chip
+% developed by \ac{lbnl}. Several measurements investigated the
+% performance of the chip in three test stands at TUM. It is presented that the
+% chip could tackle some open issues from previous \acs{asic}
+% developments and has very good performance in terms of linearity and rise time.
+% However, the output waveform show improper behavior in the decay tail leading
+% to non-linearities coming from the \acs{mosfet} devices inside the
+% chip. Here, the thesis presents a detailed analysis of these output waveforms
+% and worked out that the current decay tail is not suitable for the applications
+% of standard analysis routines used in \ac{legend}. Therefore, a
+% possible extension of the current chip design is presented in a
+% proof-of-concept study via simulations where it is illustrated that a second
+% stage in the circuit can potentially remove the non-linearities resulting in
+% clean and reliable output waveforms.
 
 \end{document}

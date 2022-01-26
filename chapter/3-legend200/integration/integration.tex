@@ -13,66 +13,76 @@
     \newpage
 }{}
 The course of this thesis inlcuded a research stay in july 2021 at \ac{lngs} in which a integration testing of the
-\ac{legend}-200 electronics was performed. At \ac{lngs}, a small setup for integration testing was available including:
+\ac{legend}-200 electronics was performed. At \ac{lngs}, a small setup for integration testing was
+available including:
 \begin{itemize}
     \item 9 production CC4 in the finalized design
     \item One 7 channel \acl{he} system consisting of a single head card and a single fanout board.
-    \item Several \ac{dfe} in a \ac{pcb} version with a feedback capacity of $C_f = \SI{400}{\femto\farad}$, feedback resistor of
-          $R_f = \SI{1}{\giga\ohm}$, a pulser capactiance of $C_P = \SI{100}{\femto\farad}$ and commercial BF862 \ac{jfet}. The \ac{dfe} was used
-          instead a \ac{lmfe} in the first stage for fast electronics testing with a pulser because the \ac{lmfe} as extermely
-          sensitive component of high radiopurity is not suitbale for fast and intensive testing of different readout chain configurations due to its difficult
-          handling and the sensitive cabeling already attached  to every finished \ac{lmfe}. Figure \ref{fig:dummy_frontend} shows 7
-          \ac{dfe} connected to a CC4 at the Kapton flat band hanging out of the \ac{legend}-200 lock.  Since the BF862 has different
-          behaviour than the MX11 \ac{jfet} of the \ac{lmfe} and the feedback resistor is in the value range of the
-          \ac{lmfe} one at cryogenic temperatures, the output of the readout chain behaves as with a real \ac{lmfe}.
-    \item Two connector boards with SMA adapters which allow to inject pulses directly into the long Kapton flat band cable and into the head card itself
-          without the need of using the pulser line on the head card itself (c.f. ). In \ac{legend}-200, the fanout board contains a differential
-          pulser input which is feed trough the head card over a separate pulser line in the CC4 and \ac{lmfe} which can be bypassed with the
-          connector board to see the circuit response without influence of the pulser line itself.
+    \item Several \ac{dfe} in a \ac{pcb} version with a feedback capacity of $C_f = \SI{400}{\femto\farad}$, feedback
+          resistor of $R_f = \SI{1}{\giga\ohm}$, a pulser capactiance of $C_P = \SI{100}{\femto\farad}$ and commercial BF862 \ac{jfet}. The
+          \ac{dfe} was used instead a \ac{lmfe} in the first stage for fast electronics testing with a pulser
+          because the \ac{lmfe} as extermely sensitive component of high radiopurity is not suitbale for fast and intensive
+          testing of different readout chain configurations due to its difficult handling and the sensitive cabeling already attached  to
+          every finished \ac{lmfe}. Figure \ref{fig:dummy_frontend} shows 7 \ac{dfe} connected to a CC4 at the
+          Kapton flat band hanging out of the \ac{legend}-200 lock.  Since the BF862 has different behaviour than the MX11
+          \ac{jfet} of the \ac{lmfe} and the feedback resistor is in the value range of the
+          \ac{lmfe} one at cryogenic temperatures, the output of the readout chain behaves as with a real
+          \ac{lmfe}.
+    \item Two connector boards with SMA adapters which allow to inject pulses directly into the long Kapton flat band cable and into the
+          head card itself without the need of using the pulser line on the head card itself (c.f. ). In \ac{legend}-200, the
+          fanout board contains a differential pulser input which is feed trough the head card over a separate pulser line in the CC4 and
+          \ac{lmfe} which can be bypassed with the connector board to see the circuit response without influence of the pulser
+          line itself.
     \item A arbitrary waveform generator (Keysight 333600A Series) to inject differential pulser signals into the circuits.
     \item Several power supplies (Keithley 2220-30-1 Dual Channel DC) to generate supply voltages for the head card and the fanout board.
-    \item A small \texttt{FlashCam} system consisting of 12 channels for data taking togehter with a small data aquisition server which was used to
-          analyze the data offline using \textsc{python}.
+    \item A small \texttt{FlashCam} system consisting of 12 channels for data taking togehter with a small data aquisition server
+          which was used to analyze the data offline using \textsc{python}.
 \end{itemize}
 \begin{figure}
     \centering
     \includegraphics[width=0.6\textwidth]{3-legend200/integration/dummy_frontend.jpg}
-    \caption{7 \Acf{dfe} connected to a CC4 board at the end of a Kapton flat band cable in the \ac{legend}-200 clean room at
-        \ac{lngs}. The \ac{dfe} consists of a feedback capacity of $C_f = \SI{400}{\femto\farad}$, feedback resistor of $R_f = \SI{1}{\giga\ohm}$, a pulser capactiance of $C_P = \SI{100}{\femto\farad}$ and commercial BF862 \ac{jfet} and can be used for fast pulser testing. }
+    \caption{7 \Acf{dfe} connected to a CC4 board at the end of a Kapton flat band cable in the \ac{legend}-200 clean
+        room at \ac{lngs}. The \ac{dfe} consists of a feedback capacity of
+        $C_f = \SI{400}{\femto\farad}$, feedback resistor of $R_f = \SI{1}{\giga\ohm}$, a pulser capactiance of $C_P = \SI{100}{\femto\farad}$ and commercial BF862 \ac{jfet} and can be used for fast pulser
+        testing. }
     \label{fig:dummy_frontend}
 \end{figure}
 \begin{figure}
     \centering
     \includegraphics[width=0.6\textwidth]{3-legend200/integration/connector_board.jpg}
-    \caption{Connector board connected to the long Kapton flat band cable in the open lock at the \ac{lngs} clean room. With the help of the
-        connector board, it was possible to directly inject pulses into the readout chain by avoiding the use of the pulser line of the head card itself.}
+    \caption{Connector board connected to the long Kapton flat band cable in the open lock at the \ac{lngs} clean room. With the
+        help of the connector board, it was possible to directly inject pulses into the readout chain by avoiding the use of the pulser line of the head card itself.}
     \label{fig:connector_board}
 \end{figure}
-With the help of this test setup, the hole readout chain with all newly developed components could be intensively tested for the first time in their
-final position in the \ac{legend}-200 clean room at \ac{lngs}. Here, the lock system was open so that it was possible to use
-the original long Kapton flat band cable which will later connect the detector channels in the \ac{lar} cryostat and the final flange
-connection on top of the lock system. A picture of the open lock with the cable coming out can be found in Figure \ref{fig:open_lock}.
+With the help of this test setup, the hole readout chain with all newly developed components could be intensively tested for the
+first time in their final position in the \ac{legend}-200 clean room at \ac{lngs}. Here, the lock system
+was open so that it was possible to use the original long Kapton flat band cable which will later connect the detector channels
+in the \ac{lar} cryostat and the final flange connection on top of the lock system. A picture of the open lock
+with the cable coming out can be found in Figure \ref{fig:open_lock}.
 \begin{figure}
     \centering
     \includegraphics[width=0.5\textwidth]{3-legend200/integration/open_lock.jpg}
-    \caption{The glove box with the open lock and the signal cables in the \ac{legend}-200 clean room at \ac{lngs}. Since the gate valve
-        to the cryostat was closed, it was possible to directly access the cable which is connected to the head card flange on top of the glove box. }
+    \caption{The glove box with the open lock and the signal cables in the \ac{legend}-200 clean room at \ac{lngs}.
+        Since the gate valve to the cryostat was closed, it was possible to directly access the cable which is connected to the head card flange on top of the glove box. }
     \label{fig:open_lock}
 \end{figure}
 
 \subsubsection{Buffer card testing}
-The buffer card is a subcard of the head card and provides the buffer termination for the incoming signals as well as the output impedance for the
-signals transfered from the head card  at the cryostat flange to the fanout board. Each head card can handle 7 channels so that 7 individual buffer
-boards are placed on each head card. A picture of a the buffer boards is shon in Figure \ref{m-fig:headcard}. The inital design of these cards
-consisted of two different types which have been connected two the individual channels of the head card according to Table \ref{tab:buffer_channels}
-with the two types referred to as high and low impedance according to the table.
+The buffer card is a subcard of the head card and provides the buffer termination for the incoming signals as well as the output
+impedance for the signals transfered from the head card  at the cryostat flange to the fanout board. Each head card can handle 7
+channels so that 7 individual buffer boards are placed on each head card. A picture of a the buffer boards is shon in Figure
+\ref{m-fig:headcard}. The inital design of these cards consisted of two different types which have been connected two the
+individual channels of the head card according to Table \ref{tab:buffer_channels} with the two types referred to as high and low
+impedance according to the table.
 \begin{table}
+    \addtolength{\leftskip} {-1cm} % increase (absolute) value if needed
+    % \addtolength{\rightskip}{-1cm}
     \caption{Channel mapping of the two different buffer board versions tested in the setup.}
     \label{tab:buffer_channels}
-    \begin{tabular}{l|cc}
-        \textbf{Channel}         & \textbf{input impedance} $Z_{in}$ & \textbf{output impedance} $Z_{out}$ \\ \hline
-        CH1/CH2/CH3    ("low")   & $\SI{50}{\ohm}$                   & $\SI{3.5}{\ohm}$                    \\
-        CH4/CH5/CH6/CH7 ("high") & $\SI{420}{\ohm}$                  & $\SI{50}{\ohm}$
+    \begin{tabular}{ll|cc}
+        \textbf{Channel} &          & \textbf{input impedance} $Z_{in}$ & \textbf{output impedance} $Z_{out}$ \\ \hline
+        CH1/CH2/CH3      & ("low")  & $\SI{50}{\ohm}$                   & $\SI{3.5}{\ohm}$                    \\
+        CH4/CH5/CH6/CH7  & ("high") & $\SI{420}{\ohm}$                  & $\SI{50}{\ohm}$
     \end{tabular}
 \end{table}
 \begin{figure}
@@ -90,14 +100,15 @@ with the two types referred to as high and low impedance according to the table.
         \caption{Zoom on leading edge}
         \label{fig:he_response_zoom}
     \end{subfigure}
-    \caption{Response of the head electronic for square wave pulse injected into the long Kapton flat band cable for the channel mapping with different buffer
-        board configurations according to Table \ref{tab:buffer_channels}. The injected pulse was a $\SI{1}{\volt}$ differential signal with
-        $\SI{10}{\nano\second}$ leading edge where 1000 waveforms have been averaged to generate cleaner signals.}
+    \caption{Response of the head electronic for square wave pulse injected into the long Kapton flat band cable for the channel mapping with
+        different buffer board configurations according to Table \ref{tab:buffer_channels}. The injected pulse was a $\SI{1}{\volt}$
+        differential signal with $\SI{10}{\nano\second}$ leading edge where 1000 waveforms have been averaged to generate cleaner signals.}
     \label{fig:he_response}
 \end{figure}
-Figure \ref{fig:he_response} shows the response of these two buffer card types for a square wave pulse injected into the head card using the long
-Kapton flat band cable in the lock with the connector board. As expected, the two board types have different gain and therefore differ in the height.
-However, the zoom on the leading edge (c.f. Figure \ref{fig:he_response_zoom}) shows that the response at leading edge differs.
+Figure \ref{fig:he_response} shows the response of these two buffer card types for a square wave pulse injected into the head
+card using the long Kapton flat band cable in the lock with the connector board. As expected, the two board types have different
+gain and therefore differ in the height. However, the zoom on the leading edge (c.f. Figure \ref{fig:he_response_zoom}) shows that
+the response at leading edge differs.
 \begin{figure}
     \centering
     \begin{subfigure}[b]{0.45\textwidth}
@@ -113,50 +124,93 @@ However, the zoom on the leading edge (c.f. Figure \ref{fig:he_response_zoom}) s
         \caption{Zoom on end of rise}
         \label{fig:head_electronic_rise_time_zoom}
     \end{subfigure}
-    \caption{Rise Times of the head electronic for square wave pulse injected into the long Kapton flat band cable for a low {CH1} and high
-        (CH4) impedance channel (c.f. Table \ref{tab:buffer_channels}). The injected pulse was a $\SI{1}{\volt}$ differential signal with
-        $\SI{10}{\nano\second}$ leading edge where 1000 waveforms have been averaged to generate cleaner signals. Rise 90\% corresponds to the rise time from
-        10\% to 90\% maximum amplitude where rise 99\% is the rise time from 10\% to 99\%.}
+    \caption{Rise Times of the head electronic for square wave pulse injected into the long Kapton flat band cable for a
+        low {CH1} and high (CH4) impedance channel (c.f. Table \ref{tab:buffer_channels}). The injected pulse was a
+        $\SI{1}{\volt}$ differential signal with $\SI{10}{\nano\second}$ leading edge where 1000 waveforms have been averaged to
+        generate cleaner signals. Rise 90\% corresponds to the rise time from 10\% to 90\% maximum amplitude where rise 99\% is the rise
+        time from 10\% to 99\%.}
     \label{fig:head_electronic_rise_time}
 \end{figure}
-Figure \ref{fig:head_electronic_rise_time} shows the rise times for channel 1 and channel 2 as examples of the two configuration. The zoom at the end of the rise
-(c.f. Figure \ref{fig:head_electronic_rise_time_zoom}) shows that the rise time from 10\% to 90\% maximum signal amplitude (RT90) for the low impedance configuration
-in channel 1 ($\SI{48}{\nano\second}$) was much shorter than for the high impedance configuration in channel 4 ($\SI{112}{\nano\second}$). However, the
-low impedance signal tends to take much more time to rise to its maximum amplitude with a rise time from 10\% to 99\% maximum signal amplitude (RT99)
-$\SI{1088}{\nano\second}$ compared to $\SI{192}{\nano\second}$ for the high impedance configuration. \\
+Figure \ref{fig:head_electronic_rise_time} shows the rise times for channel 1 and channel 2 as examples of the two configuration. The zoom at
+the end of the rise (c.f. Figure \ref{fig:head_electronic_rise_time_zoom}) shows that the rise time from 10\% to 90\% maximum signal amplitude
+(RT90) for the low impedance configuration in channel 1 ($\SI{48}{\nano\second}$) was much shorter than for the high impedance
+configuration in channel 4 ($\SI{112}{\nano\second}$). However, the low impedance signal tends to take much more time to rise to
+its maximum amplitude with a rise time from 90\% to 99\% maximum signal amplitude (RT99) $\SI{1088}{\nano\second}$ compared to
+$\SI{192}{\nano\second}$ for the high impedance configuration. \\
 
-By changing the output impedance taking all other possible influences into account, it could be shown that this behaviour depends only of the ouput
-impedance. Figures of these comparisons can be found in the Appendix. To further analyze the features of the output impedance and investigate its
-influence on the rise time, the buffer board of channel 1 was modified so that different output impedance values could be tested.
+By changing the output impedance taking all other possible influences into account, it could be shown that this behaviour depends
+only of the ouput impedance. Figures of these comparisons can be found in the Appendix. To further analyze the features of the
+output impedance and investigate its influence on the rise time, the buffer board of channel 1 was modified so that different
+output impedance values could be tested.
 \begin{figure}
     \centering
     \includegraphics[width=\textwidth]{3-legend200/integration/buffer/SquareIntoHE_Buffers_WVF_DiffSig_10ns.pdf}
-    \caption{Response of the head electronic for square wave pulses injected into the long Kapton flat band cable for the channel mapping with channel 1 buffer
-        board modified to four different output impedance configurations. The left plot shows the raw signal for 1000 waveforms averaged while the middle
-        plot shows normalized waveforms with their correspond rise time values for RT90 and RT99. The right plot is zoomed on the leading edge.}
+    \caption{Response of the head electronic for square wave pulses injected into the long Kapton flat band cable for the channel mapping with
+        channel 1 buffer board modified to four different output impedance configurations. The left plot shows the raw signal for 1000
+        waveforms averaged while the middle plot shows normalized waveforms with their correspond rise time values for RT90 and RT99. The
+        right plot is zoomed on the leading edge.}
     \label{fig:buffer_differences}
 \end{figure}
-Figure \ref{fig:buffer_differences} shows the resulting reponse for four different output impedance configurations. The output impedance with
-$Z_{out} = \SI{50}{\ohm}$ shows the cleanest signals without any ringing. To better understand the differences between the four measurements, Figure
-\ref{fig:buffer_histogram} shows distributions of the rise times for RT90 and RT99 for the 1000 aquired waveforms for each configuration after
-interpolation the leading edge.
+Figure \ref{fig:buffer_differences} shows the resulting reponse for four different output impedance configurations. The output
+impedance with $Z_{out} = \SI{50}{\ohm}$ shows the cleanest signals without any ringing. To better understand the differences
+between the four measurements, Figure \ref{fig:buffer_histogram} shows distributions of the rise times for RT90 and RT99 for the
+1000 aquired waveforms for each configuration after interpolation the leading edge.
 \begin{figure}
     \centering
     \includegraphics[width=\textwidth]{3-legend200/integration/buffer/SquareIntoHE_BuffersHisto_WVF_DiffSig_10ns.pdf}
-    \caption{Rise time distribution for 1000 square wave pulses injected into the long Kapton flat band cable for the channel mapping with channel 1 buffer board
-        modified to four different output impedance configurations. The yellow distributions correspond to the RT90 values while the blue ones to the rise
-        time from 90\% to 99\% maximum signal amplitude. All waveforms have been interpolated at the leading edge to increase rise time extraction effiency.}
+    \caption{Rise time distribution for 1000 square wave pulses injected into the long Kapton flat band cable for the channel mapping with
+        channel 1 buffer board modified to four different output impedance configurations. The yellow distributions correspond to the
+        RT90 values while the blue ones to the rise time from 90\% to 99\% maximum signal amplitude. All waveforms have been interpolated
+        at the leading edge to increase rise time extraction effiency.}
     \label{fig:buffer_histogram}
 \end{figure}
-The Figure illustrates that the $Z_{out} = \SI{50}{\ohm}$ has by far the lowest rise times with very sharp distributions not only for RT90, but also for
-RT99. Moreover, the very low values for RT99 compared to the other states the signal inegrity already seen in the response plot in Figure
-\ref{fig:buffer_differences}. Summarizing, the measurements could prove that a output impedance with $Z_{out} = \SI{50}{\ohm}$ shows fastest rise times of
-$\mathrm{RT90} = \SI{54.1}{\nano\second}$ ($\mathrm{RT99} = \SI{759.1}{\nano\second}$ and highest signal integrity.
+The Figure illustrates that the $Z_{out} = \SI{50}{\ohm}$ has by far the lowest rise times with very sharp distributions not only
+for RT90, but also for RT99. Moreover, the very low values for RT99 compared to the other states the signal inegrity already seen
+in the response plot in Figure \ref{fig:buffer_differences}. Summarizing, the measurements could prove that a output impedance with
+$Z_{out} = \SI{50}{\ohm}$ shows fastest rise times of $\mathrm{RT90} = \SI{54.1}{\nano\second}$ ($\mathrm{RT99} = \SI{759.1}{\nano\second}$) and highest signal integrity.
 
 \subsubsection{CC4 testing}
-To check the signal integrity and the correct function of the CC4, 6 prodcution CC4 have been tested by injecting pulses into pulser input of the
-head electronic trough the long Kapton flat band cable to each CC4 which is connected with 7 dummy front ends at each channel.
-% \subsubsection{Cable testing}
-
-% \subsubsection{Stability testing}
+To check the signal integrity and the correct function of the CC4, 6 prodcution CC4 have been tested by injecting pulses into the
+pulser input of the head electronics via the long Kapton flat band cable to each CC4 which are connected with 7
+\ac{dfe} at each channel. Six different CC4s have been tested separated by their type of connector to the Kapton
+flat band cable (reverse or straight) and the production number. 1000 waveforms have been aquired with \texttt{FlashCam}
+for all 7 channel. Figure \ref{fig:cc4_rise} shows the resulting waveform output of all 7 channels at the rising edge where
+the 1000 waveforms have been averaged for plotting. The full waveform decay can be found in Figure \ref{fig:cc4_full}.
+\begin{figure}
+    \centering
+    \includegraphics[width=\textwidth]{3-legend200/integration/cc4/CC4_risingEdge.pdf}
+    \caption{Averaged output waveforms of all six tested CC4s at the rising edge. A square wave was injected into the pulser input of the head
+        electronics and 1000 waveforms have been aquired with \texttt{FlashCam}. The rise times are calcualted individually for each
+        waveforms and averaged.}
+    \label{fig:cc4_rise}
+\end{figure}
+\begin{figure}
+    \centering
+    \includegraphics[width=\textwidth]{3-legend200/integration/cc4/CC4_fullWVF.pdf}
+    \caption{Averaged full output waveforms of all six tested CC4s. A square wave was injected into the pulser input of the head electronics
+        and 1000 waveforms have been aquired with \texttt{FlashCam}.}
+    \label{fig:cc4_full}
+\end{figure}
+In all channels, the reverse CC4 1 shows a distortion in the rising edge which leads to higher rise time. Furthermore, straight
+CC4 number 2 has a delayed start point of the rising edge in all channels and features a over shoot in CH4 which also results in
+a faster rise time. The reverse CC4 2 and 3  have almost similar properties in the rising edge in all channels with slightly
+faster rise times of $\sim \SI{8}{\ns}$ for reverse CC4 2 and reverse CC4 3 showing a slight distortion in CH3. However, they
+feature lower amlitudes in CH3 and CH5 due to a missing signal of one of the differential signal lines. The reverse CC4 2 and 3
+show almost identical response in all channel and similar rise times with slightly faster rise times of $\sim \SI{5}{\ns}$
+for straight CC4 2. This rise times corresponds with the rise times of reverse CC4 1 which also features a missing signal of one
+of the differential signal lines in CH4. Overall, the CC4 performance is good and no major issues could be identified. The
+distortions as well as the missing signals could be arised due to bad connected cables. If the problem has reasons due to bad
+performance of the CC4, a further study with multiple detectors and multiple CC4 could identify them. \\ To further investigate
+the performance, Figure \ref{fig:cc4_decaytimes} shows the distributions of the decay times among all channels.
+\begin{figure}
+    \centering
+    \includegraphics[width=\textwidth]{3-legend200/integration/cc4/CC4_decay.pdf}
+    \caption{Decay Times of all six tested CC4s for all seven channels. A square wave was injected into the pulser input of the head
+        electronics and 1000 waveforms have been aquired with \texttt{FlashCam}. Following, a offline analysis extracted the decay times by a exponential fit to the decay tail,}
+    \label{fig:cc4_decaytimes}
+\end{figure}
+At first look, the figure illustrates sharp and clean decay time distributions in all channels for all CC4 with values in the
+range of $\sim \SI{500}{\micro\second}$ which is expected for the values of the \ac{dfe}. Moreover, the relative
+difference in the decay time between the CC4s stays the same among the channels. Summarizing, this indicates that no major
+problems have been identified for the CC4s.
 \end{document}
