@@ -1,6 +1,12 @@
 # ignore local latexindent.pl settings
 .localSettings.yaml
 
+# unsorted shit
+unsorted
+
+# power point tmps
+~$*
+
 # igrnore VSCODE auxiliary files
 .vscode 
 
