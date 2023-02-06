@@ -633,7 +633,7 @@ labelformat=brace, position=bottom]{subcaption}
 			\@lowertitleback
 		\end{minipage}
 		\fi
-		\makestatement
+		% \makestatement
 		\if@twoside\next@tpage
 		\next@tpage\null\vfill
 		\ifx\@dedication\@empty \else

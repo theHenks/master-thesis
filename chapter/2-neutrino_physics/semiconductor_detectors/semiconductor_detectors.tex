@@ -9,7 +9,7 @@
     \end{acronym}
     \printbibliography
 }{}
-\subsection{Detector basics}
+\section{Detector basics}
 To describe detector physics, it is crucial to understand the physics of the underlying material and their properties, in the
 case of LEGEND especially germanium. Germanium is a solid crystal as well as a direct semiconductor and is widely used for the
 spectroscopic detection of ionizing radiation. Starting from the physical fundamentals, a solid can be described by its
@@ -139,7 +139,7 @@ detector, the detector is called fully depleted if no free charge carrier are le
 \textit{depletion voltage} where the detector acts electrically as a capactitor with capacitance $C_D$ as soon as
 the \textit{depletion voltage} is reached.
 
-\subsection{High-purity germanium detectors}
+\section{High-purity germanium detectors}
 In the typical way of detector production which is also used for \acs{legend}, germanium detectors are made of a
 single crystal of p-type material. The p$^+$ contact or signal readout contact is formed by boron implantation
 with a thickness of around $\SI{100}{\nano\meter}$ to  build up a p-type junction. The n$^+$ contact to form the
@@ -148,7 +148,7 @@ $1-\SI{2}{\milli\meter}$. To achieve then an \textit{active region} of $\mathcal
 be of $\mathcal{O}(\SI{e10}{\atoms\per\cubic\centi\meter})$ with a \textit{reverse bias voltage} of $\order{\mathrm{kV}}$. Germanium detectors with such low impurity
 concentrations are called \ac{hpge} detectors.
 
-\subsubsection{Signal formation and weighting potential}
+\subsection{Signal formation and weighting potential}
 With a positive \ac{hv} applied to the $\mathrm{n}^+$ contact, the detector bulk can be fully depleted.
 If a particle now enters the detector bulk, electron-hole pairs are created along the trajectory, and the signal formation
 process starts: since the electrons and holes are moving towards their electrodes, they induce mirror charges up to the point
@@ -176,7 +176,7 @@ The so produced signals are typically very small and need to be amplified with a
 the $\mathrm{p}^+$ contact is converted  into a voltage signal and amplified. The detailed functionalities of
 \ac{csa}s is explained in the Section \ref{m-sec:signal_readout_hpge}. \\
 
-\subsubsection{Detector geometries}
+\subsection{Detector geometries}
 In the \acs{legend} experiments, three types of detector geometries are used which are explained in this section.
 These detector types are shown in Figure  \ref{fig:geometries} together with their simulated weighting potential and the drift
 paths of some events in the bulk.
@@ -236,11 +236,11 @@ paths of some events in the bulk.
           self-repulsion of the charge cloud have to be taken into account \cite{Comellato2021ChargeCarrierCollective}.
 \end{itemize}
 
-\subsection{Interaction of particles with matter}
+\section{Interaction of particles with matter}
 A key factor in the understanding of radiation detectors is the interaction of particles with matter. In the following section,
 these fundamentals are explained ordered according to the type of the incoming particle.
 
-\subsubsection{Charged particles}
+\subsection{Charged particles}
 Heavy charged particles with masses $\gtrsim \SI{1}{\giga\eV}$ interact via electromagnetic force in inelastic collisions  with the
 shell electrons of the atoms while they are traverse through matter, leaving ions behind \cite{knoll2010radiation}. The Bethe-Bloch
 formula describes the average energy loss $\d E$ per unit path length $\d x$ for a single charged
@@ -291,7 +291,7 @@ average path length in germanium and \ac{lar} is up to $\order{\mathrm{mm}}$. \\
 same as electrons and only differ if their are almost at rest at $E_{e^+} \lesssim \SI{10}{\kilo\eV}$ where they can annihilate with another
 electron from the absorber material under the production of two photons with $E_\gamma = \SI{511}{\kilo\eV}$ each.
 
-\subsubsection{Gamma radiation}
+\subsection{Gamma radiation}
 Gamma radiation as highly penetrating radiation is strongly dependent on the energy and the atomic number of the absorber
 material. The attenuation law of gamma rays in terms of mass attenuation is described by the Beer-Lambert law, which is a formula
 for the radiation intensity $I(x)$ \cite{knoll2010radiation}:
